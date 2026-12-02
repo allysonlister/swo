@@ -20,7 +20,7 @@ Prefix(edamontology:=<http://edamontology.org#>)
 Ontology(<http://purl.obolibrary.org/obo/swo.owl>
 <http://purl.obolibrary.org/obo/swo.owl/1.9.0>
 Import(<http://purl.obolibrary.org/obo/swo/components/swo-external.owl>)
-Import(<http://purl.obolibrary.org/obo/swo/components/SWO_Software.owl>)
+Import(<http://purl.obolibrary.org/obo/swo/components/swo_software.owl>)
 Import(<http://purl.obolibrary.org/obo/swo/imports/bfo_import.owl>)
 Import(<http://purl.obolibrary.org/obo/swo/imports/deprecated.owl>)
 Import(<http://purl.obolibrary.org/obo/swo/imports/iao_import.owl>)
@@ -405,7 +405,8 @@ Declaration(Class(<http://www.ontodm.com/OntoDM-core/OntoDM_419460>))
 Declaration(Class(<http://www.ontodm.com/OntoDM-core/OntoDM_530819>))
 Declaration(Class(<http://www.ontodm.com/OntoDM-core/OntoDM_731692>))
 Declaration(Class(owl:Thing))
-Declaration(ObjectProperty(<http://purl.obofoundry.org/obo/IAO_0000136>))
+Declaration(ObjectProperty(obo:BFO_0000050))
+Declaration(ObjectProperty(obo:BFO_0000051))
 Declaration(ObjectProperty(obo:IAO_0000136))
 Declaration(ObjectProperty(obo:OBI_0000304))
 Declaration(ObjectProperty(obo:RO_0000053))
@@ -427,8 +428,6 @@ Declaration(ObjectProperty(obo:SWO_1000048))
 Declaration(ObjectProperty(obo:SWO_3000054))
 Declaration(ObjectProperty(obo:SWO_9001002))
 Declaration(ObjectProperty(<http://purl.obolibrary.org/obo/swo/is_license_for>))
-Declaration(ObjectProperty(<http://www.obofoundry.org/ro/ro.owl#has_part>))
-Declaration(ObjectProperty(<http://www.obofoundry.org/ro/ro.owl#part_of>))
 Declaration(NamedIndividual(obo:SWO_0000038))
 Declaration(NamedIndividual(obo:SWO_0000198))
 Declaration(NamedIndividual(obo:SWO_0000211))
@@ -596,14 +595,21 @@ AnnotationAssertion(rdfs:comment skos:exactMatch "Allyson Lister 14.9.22: Added 
 #   Object Properties
 ############################
 
-# Object Property: <http://purl.obofoundry.org/obo/IAO_0000136> (is about)
+# Object Property: obo:BFO_0000050 (part of)
 
-AnnotationAssertion(obo:IAO_0000115 <http://purl.obofoundry.org/obo/IAO_0000136> "'is about' relates an information entity to other entities in which the information entity holds some information which dscribes some facet of the other entity, such as the arrow direction on a sign.")
-AnnotationAssertion(obo:IAO_0000119 <http://purl.obofoundry.org/obo/IAO_0000136> "IAO")
-AnnotationAssertion(obo:IAO_0000119 <http://purl.obofoundry.org/obo/IAO_0000136> "James Malone")
-AnnotationAssertion(dcterms:creator <http://purl.obofoundry.org/obo/IAO_0000136> "Alan Ruttenberg"@en)
-AnnotationAssertion(rdfs:label <http://purl.obofoundry.org/obo/IAO_0000136> "is about")
-ObjectPropertyDomain(<http://purl.obofoundry.org/obo/IAO_0000136> obo:IAO_0000030)
+AnnotationAssertion(obo:IAO_0000112 obo:BFO_0000050 "Cytoscape plugins would be linked to the Cytoscape application via uses software, while Microsoft Excel is linked to Microsoft Office via has_part.")
+AnnotationAssertion(obo:IAO_0000115 obo:BFO_0000050 "For continuants: C part_of C' if and only if: given any c that instantiates C at a time t, there is some c' such that c' instantiates C' at time t, and c *part_of* c' at t. For processes: P part_of P' if and only if: given any p that instantiates P at a time t, there is some p' such that p' instantiates P' at time t, and p *part_of* p' at t. (Here *part_of* is the instance-level part-relation.)")
+AnnotationAssertion(obo:IAO_0000115 obo:BFO_0000050 "This property can be used to describe related but independent members of a larger software package. In other cases, where parts of a larger software package are independent of one another in development but one piece of software executes another directly, please use \"uses software\".")
+AnnotationAssertion(obo:IAO_0000119 obo:BFO_0000050 "OBO Foundry RO")
+AnnotationAssertion(rdfs:label obo:BFO_0000050 "part of")
+InverseObjectProperties(obo:BFO_0000050 obo:BFO_0000051)
+TransitiveObjectProperty(obo:BFO_0000050)
+
+# Object Property: obo:BFO_0000051 (has part)
+
+AnnotationAssertion(rdfs:comment obo:BFO_0000051 "The inverse property. 'part of', contains the full official RO definition.")
+AnnotationAssertion(rdfs:label obo:BFO_0000051 "has part")
+TransitiveObjectProperty(obo:BFO_0000051)
 
 # Object Property: obo:OBI_0000304 (is manufactured by)
 
@@ -779,7 +785,7 @@ AnnotationAssertion(obo:IAO_0000112 obo:SWO_0000741 "Linking a type of software 
 AnnotationAssertion(obo:IAO_0000115 obo:SWO_0000741 "Is encoded in is an \"is about\" relationship which describes the type of encoding used for the referenced class.")
 AnnotationAssertion(obo:IAO_0000119 obo:SWO_0000741 "Allyson Lister")
 AnnotationAssertion(rdfs:label obo:SWO_0000741 "is encoded in")
-SubObjectPropertyOf(obo:SWO_0000741 <http://purl.obofoundry.org/obo/IAO_0000136>)
+SubObjectPropertyOf(obo:SWO_0000741 obo:IAO_0000136)
 
 # Object Property: obo:SWO_0004000 (has version)
 
@@ -859,7 +865,7 @@ ObjectPropertyRange(obo:SWO_3000054 obo:IAO_0000098)
 AnnotationAssertion(obo:IAO_0000115 obo:SWO_9000067 "'has declared status' provides a way to assert the developmental status of a class, such as whether it is stable or under development. Is especially useful for software that might not be complete or stable yet, and when combined with version information.")
 AnnotationAssertion(obo:IAO_0000119 obo:SWO_9000067 "Allyson Lister")
 AnnotationAssertion(rdfs:label obo:SWO_9000067 "has declared status")
-SubObjectPropertyOf(obo:SWO_9000067 <http://purl.obofoundry.org/obo/IAO_0000136>)
+SubObjectPropertyOf(obo:SWO_9000067 obo:IAO_0000136)
 ObjectPropertyRange(obo:SWO_9000067 obo:SWO_0000779)
 
 # Object Property: obo:SWO_9001002 (has clause)
@@ -867,7 +873,7 @@ ObjectPropertyRange(obo:SWO_9000067 obo:SWO_0000779)
 AnnotationAssertion(obo:IAO_0000115 obo:SWO_9001002 "Axioms using the 'has clause' property, e.g. C 'has clause' C1, provide links from the left hand class to the instances within the 'license clause' hierarchy. This provides a way to more precisely assert the constraints of the licensing applied.")
 AnnotationAssertion(obo:IAO_0000119 obo:SWO_9001002 "Allyson Lister")
 AnnotationAssertion(rdfs:label obo:SWO_9001002 "has clause")
-SubObjectPropertyOf(obo:SWO_9001002 <http://purl.obofoundry.org/obo/IAO_0000136>)
+SubObjectPropertyOf(obo:SWO_9001002 obo:IAO_0000136)
 ObjectPropertyRange(obo:SWO_9001002 obo:SWO_9000005)
 
 # Object Property: <http://purl.obolibrary.org/obo/swo/has_license> (has license)
@@ -882,24 +888,7 @@ ObjectPropertyRange(<http://purl.obolibrary.org/obo/swo/has_license> obo:SWO_000
 
 AnnotationAssertion(obo:IAO_0000115 <http://purl.obolibrary.org/obo/swo/is_license_for> "The relationship between an entity and the set of legal restrictions, i.e. license, which are applied in using or otherwise interacting with that entity. Eg. relationship between a software license and the software which implements it.")
 AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/swo/is_license_for> "is license for"@en)
-SubObjectPropertyOf(<http://purl.obolibrary.org/obo/swo/is_license_for> <http://purl.obofoundry.org/obo/IAO_0000136>)
-
-# Object Property: <http://www.obofoundry.org/ro/ro.owl#has_part> (has part)
-
-AnnotationAssertion(rdfs:comment <http://www.obofoundry.org/ro/ro.owl#has_part> "The inverse property. 'part of', contains the full official RO definition.")
-AnnotationAssertion(rdfs:label <http://www.obofoundry.org/ro/ro.owl#has_part> "has part")
-AnnotationAssertion(rdfs:label <http://www.obofoundry.org/ro/ro.owl#has_part> "has_part")
-InverseObjectProperties(<http://www.obofoundry.org/ro/ro.owl#has_part> <http://www.obofoundry.org/ro/ro.owl#part_of>)
-TransitiveObjectProperty(<http://www.obofoundry.org/ro/ro.owl#has_part>)
-
-# Object Property: <http://www.obofoundry.org/ro/ro.owl#part_of> (part of)
-
-AnnotationAssertion(obo:IAO_0000112 <http://www.obofoundry.org/ro/ro.owl#part_of> "Cytoscape plugins would be linked to the Cytoscape application via uses software, while Microsoft Excel is linked to Microsoft Office via has_part.")
-AnnotationAssertion(obo:IAO_0000115 <http://www.obofoundry.org/ro/ro.owl#part_of> "For continuants: C part_of C' if and only if: given any c that instantiates C at a time t, there is some c' such that c' instantiates C' at time t, and c *part_of* c' at t. For processes: P part_of P' if and only if: given any p that instantiates P at a time t, there is some p' such that p' instantiates P' at time t, and p *part_of* p' at t. (Here *part_of* is the instance-level part-relation.)")
-AnnotationAssertion(obo:IAO_0000115 <http://www.obofoundry.org/ro/ro.owl#part_of> "This property can be used to describe related but independent members of a larger software package. In other cases, where parts of a larger software package are independent of one another in development but one piece of software executes another directly, please use \"uses software\".")
-AnnotationAssertion(obo:IAO_0000119 <http://www.obofoundry.org/ro/ro.owl#part_of> "OBO Foundry RO")
-AnnotationAssertion(rdfs:label <http://www.obofoundry.org/ro/ro.owl#part_of> "part of")
-TransitiveObjectProperty(<http://www.obofoundry.org/ro/ro.owl#part_of>)
+SubObjectPropertyOf(<http://purl.obolibrary.org/obo/swo/is_license_for> obo:IAO_0000136)
 
 
 ############################
@@ -1041,13 +1030,14 @@ SubClassOf(<http://edamontology.org/format_2585> <http://edamontology.org/format
 AnnotationAssertion(rdfs:label <http://edamontology.org/format_3003> "BED format")
 SubClassOf(<http://edamontology.org/format_3003> <http://edamontology.org/format_2330>)
 
-# Class: <http://edamontology.org/format_3158> (<http://edamontology.org/format_3158>)
+# Class: <http://edamontology.org/format_3158> (PSI MI XML (MIF))
 
 AnnotationAssertion(obo:IAO_0000115 <http://edamontology.org/format_3158> "The PSI-MI format is an acronym for the Proteomics Standards Initiative - Molecular Interaction format. It provides an XML standard for molecular interactions and is supported by many molecular interaction databases and tools.")
 AnnotationAssertion(obo:IAO_0000118 <http://edamontology.org/format_3158> "PSI-MI format"@en)
-AnnotationAssertion(obo:IAO_0000118 <http://edamontology.org/format_3158> "PSI-MIF")
 AnnotationAssertion(obo:IAO_0000119 <http://edamontology.org/format_3158> "Modified from http://wiki.cytoscape.org/GettingStarted, accessed 20 June 2012.")
 AnnotationAssertion(dcterms:creator <http://edamontology.org/format_3158> "Allyson Lister")
+AnnotationAssertion(rdfs:comment <http://edamontology.org/format_3158> "Note that EDAM term now is labeled \"PSI MI XML (MIF)\""@en)
+AnnotationAssertion(rdfs:label <http://edamontology.org/format_3158> "PSI MI XML (MIF)")
 SubClassOf(<http://edamontology.org/format_3158> <http://edamontology.org/format_2332>)
 
 # Class: <http://edamontology.org/format_3161> (MAGE-ML)
@@ -1073,14 +1063,8 @@ SubClassOf(<http://edamontology.org/format_3239> obo:IAO_0000098)
 AnnotationAssertion(rdfs:label <http://edamontology.org/operation_0224> "Query and retrieval"@en)
 SubClassOf(<http://edamontology.org/operation_0224> obo:COB_0000035)
 
-# Class: <http://edamontology.org/operation_0362> (Genome annotation)
-
-AnnotationAssertion(rdfs:label <http://edamontology.org/operation_0362> "Genome annotation"@en)
-SubClassOf(<http://edamontology.org/operation_0362> obo:COB_0000035)
-
 # Class: <http://edamontology.org/operation_2426> (Modelling and simulation)
 
-AnnotationAssertion(rdfs:label <http://edamontology.org/operation_2426> "Modelling and simulation"@en)
 SubClassOf(<http://edamontology.org/operation_2426> obo:COB_0000035)
 
 # Class: <http://kt.ijs.si/panovp/OntoDM#OntoDM-KDD_511616> (data visualization algorithm)
@@ -1242,13 +1226,12 @@ AnnotationAssertion(skos:exactMatch obo:SWO_0000001 "http://purl.obolibrary.org/
 SubClassOf(obo:SWO_0000001 obo:IAO_0000104)
 SubClassOf(obo:SWO_0000001 ObjectSomeValuesFrom(obo:SWO_0040005 ObjectUnionOf(obo:OBI_0200000 obo:OBI_0200111)))
 
-# Class: obo:SWO_0000002 (software license)
+# Class: obo:SWO_0000002 (licence)
 
 AnnotationAssertion(obo:IAO_0000115 obo:SWO_0000002 "A licence is a legal instrument (usually by way of contract law, with or without printed material) governing the use or redistribution of the resource containing the licence.")
 AnnotationAssertion(obo:IAO_0000119 obo:SWO_0000002 "Modified from http://en.wikipedia.org/wiki/Software_license")
 AnnotationAssertion(dcterms:creator obo:SWO_0000002 "James Malone")
 AnnotationAssertion(rdfs:label obo:SWO_0000002 "licence"@en)
-AnnotationAssertion(rdfs:label obo:SWO_0000002 "software license")
 EquivalentClasses(obo:SWO_0000002 ObjectIntersectionOf(obo:IAO_0000030 ObjectSomeValuesFrom(ObjectInverseOf(<http://purl.obolibrary.org/obo/swo/has_license>) obo:SWO_0000001)))
 SubClassOf(obo:SWO_0000002 obo:IAO_0000030)
 
@@ -1522,11 +1505,11 @@ SubClassOf(obo:SWO_0000079 ObjectAllValuesFrom(obo:SWO_0000086 obo:SWO_3000052))
 AnnotationAssertion(rdfs:label obo:SWO_0000080 "Cytoscape 2.8"@en)
 SubClassOf(obo:SWO_0000080 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectIntersectionOf(obo:SWO_3000052 ObjectSomeValuesFrom(obo:SWO_0004002 ObjectUnionOf(<http://edamontology.org/format_2585> <http://edamontology.org/format_3158> obo:SWO_3000049 obo:SWO_3000050 obo:SWO_3000051 obo:SWO_3000055)))))
 
-# Class: obo:SWO_0000083 (Plugin)
+# Class: obo:SWO_0000083 (plugin role)
 
 AnnotationAssertion(obo:IAO_0000115 obo:SWO_0000083 "This role can be borne by any software which is a plugin for another piece of software. It can be used, for example, with an axiom such as \"ParentSoftware 'uses software' some (PluginSoftware has_role some Plugin)\"")
 AnnotationAssertion(dcterms:creator obo:SWO_0000083 "Allyson Lister")
-AnnotationAssertion(rdfs:label obo:SWO_0000083 "Plugin"@en)
+AnnotationAssertion(rdfs:label obo:SWO_0000083 "plugin role"@en)
 SubClassOf(obo:SWO_0000083 obo:BFO_0000023)
 
 # Class: obo:SWO_0000084 (CEL binary format)
@@ -3350,7 +3333,7 @@ AnnotationAssertion(obo:IAO_0000118 obo:SWO_0000566 "GenePix Pro Results file fo
 AnnotationAssertion(rdfs:label obo:SWO_0000566 "gpr format")
 SubClassOf(obo:SWO_0000566 obo:SWO_3000046)
 
-# Class: obo:SWO_0000567 (graph)
+# Class: obo:SWO_0000567 (R graph)
 
 SubClassOf(obo:SWO_0000567 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409)))
 SubClassOf(obo:SWO_0000567 ObjectSomeValuesFrom(obo:SWO_0040005 ObjectIntersectionOf(obo:SWO_1100074 obo:SWO_7000017)))
@@ -4450,12 +4433,12 @@ SubClassOf(obo:SWO_1000054 obo:SWO_9000086)
 SubClassOf(obo:SWO_1000054 ObjectSomeValuesFrom(obo:SWO_1000048 ObjectUnionOf(obo:SWO_1000047 ObjectComplementOf(obo:SWO_1000046))))
 SubClassOf(obo:SWO_1000054 DataHasValue(obo:SWO_0004006 "https://latex-project.org/lppl/lppl-1-2.html"))
 
-# Class: obo:SWO_1000055 (Mozilla Public License Version 2.0)
+# Class: obo:SWO_1000055 (MPL v2.0)
 
 AnnotationAssertion(obo:IAO_0000115 obo:SWO_1000055 "MPL v2.0 a free software license as defined by the GNU Project. Section 3.3 provides indirect compatibility between this license and the GNU GPL version 2.0, the GNU LGPL version 2.1, the GNU AGPL version 3.0, and all later versions of those licenses. The MPL allows covered source code to be mixed with other files under a different, even proprietary license. However, code files licensed under the MPL must remain under the MPL and freely available in source form.")
+AnnotationAssertion(obo:IAO_0000118 obo:SWO_1000055 "Mozilla Public License Version 2.0")
 AnnotationAssertion(obo:IAO_0000119 obo:SWO_1000055 "http://www.gnu.org/licenses/license-list.html, accessed 12 June 2013; http://en.wikipedia.org/wiki/Mozilla_Public_License, accessed 12 June 2013.")
 AnnotationAssertion(rdfs:label obo:SWO_1000055 "MPL v2.0"@en)
-AnnotationAssertion(rdfs:label obo:SWO_1000055 "Mozilla Public License Version 2.0")
 SubClassOf(obo:SWO_1000055 obo:SWO_9000088)
 SubClassOf(obo:SWO_1000055 ObjectSomeValuesFrom(obo:SWO_1000048 obo:SWO_1000046))
 SubClassOf(obo:SWO_1000055 ObjectSomeValuesFrom(obo:SWO_1000048 obo:SWO_1000047))
@@ -5806,7 +5789,6 @@ SubClassOf(obo:SWO_1100003 obo:IAO_0000064)
 # Class: obo:SWO_1100004 (Algorithms for Calculating Microarray Enrichment)
 
 SubClassOf(obo:SWO_1100004 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectIntersectionOf(obo:IAO_0000027 ObjectSomeValuesFrom(obo:SWO_0004002 obo:SWO_0000409))))
-SubClassOf(obo:SWO_1100004 ObjectSomeValuesFrom(obo:SWO_0000740 ObjectIntersectionOf(obo:SWO_1100004 obo:SWO_1100072)))
 
 # Class: obo:SWO_1100005 (Affymetrix Expression Console)
 
@@ -7064,7 +7046,6 @@ SubClassOf(obo:SWO_7000019 obo:OBI_0200000)
 
 AnnotationAssertion(obo:IAO_0000115 obo:SWO_9000005 "A licence clause is a component of a licence which defines some aspect of a restriction or conversely permission in how something corresponding to a licence may be legally redistributed, partially redistrubed, extended, modified or otherwise used in some way.")
 AnnotationAssertion(dcterms:creator obo:SWO_9000005 "James Malone")
-AnnotationAssertion(rdfs:label obo:SWO_9000005 "clause")
 AnnotationAssertion(rdfs:label obo:SWO_9000005 "licence clause")
 SubClassOf(obo:SWO_9000005 obo:IAO_0000030)
 
@@ -7354,7 +7335,7 @@ SubClassOf(obo:SWO_9000072 ObjectSomeValuesFrom(obo:RO_0002353 ObjectIntersectio
 
 # Class: obo:SWO_9000076 (software suite)
 
-EquivalentClasses(obo:SWO_9000076 ObjectIntersectionOf(obo:SWO_0000001 ObjectSomeValuesFrom(<http://www.obofoundry.org/ro/ro.owl#has_part> obo:SWO_0000001)))
+EquivalentClasses(obo:SWO_9000076 ObjectIntersectionOf(obo:SWO_0000001 ObjectSomeValuesFrom(obo:BFO_0000051 obo:SWO_0000001)))
 
 # Class: obo:SWO_9000077 (Adobe Acrobat Reader)
 
@@ -8392,5 +8373,5 @@ AnnotationAssertion(dc:contributor obo:SWO_1100145 "Mark Reuter")
 AnnotationAssertion(rdfs:label obo:SWO_2000037 "Segway version 1.2"@en)
 AnnotationAssertion(dc:contributor obo:SWO_9000081 "Andy Brown")
 AnnotationAssertion(dc:contributor obo:SWO_9000093 "Andy Brown")
-AnnotationAssertion(owl:hasValue _:genid2147484256 "https://opensource.org/licenses/MIT")
+AnnotationAssertion(owl:hasValue _:genid2147484245 "https://opensource.org/licenses/MIT")
 )
