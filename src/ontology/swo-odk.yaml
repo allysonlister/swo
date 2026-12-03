@@ -18,11 +18,24 @@ release_artefacts:
 components:
   products:
     - filename: swo-external.owl
-    - filename: SWO_Software.owl
+    - filename: swo_software.owl
       use_template: TRUE
-      template_options: --input swo-edit.owl --ontology-iri "http://purl.obolibrary.org/obo/swo/components/SWO_Software.owl"
+      template_options: >-
+        --input swo-edit.owl
+        --ontology-iri "http://purl.obolibrary.org/obo/swo/components/swo_software.owl"
+        --prefix "SWO: http://purl.obolibrary.org/obo/SWO_"
+        --prefix "dcterms: http://purl.org/dc/terms/"
+        --prefix "dc: http://purl.org/dc/elements/1.1/"
+        --prefix "EDAM: http://edamontology.org/"
       templates:
-        - editor/SWO_Software.tsv
+        - templates/swo_software.tsv
+        - templates/swo_algorithm.tsv
+        - templates/swo_data_format_specification.tsv
+        - templates/swo_data_item.tsv
+        - templates/swo_development_status.tsv
+        - templates/swo_licence.tsv
+        - templates/swo_operating_system.tsv
+        - templates/swo_software_interface.tsv
 primary_release: full
 export_formats:
   - owl
