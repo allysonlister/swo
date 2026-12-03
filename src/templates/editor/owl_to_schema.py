@@ -292,6 +292,31 @@ def _yaml_scalar(s: str) -> str:
     return s
 
 
+def _preferred_label(g: Graph, uri: URIRef) -> str | None:
+    """Return the rdfs:label for *uri*, preferring no-language-tag over lang-tagged.
+
+    OBO convention: the plain (no-tag) label is the canonical English name.
+    When multiple no-tag labels exist the first encountered is used.
+    When only lang-tagged labels exist, 'en' is preferred over others.
+    """
+    no_lang: str | None = None
+    en_lang: str | None = None
+    other: str | None = None
+    for o in g.objects(uri, RDFS.label):
+        if not isinstance(o, Literal):
+            continue
+        if not o.language:
+            if no_lang is None:
+                no_lang = str(o)
+        elif str(o.language).lower().startswith("en"):
+            if en_lang is None:
+                en_lang = str(o)
+        else:
+            if other is None:
+                other = str(o)
+    return no_lang or en_lang or other
+
+
 def classes_to_lookup_rows(
     g: Graph,
     cls_set: set,
@@ -313,7 +338,7 @@ def classes_to_lookup_rows(
             continue
         if is_deprecated(g, cls):
             continue
-        if not g.value(cls, RDFS.label):
+        if not _preferred_label(g, cls):
             continue
         c = iri_to_curie(str(cls), prefix_map)
         if not c.startswith("<"):
@@ -321,7 +346,7 @@ def classes_to_lookup_rows(
 
     items = []
     for cls, curie in cls_to_curie.items():
-        label = str(g.value(cls, RDFS.label))
+        label = _preferred_label(g, cls)
 
         # Find the nearest named parent that is also in the enum but not a root.
         # (Direct children of a root get no is_a — they're at level 1.)
@@ -619,6 +644,47 @@ def _load_owl_to_graph(g: Graph, owl_path: str) -> None:
     finally:
         if os.path.exists(tmp_path):
             os.unlink(tmp_path)
+
+
+def _load_catalog_files(g: Graph, owl_path: str, already_loaded: set) -> None:
+    """Parse catalog-v001.xml beside *owl_path* and load every locally-referenced
+    OWL file that has not yet been loaded.
+
+    OBO-style catalogs list both import-slice files and component files.  rdflib
+    does not follow owl:imports automatically, and components are never in the
+    Import() declarations at all, so we load every catalog entry explicitly.
+    This ensures that labels for external terms (e.g. EDAM terms defined in
+    swo-external.owl) are present in the graph for label look-up during data
+    export.
+
+    *already_loaded* is a set of absolute file paths accumulated by the caller;
+    this function adds to it so callers can avoid redundant loads.
+    """
+    import xml.etree.ElementTree as ET
+
+    owl_dir      = os.path.dirname(owl_path)
+    catalog_path = os.path.join(owl_dir, "catalog-v001.xml")
+    if not os.path.isfile(catalog_path):
+        return
+
+    try:
+        tree = ET.parse(catalog_path)
+    except Exception as exc:
+        print(f"WARNING: could not parse {catalog_path}: {exc}", file=sys.stderr)
+        return
+
+    ns = "urn:oasis:names:tc:entity:xmlns:xml:catalog"
+    for uri_elem in tree.iter(f"{{{ns}}}uri"):
+        local_uri = uri_elem.get("uri", "")
+        # Skip entries that are remote URLs — only load local files.
+        if not local_uri or local_uri.startswith("http"):
+            continue
+        abs_path = os.path.normpath(os.path.join(owl_dir, local_uri))
+        if abs_path in already_loaded or not os.path.isfile(abs_path):
+            continue
+        already_loaded.add(abs_path)
+        print(f"  loading catalog entry {local_uri} ...")
+        _load_owl_to_graph(g, abs_path)
 
 
 # ---------------------------------------------------------------------------
@@ -954,11 +1020,227 @@ def _enrich_enum_uris(g: Graph, spec: dict, prefix_map: dict) -> None:
                 enum_def["enum_uri"] = curie
 
 
+def _normalize_enums_to_declared_ranges(
+    g: Graph, spec: dict, enum_items: dict, prefix_map: dict
+) -> None:
+    """Consolidate per-property enums that share the same declared rdfs:range.
+
+    When enums were created with a "range_of_property" query and the
+    property has a single declared rdfs:range, replace them with a canonical
+    <RangeLabel>Menu enum built from that range class's subclass hierarchy.
+    Slots whose range pointed to the old per-property enum names are updated
+    to the new canonical name.
+
+    For example, if 'has specified data input' and 'has specified data output'
+    both declare rdfs:range = data item (IAO:0000027), the separate enums
+    HasSpecifiedDataInputMenu_DataEntity and HasSpecifiedDataOutputMenu_HeatMap
+    are replaced by a single DataItemMenu.
+    """
+    old_to_canonical: dict = {}   # old_enum_name  → canonical_enum_name
+    canonical_defs:   dict = {}   # canonical_enum_name → new enum_def
+    canonical_items:  dict = {}   # canonical_enum_name → new enum_items list
+
+    for enum_name, enum_def in list(spec.get("enums", {}).items()):
+        query = enum_def.get("query", {})
+        if query.get("type") != "range_of_property":
+            continue
+        prop_iri = query.get("property_iri")
+        if not prop_iri:
+            continue
+        # Find single declared rdfs:range
+        ranges = [str(o) for o in g.objects(URIRef(prop_iri), RDFS.range)
+                  if isinstance(o, URIRef) and not is_deprecated(g, o)]
+        if len(ranges) != 1:
+            continue
+        range_iri = ranges[0]
+        label = str(
+            min(g.objects(URIRef(range_iri), RDFS.label), key=str, default="") or ""
+        )
+        if not label:
+            continue
+        cls_name = "".join(
+            w.capitalize()
+            for w in re.sub(r"[^a-zA-Z0-9 ]", " ", label).split()
+        )
+        canonical_name = f"{cls_name}Menu"
+        old_to_canonical[enum_name] = canonical_name
+
+        if canonical_name not in canonical_defs:
+            root_curie = iri_to_curie(range_iri, prefix_map)
+            menu_query = {
+                "type":         "subclasses_of",
+                "root_iri":     range_iri,
+                "include_root": True,
+                "include_self": True,
+            }
+            menu_def = {
+                "description": f"All subclasses of {root_curie}, including the root.",
+                "query":        menu_query,
+            }
+            if not root_curie.startswith("<"):
+                menu_def["enum_uri"] = root_curie
+            canonical_defs[canonical_name]  = menu_def
+            canonical_items[canonical_name] = build_enum_items(g, menu_query, prefix_map)
+
+    if not old_to_canonical:
+        return
+
+    # Update slot ranges from old per-property names to canonical names.
+    # For slots built from intersection restrictions (e.g. P some (C ∩ P2 some X)),
+    # the enum query uses the NESTED property P2, but the slot's declared outer
+    # property P may have a different rdfs:range.  Prefer the outer property's
+    # declared range so the slot points to the semantically correct enum.
+    for slot in spec.get("slots", []):
+        old = slot.get("range")
+        if old not in old_to_canonical:
+            continue
+        # Try to resolve the slot's outer OWL property range
+        slot_uri_curie = slot.get("slot_uri", "")
+        outer_name = None
+        if slot_uri_curie:
+            outer_iri = _curie_to_iri(slot_uri_curie, prefix_map)
+            if outer_iri:
+                outer_ranges = [
+                    str(o) for o in g.objects(URIRef(outer_iri), RDFS.range)
+                    if isinstance(o, URIRef) and not is_deprecated(g, o)
+                ]
+                if len(outer_ranges) == 1:
+                    r_iri = outer_ranges[0]
+                    r_label = str(
+                        min(g.objects(URIRef(r_iri), RDFS.label), key=str, default="") or ""
+                    )
+                    if r_label:
+                        r_cls = "".join(
+                            w.capitalize()
+                            for w in re.sub(r"[^a-zA-Z0-9 ]", " ", r_label).split()
+                        )
+                        outer_name = f"{r_cls}Menu"
+                        if outer_name not in canonical_defs and outer_name not in spec.get("enums", {}):
+                            r_curie = iri_to_curie(r_iri, prefix_map)
+                            outer_query = {
+                                "type":         "subclasses_of",
+                                "root_iri":     r_iri,
+                                "include_root": True,
+                                "include_self": True,
+                            }
+                            outer_def = {
+                                "description": (
+                                    f"All subclasses of {r_curie}, including the root."
+                                ),
+                                "query": outer_query,
+                            }
+                            if not r_curie.startswith("<"):
+                                outer_def["enum_uri"] = r_curie
+                            canonical_defs[outer_name]  = outer_def
+                            canonical_items[outer_name] = build_enum_items(
+                                g, outer_query, prefix_map
+                            )
+        slot["range"] = outer_name or old_to_canonical[old]
+
+    # Remove old per-property enum defs and items
+    for old_name in old_to_canonical:
+        spec["enums"].pop(old_name, None)
+        enum_items.pop(old_name, None)
+
+    # Add canonical enums (don't clobber if already present)
+    for canon_name, canon_def in canonical_defs.items():
+        if canon_name not in spec["enums"]:
+            spec["enums"][canon_name]  = canon_def
+            enum_items[canon_name]     = canonical_items[canon_name]
+
+    n = len(old_to_canonical)
+    canonical_names = sorted(set(old_to_canonical.values()))
+    print(
+        f"  Normalized {n} range_of_property enum(s) → "
+        + ", ".join(canonical_names)
+    )
+
+
+def _assign_slot_ranges_from_declared_ranges(
+    g: Graph, spec: dict, enum_items: dict, prefix_map: dict
+) -> None:
+    """Deterministically assign slot ranges from the outer property's declared
+    rdfs:range, overriding intersection-derived enums when needed.
+
+    When ``_derive_enum_query`` follows an intersection restriction
+    ``P some (C ∩ P2 some X)`` it records P2 (the nested property) as the
+    enum's property_iri.  If P2 has no declared range, neither the
+    normalization step nor ``_build_scope_classes`` can create the canonical
+    enum for P's declared range.  This pass fixes that:
+
+      1. For every object-property slot with a slot_uri, look up P's declared
+         rdfs:range.
+      2. If the enum currently assigned to the slot was built from a
+         *different* property (P2 ≠ P), create the canonical <RangeLabel>Menu
+         for P's range and re-assign the slot.
+
+    Slots whose enum was already built from the correct outer property (e.g.
+    ``is_encoded_in``) are left untouched.
+    """
+    created: list = []
+    for slot in spec.get("slots", []):
+        slot_uri_curie = slot.get("slot_uri", "")
+        if not slot_uri_curie:
+            continue
+        outer_iri = _curie_to_iri(slot_uri_curie, prefix_map)
+        if not outer_iri:
+            continue
+        outer_ranges = [
+            str(o) for o in g.objects(URIRef(outer_iri), RDFS.range)
+            if isinstance(o, URIRef) and not is_deprecated(g, o)
+        ]
+        if len(outer_ranges) != 1:
+            continue
+        r_iri = outer_ranges[0]
+        r_label = str(
+            min(g.objects(URIRef(r_iri), RDFS.label), key=str, default="") or ""
+        )
+        if not r_label:
+            continue
+        r_cls = "".join(
+            w.capitalize()
+            for w in re.sub(r"[^a-zA-Z0-9 ]", " ", r_label).split()
+        )
+        menu_name = f"{r_cls}Menu"
+
+        # Determine whether the current enum was built from a *different* property.
+        old_range = slot.get("range", "")
+        current_enum = spec.get("enums", {}).get(old_range, {})
+        old_query = current_enum.get("query", {})
+        old_prop  = old_query.get("property_iri", "")
+        # Only override when the enum's property ≠ the slot's outer property,
+        # indicating a nested-property mismatch from intersection analysis.
+        if old_query.get("type") == "range_of_property" and old_prop and old_prop != outer_iri:
+            if menu_name not in spec["enums"]:
+                r_curie = iri_to_curie(r_iri, prefix_map)
+                menu_query = {
+                    "type":         "subclasses_of",
+                    "root_iri":     r_iri,
+                    "include_root": True,
+                    "include_self": True,
+                }
+                menu_def = {
+                    "description": (
+                        f"All subclasses of {r_curie}, including the root."
+                    ),
+                    "query":        menu_query,
+                }
+                if not r_curie.startswith("<"):
+                    menu_def["enum_uri"] = r_curie
+                spec["enums"][menu_name]  = menu_def
+                enum_items[menu_name]     = build_enum_items(g, menu_query, prefix_map)
+                created.append(menu_name)
+            slot["range"] = menu_name
+    if created:
+        print(f"  Created canonical enum(s) from outer property ranges: {', '.join(sorted(created))}")
+
+
 def _build_scope_classes(
     g: Graph,
     spec: dict,
     enum_items: dict,
     prefix_map: dict,
+    config: dict | None = None,
 ) -> tuple:
     """Return (new_class_defs, new_enum_defs, new_enum_items) for --scope 1.
 
@@ -985,7 +1267,9 @@ def _build_scope_classes(
         root_iri = _enum_single_root_iri(g, enum_def)
         if not root_iri or root_iri in seen:
             continue
-        label = str(g.value(URIRef(root_iri), RDFS.label) or "")
+        label = str(
+            min(g.objects(URIRef(root_iri), RDFS.label), key=str, default="") or ""
+        )
         if not label:
             continue
         seen.add(root_iri)
@@ -1005,11 +1289,16 @@ def _build_scope_classes(
             "parent_range": menu_name,
         })
 
+        cfg_include_self = (
+            (config or {}).get("enums", {}).get(menu_name, {}).get("include_self", True)
+        )
         menu_query = {
             "type":         "subclasses_of",
             "root_iri":     root_iri,
             "include_root": True,
         }
+        if cfg_include_self:
+            menu_query["include_self"] = True
         menu_def = {
             "description": (
                 f"All subclasses of {root_curie}, including the root."
@@ -1022,6 +1311,129 @@ def _build_scope_classes(
         new_items[menu_name] = build_enum_items(g, menu_query, prefix_map)
 
     return new_classes, new_enums, new_items
+
+
+def _add_scope_property_slots(
+    g: Graph,
+    scope_classes: list,
+    spec: dict,
+    enum_items: dict,
+    prefix_map: dict,
+    config: dict | None = None,
+) -> list:
+    """Discover object properties whose declared domain/range spans scope classes
+    and add them as extra slots on the domain scope class.
+
+    For each scope class C with root_iri R:
+      find properties P where rdfs:domain = R and rdfs:range = S
+      if S is already a known class root → add slot(P, range=<SName>Menu) to C
+      if S is new and has a label        → create <SName> scope class + Menu,
+                                           add slot(P, range=<SName>Menu) to C
+
+    Returns a list of any new scope class defs created for previously-unknown
+    range targets (suitable for appending to spec["classes"]).
+    """
+    # Lookup: root_iri → class def (all classes — main + scope)
+    root_to_cls: dict = {
+        cls["root_iri"]: cls
+        for cls in spec.get("classes", []) + scope_classes
+        if "root_iri" in cls
+    }
+    std_slot_names = [to_snake(s["name"]) for s in _STANDARD_SLOTS]
+    extra_classes: list = []
+    existing_slot_snakes = {to_snake(s["name"]) for s in spec["slots"]}
+
+    for cls_def in scope_classes:
+        dom_iri = URIRef(cls_def["root_iri"])
+        new_slot_snakes: list = []
+
+        for prop in sorted(g.subjects(RDFS.domain, dom_iri)):
+            if not isinstance(prop, URIRef):
+                continue
+
+            # Single declared rdfs:range only
+            ranges = [str(o) for o in g.objects(prop, RDFS.range)
+                      if isinstance(o, URIRef) and not is_deprecated(g, o)]
+            if len(ranges) != 1:
+                continue
+            range_iri = ranges[0]
+
+            prop_label = str(
+                min(g.objects(prop, RDFS.label), key=str, default="") or ""
+            )
+            if not prop_label:
+                continue
+
+            range_label = str(
+                min(g.objects(URIRef(range_iri), RDFS.label), key=str, default="") or ""
+            )
+            if not range_label:
+                continue
+
+            range_cls_name = "".join(
+                w.capitalize()
+                for w in re.sub(r"[^a-zA-Z0-9 ]", " ", range_label).split()
+            )
+            menu_name = f"{range_cls_name}Menu"
+
+            # Ensure menu + (possibly new) scope class exist
+            if range_iri not in root_to_cls:
+                range_curie = iri_to_curie(range_iri, prefix_map)
+                cfg_include_self = (
+                    (config or {}).get("enums", {}).get(menu_name, {})
+                    .get("include_self", True)
+                )
+                menu_query: dict = {
+                    "type":         "subclasses_of",
+                    "root_iri":     range_iri,
+                    "include_root": True,
+                }
+                if cfg_include_self:
+                    menu_query["include_self"] = True
+                menu_def = {
+                    "description": (
+                        f"All subclasses of {range_curie}, including the root."
+                    ),
+                    "query": menu_query,
+                }
+                if not range_curie.startswith("<"):
+                    menu_def["enum_uri"] = range_curie
+                spec["enums"][menu_name]  = menu_def
+                enum_items[menu_name]     = build_enum_items(g, menu_query, prefix_map)
+
+                new_cls_def: dict = {
+                    "name":         range_cls_name,
+                    "description":  f"A {range_label} entry referenced by the ontology.",
+                    "root_iri":     range_iri,
+                    "slot_names":   std_slot_names[:],
+                    "parent_range": menu_name,
+                }
+                extra_classes.append(new_cls_def)
+                root_to_cls[range_iri] = new_cls_def
+
+            # Add slot to spec["slots"] if not already present
+            snake = to_snake(prop_label)
+            if snake not in existing_slot_snakes:
+                prop_curie = iri_to_curie(str(prop), prefix_map)
+                spec["slots"].append({
+                    "name":        prop_label,
+                    "slot_uri":    prop_curie,
+                    "range":       menu_name,
+                    "multivalued": True,
+                    "slot_group":  "Properties",
+                    "robot":       f"SC '{prop_label}' some % SPLIT=|",
+                    "description": f"{prop_label}.",
+                })
+                existing_slot_snakes.add(snake)
+
+            # Register slot with this class
+            if snake not in cls_def.get("slot_names", []):
+                new_slot_snakes.append(snake)
+
+        if new_slot_snakes:
+            cls_def["slot_names"] = list(cls_def.get("slot_names", [])) + new_slot_snakes
+
+    return extra_classes
 
 
 def _list_direct_subclasses(g: Graph, root_iri: str, prefix_map: dict) -> list:
@@ -1336,6 +1748,15 @@ def _derive_enum_query(prop_iri: str, ce: dict, g: Graph) -> dict:
                     return {"type": "individuals_in_namespace", "namespace": ns}
                 return None
 
+            # P some (C1 and C2 …) — all operands are named classes, no nested
+            # restrictions.  Fall back to the property's declared rdfs:range so
+            # the enum is populated from the declared range class hierarchy.
+            return {
+                "type":         "range_of_property",
+                "property_iri": prop_iri,
+                "ns_fallbacks": _collect_ns_fallbacks(prop_iri, g),
+            }
+
     return None
 
 
@@ -1619,6 +2040,129 @@ def _select_subclasses(children: list) -> list:
         # else loop again so user can re-enter
 
 
+def _report_menu_validation_issues(
+    g: Graph,
+    spec: dict,
+    enum_items: dict,
+    prefix_map: dict,
+) -> None:
+    """Print curator warnings for two classes of menu quality issues.
+
+    1. Out-of-range restrictions — a subclass of a schema root class has an
+       OWL ``someValuesFrom(P, X)`` restriction where X is not a permissible
+       value in the declared range enum for slot P.  Classic symptom: a
+       software class says ``implements some <other-software-class>`` instead
+       of ``implements some <algorithm-class>``.
+
+    2. Non-unique labels — an ``rdfs:label`` string is shared by two or more
+       distinct OWL classes, so the schema must auto-disambiguate it (e.g.
+       ``"BCRANK"`` → ``"BCRANK (software)"`` / ``"BCRANK algorithm"``).
+       Curators should give these classes unique labels in the ontology.
+    """
+    # ------------------------------------------------------------------ #
+    # Build the set of all OWL classes that belong to any schema root.    #
+    # ------------------------------------------------------------------ #
+    root_subclasses: set = set()
+    for cls_def in spec.get("classes", []):
+        root_iri_str = cls_def.get("root_iri")
+        if not root_iri_str:
+            continue
+        root = URIRef(root_iri_str)
+        queue = [root]
+        while queue:
+            cls = queue.pop()
+            for child in g.subjects(RDFS.subClassOf, cls):
+                if isinstance(child, URIRef) and child not in root_subclasses:
+                    root_subclasses.add(child)
+                    queue.append(child)
+
+    # ------------------------------------------------------------------ #
+    # Build property IRI → (slot_name, enum_name, {valid filler IRI})    #
+    # Only consider enum ranges that have at least one entry.             #
+    # ------------------------------------------------------------------ #
+    prop_to_enum: dict = {}
+    for slot in spec.get("slots", []):
+        range_enum = slot.get("range")
+        if not range_enum or range_enum not in enum_items:
+            continue
+        items = enum_items[range_enum]
+        if not items:
+            continue          # skip 0-entry enums (already warned elsewhere)
+        slot_curie = slot.get("slot_uri", "")
+        prop_iri = _curie_to_iri(slot_curie, prefix_map)
+        if not prop_iri:
+            continue
+        valid_iris = {item[2] for item in items}   # item[2] is the full IRI
+        prop_to_enum[prop_iri] = (slot["name"], range_enum, valid_iris)
+
+    # ------------------------------------------------------------------ #
+    # 1. Out-of-range restriction check                                   #
+    # ------------------------------------------------------------------ #
+    ref_issues: list = []
+    seen: set = set()
+    for cls in root_subclasses:
+        for sc in g.objects(cls, RDFS.subClassOf):
+            if not isinstance(sc, BNode):
+                continue
+            if (sc, RDF.type, OWL.Restriction) not in g:
+                continue
+            prop = g.value(sc, OWL.onProperty)
+            if prop is None or str(prop) not in prop_to_enum:
+                continue
+            filler = g.value(sc, OWL.someValuesFrom)
+            if not isinstance(filler, URIRef):
+                continue
+            slot_name, range_enum, valid_iris = prop_to_enum[str(prop)]
+            if str(filler) in valid_iris:
+                continue
+            cls_lbl  = _preferred_label(g, cls)    or iri_to_curie(str(cls),    prefix_map)
+            fill_lbl = _preferred_label(g, filler) or iri_to_curie(str(filler), prefix_map)
+            key = (cls_lbl, slot_name, fill_lbl)
+            if key in seen:
+                continue
+            seen.add(key)
+            tag = " (self)" if cls == filler else ""
+            ref_issues.append((cls_lbl, slot_name, fill_lbl + tag, range_enum))
+
+    # ------------------------------------------------------------------ #
+    # 2. Non-unique label check                                           #
+    # ------------------------------------------------------------------ #
+    label_to_iris: dict = {}
+    for items in enum_items.values():
+        for _curie, lbl, iri, _ in items:
+            label_to_iris.setdefault(str(lbl), set()).add(iri)
+    dup_labels = {
+        lbl: iris
+        for lbl, iris in label_to_iris.items()
+        if len(iris) > 1
+    }
+
+    # ------------------------------------------------------------------ #
+    # Emit                                                                #
+    # ------------------------------------------------------------------ #
+    if not ref_issues and not dup_labels:
+        return
+
+    print("\nWARNING: menu validation issues detected:")
+
+    if ref_issues:
+        print(f"  {len(ref_issues)} out-of-range restriction(s) "
+              "(someValuesFrom filler not in declared range enum):")
+        for cls_lbl, slot_name, fill_lbl, range_enum in sorted(ref_issues):
+            print(f"    {cls_lbl!r}: {slot_name} → {fill_lbl!r}  [not in {range_enum}]")
+
+    if dup_labels:
+        print(f"  {len(dup_labels)} non-unique label(s) "
+              "(auto-disambiguated in schema; consider renaming in ontology):")
+        for lbl in sorted(dup_labels):
+            curies = sorted(
+                iri_to_curie(iri, prefix_map) for iri in dup_labels[lbl]
+            )
+            print(f"    {lbl!r}: {', '.join(curies)}")
+
+    print()
+
+
 def interactive_refine_enums(
     g: Graph,
     spec: dict,
@@ -1809,6 +2353,10 @@ def write_schema_yaml(
     _w(L, "annotations:")
     _w(L, '  list_delimiter: "|"')
     _w(L, '  application: robot')
+    if schema.get("idrange_start"):
+        _w(L, f'  idrange_start: {schema["idrange_start"]}')
+    if schema.get("idrange_end"):
+        _w(L, f'  idrange_end: {schema["idrange_end"]}')
     _w(L)
     _w(L, "imports:")
     _w(L, "  - linkml:types")
@@ -1873,9 +2421,12 @@ def write_schema_yaml(
     _w(L)
     for cls_def in classes:
         cls_name = cls_def["name"]
+        # Convert CamelCase name to a human-readable title with spaces,
+        # e.g. "DataFormatSpecification" → "Data Format Specification".
+        cls_title = re.sub(r'(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])', ' ', cls_name)
         _w(L, f"  {cls_name}:")
         _w(L, f"    name: {cls_name}")
-        _w(L, f"    title: {cls_name}")
+        _w(L, f"    title: {cls_title}")
         # class_uri: the CURIE for the OWL class this schema class represents.
         if cls_def.get("root_iri") and prefix_map:
             root_curie = iri_to_curie(str(cls_def["root_iri"]), prefix_map)
@@ -1895,6 +2446,14 @@ def write_schema_yaml(
             and (not s.get("people_menu") or people_slots is None
                  or to_snake(s["name"]) in people_slots)
         ]
+        # Keep Ontology Metadata slots in their defined order; sort Properties
+        # slots alphabetically to eliminate graph-traversal non-determinism.
+        _metadata = [s for s in class_slots if s.get("slot_group") != "Properties"]
+        _props    = sorted(
+            [s for s in class_slots if s.get("slot_group") == "Properties"],
+            key=lambda s: to_snake(s["name"]),
+        )
+        class_slots = _metadata + _props
         _w(L, "    slots:")
         for slot in class_slots:
             _w(L, f"      - {to_snake(slot['name'])}")
@@ -1914,6 +2473,8 @@ def write_schema_yaml(
                 )
                 if range_val:
                     _w(L, f"        range: {range_val}")
+            if slot.get("required"):
+                _w(L, f"        required: true")
 
     # --- Container class (tree root for DataHarmonizer) ---
     # One multivalued attribute per data class; no foreign-key dependencies.
@@ -2057,11 +2618,16 @@ def write_schema_yaml(
 # ---------------------------------------------------------------------------
 
 def build_label_map(g: Graph) -> dict:
-    """Return {iri_string: label_string} for every entity with an rdfs:label."""
+    """Return {iri_string: label_string} for every entity with an rdfs:label.
+
+    Uses _preferred_label so the choice is deterministic when a subject has
+    multiple labels (no-lang tag preferred over lang-tagged, per OBO convention).
+    """
     result = {}
-    for s, o in g.subject_objects(RDFS.label):
-        if isinstance(s, URIRef) and isinstance(o, Literal):
-            result[str(s)] = str(o)
+    for s in {s for s, _ in g.subject_objects(RDFS.label) if isinstance(s, URIRef)}:
+        lbl = _preferred_label(g, s)
+        if lbl is not None:
+            result[str(s)] = lbl
     return result
 
 
@@ -2425,7 +2991,8 @@ def write_class_tsv(
     header_row       = [title for title, _, _ in columns]
     robot_row        = [robot for _, robot, _ in columns]
 
-    tsv_name = f"{file_prefix}_{class_name}.tsv" if file_prefix else f"{class_name}.tsv"
+    cls_snake = re.sub(r'(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])', '_', class_name).lower()
+    tsv_name = f"{file_prefix}_{cls_snake}.tsv" if file_prefix else f"{cls_snake}.tsv"
     tsv_path = os.path.join(output_dir, tsv_name)
     os.makedirs(output_dir, exist_ok=True)
     with open(tsv_path, "w", newline="", encoding="utf-8") as fh:
@@ -2754,11 +3321,14 @@ def main() -> None:
 
         print(f"Loading {owl_path} ...")
         g = Graph()
+        loaded_paths = {owl_path}
         _load_owl_to_graph(g, owl_path)
         for extra in args.also_load:
             extra_path = os.path.abspath(extra)
+            loaded_paths.add(extra_path)
             print(f"  also loading {extra_path} ...")
             _load_owl_to_graph(g, extra_path)
+        _load_catalog_files(g, owl_path, loaded_paths)
         print(f"  {len(g)} triples loaded")
 
         print("Building enums ...")
@@ -2792,11 +3362,14 @@ def main() -> None:
     # the prefix map, which is needed to derive the correct file prefix below.
     print(f"Loading {owl_path} ...")
     g = Graph()
+    loaded_paths = {owl_path}
     _load_owl_to_graph(g, owl_path)
     for extra in args.also_load:
         extra_path = os.path.abspath(extra)
+        loaded_paths.add(extra_path)
         print(f"  also loading {extra_path} ...")
         _load_owl_to_graph(g, extra_path)
+    _load_catalog_files(g, owl_path, loaded_paths)
     print(f"  {len(g)} triples loaded")
 
     # Build prefix map
@@ -2825,16 +3398,20 @@ def main() -> None:
             else _fb)
     )
 
-    # Resolve output and config paths using the ontology's default_prefix
+    # Resolve output and config paths using the ontology's default_prefix.
+    # By default the schema is written beside this script (editor/) rather than
+    # beside the ontology, so that the templates/ folder can be maintained
+    # separately as the curator-managed copy.
+    _script_dir = os.path.dirname(os.path.abspath(__file__))
     output_path = os.path.abspath(
         args.output if args.output
-        else os.path.join(owl_dir, f"{file_prefix}_schema.yaml")
+        else os.path.join(_script_dir, f"{file_prefix.lower()}_schema.yaml")
     )
     config_path = os.path.abspath(
         args.config_path if args.config_path
         else os.path.join(
             os.path.dirname(output_path),
-            f"{file_prefix}_schema_config.yaml",
+            f"{file_prefix.lower()}_schema_config.yaml",
         )
     )
 
@@ -2858,11 +3435,18 @@ def main() -> None:
         schema_prefixes = schema.get("prefixes", {})
         if schema_prefixes:
             prefix_map = {k.rstrip(":"): v for k, v in schema_prefixes.items()}
-        tsv_prefix = schema.get("default_prefix") or file_prefix
+        tsv_prefix = (schema.get("default_prefix") or file_prefix).lower()
         output_dir = os.path.dirname(output_path)
         for class_name in args.robot_classes:
             write_class_tsv(g, schema, class_name, prefix_map, output_dir, tsv_prefix)
         return
+
+    # With --scope 1, more object-property slots are needed to populate the
+    # extra classes; lower the rarity threshold so fewer low-usage properties
+    # get warnings/prompts.  Only override when the user hasn't explicitly
+    # supplied --rarity-threshold.
+    if getattr(args, "scope", 0) >= 1 and args.rarity_threshold == 0.10:
+        args.rarity_threshold = 0.05
 
     # Build schema (rarity prompts may appear here; decisions stored in config)
     print(f"Discovering schema structure for <{args.root_class}> ...")
@@ -2887,10 +3471,20 @@ def main() -> None:
         if cfg_uri:
             enum_def["enum_uri"] = cfg_uri
 
+    # Consolidate range_of_property enums that share the same declared rdfs:range
+    # (e.g. HasSpecifiedDataInputMenu_X and HasSpecifiedDataOutputMenu_Y when both
+    # properties declare rdfs:range = data item → both become DataItemMenu).
+    print("\nNormalizing range_of_property enums ...")
+    _normalize_enums_to_declared_ranges(g, spec, enum_items, prefix_map)
+    # Deterministic fallback: for slots whose enum was built from a nested
+    # property (intersection analysis), create canonical enums from the outer
+    # property's declared rdfs:range and re-assign the slot range.
+    _assign_slot_ranges_from_declared_ranges(g, spec, enum_items, prefix_map)
+
     # --scope 1: add a class and menu enum for each single-root enum target
     if getattr(args, "scope", 0) >= 1:
         scope_classes, scope_enums, scope_enum_items = _build_scope_classes(
-            g, spec, enum_items, prefix_map
+            g, spec, enum_items, prefix_map, config
         )
         spec["classes"].extend(scope_classes)
         spec["enums"].update(scope_enums)
@@ -2899,6 +3493,18 @@ def main() -> None:
             print(
                 f"\nScope 1: added {len(scope_classes)} class(es): "
                 + ", ".join(c["name"] for c in scope_classes)
+            )
+
+        # Discover object properties spanning scope classes; add extra slots
+        # (e.g. has_format_specification on DataItem → DataFormatSpecificationMenu)
+        extra_scope = _add_scope_property_slots(
+            g, scope_classes, spec, enum_items, prefix_map, config
+        )
+        if extra_scope:
+            spec["classes"].extend(extra_scope)
+            print(
+                f"\nScope 1 property discovery: added {len(extra_scope)} class(es): "
+                + ", ".join(c["name"] for c in extra_scope)
             )
 
     # Build people menus from unique annotation values in the loaded graph.
@@ -2913,6 +3519,13 @@ def main() -> None:
     # Determine per-class which people slots are applicable (have values in
     # that class's OWL subtree); store as cls_def['people_slots'].
     _assign_people_slots_to_classes(g, spec["classes"], spec["slots"], prefix_map)
+
+    # Propagate ID range from config into schema metadata (optional fields)
+    for _key in ("idrange_start", "idrange_end"):
+        if config.get(_key):
+            spec["schema"][_key] = config[_key]
+
+    _report_menu_validation_issues(g, spec, enum_items, prefix_map)
 
     # Write output
     print(f"\nWriting {output_path} ...")
