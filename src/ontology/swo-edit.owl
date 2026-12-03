@@ -1159,7 +1159,6 @@ SubClassOf(obo:IAO_0000025 obo:IAO_0000030)
 
 # Class: obo:IAO_0000027 (data item)
 
-AnnotationAssertion(rdfs:label obo:IAO_0000027 "data entity"@en)
 AnnotationAssertion(rdfs:seeAlso obo:IAO_0000027 "http://www.ontobee.org/browser/rdf.php?o=IAO&iri=http://purl.obolibrary.org/obo/IAO_0000027")
 SubClassOf(obo:IAO_0000027 obo:IAO_0000030)
 SubClassOf(obo:IAO_0000027 ObjectSomeValuesFrom(obo:SWO_0000741 obo:IAO_0000098))
