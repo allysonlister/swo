@@ -8249,7 +8249,6 @@ AnnotationAssertion(obo:IAO_0000118 <http://edamontology.org/format_2573> ".sam"
 AnnotationAssertion(obo:IAO_0000118 <http://edamontology.org/format_2573> "Sequence Alignment/Map format")
 AnnotationAssertion(obo:IAO_0000118 <http://edamontology.org/format_3005> "Wiggle format")
 AnnotationAssertion(obo:IAO_0000118 <http://edamontology.org/format_3008> ".maf")
-AnnotationAssertion(skos:exactMatch obo:IAO_0000010 "http://www.ebi.ac.uk/swo/SWO_0000001")
 AnnotationAssertion(obo:IAO_0000118 obo:SWO_0000032 "Scan Control Application software")
 AnnotationAssertion(obo:IAO_0000115 obo:SWO_0000037 "Microarrays are powerful tools for discovering levels of gene expression. Geneservice have invested in the latest gene expression microarray system from Applied Biosystems so that the widest choice of platform is available to our customers. The key features of this system are:
 Sensitivity: a detection threshold of as little as a femtomole of expresseed mRNA and requiring as little as 500ng of starting total RNA.
