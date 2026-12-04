@@ -498,6 +498,7 @@ Declaration(NamedIndividual(obo:SWO_2000033))
 Declaration(NamedIndividual(obo:SWO_2000034))
 Declaration(NamedIndividual(obo:SWO_2000035))
 Declaration(NamedIndividual(obo:SWO_2000036))
+Declaration(NamedIndividual(obo:SWO_2000037))
 Declaration(NamedIndividual(obo:SWO_3000063))
 Declaration(NamedIndividual(obo:SWO_9000015))
 Declaration(NamedIndividual(obo:SWO_9000060))
@@ -1242,6 +1243,7 @@ SubClassOf(obo:SWO_0000004 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectIntersecti
 SubClassOf(obo:SWO_0000004 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectIntersectionOf(obo:IAO_0000027 ObjectSomeValuesFrom(obo:SWO_0004002 obo:SWO_3000002))))
 SubClassOf(obo:SWO_0000004 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectIntersectionOf(obo:IAO_0000027 ObjectSomeValuesFrom(obo:SWO_0004002 obo:SWO_3000003))))
 SubClassOf(obo:SWO_0000004 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectIntersectionOf(obo:IAO_0000027 ObjectSomeValuesFrom(obo:SWO_0004002 obo:SWO_3000046))))
+SubClassOf(obo:SWO_0000004 ObjectHasValue(obo:SWO_0004000 obo:SWO_2000007))
 
 # Class: obo:SWO_0000005 (MATLAB)
 
@@ -1306,6 +1308,7 @@ SubClassOf(obo:SWO_0000013 ObjectAllValuesFrom(<http://purl.obolibrary.org/obo/s
 # Class: obo:SWO_0000014 (Microsoft Excel 2003)
 
 SubClassOf(obo:SWO_0000014 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectIntersectionOf(obo:IAO_0000027 ObjectSomeValuesFrom(obo:SWO_0004002 obo:SWO_3000003))))
+SubClassOf(obo:SWO_0000014 ObjectHasValue(obo:SWO_0004000 obo:SWO_2000005))
 
 # Class: obo:SWO_0000021 (operating system)
 
@@ -1369,6 +1372,7 @@ EquivalentClasses(obo:SWO_0000030 ObjectSomeValuesFrom(obo:SWO_0004001 obo:SWO_9
 # Class: obo:SWO_0000031 (Smultron)
 
 SubClassOf(obo:SWO_0000031 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectIntersectionOf(<http://edamontology.org/data_0582> ObjectSomeValuesFrom(obo:SWO_0004002 <http://edamontology.org/format_2330>))))
+SubClassOf(obo:SWO_0000031 ObjectHasValue(obo:SWO_0004000 obo:SWO_2000017))
 
 # Class: obo:SWO_0000034 (Agilent Technologies Software)
 
@@ -1390,11 +1394,13 @@ SubClassOf(obo:SWO_0000041 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectIntersecti
 AnnotationAssertion(rdfs:label obo:SWO_0000044 "BLAST+ 2.2.26"@en)
 SubClassOf(obo:SWO_0000044 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectIntersectionOf(obo:SWO_3000065 ObjectSomeValuesFrom(obo:SWO_0004002 <http://edamontology.org/format_1929>))))
 SubClassOf(obo:SWO_0000044 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectIntersectionOf(obo:SWO_3000065 ObjectSomeValuesFrom(obo:SWO_0004002 <http://edamontology.org/format_1936>))))
+SubClassOf(obo:SWO_0000044 ObjectHasValue(obo:SWO_0004000 obo:SWO_2000027))
 
 # Class: obo:SWO_0000048 (BAC)
 
 SubClassOf(obo:SWO_0000048 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectIntersectionOf(obo:IAO_0000027 ObjectSomeValuesFrom(obo:SWO_0004002 obo:SWO_0000409))))
 SubClassOf(obo:SWO_0000048 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectSomeValuesFrom(obo:SWO_0004002 <http://edamontology.org/format_3003>)))
+SubClassOf(obo:SWO_0000048 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000049 (Binning clustering method)
 
@@ -1408,18 +1414,21 @@ SubClassOf(obo:SWO_0000049 obo:IAO_0000064)
 AnnotationAssertion(rdfs:label obo:SWO_0000055 "Clustal Omega 1.1"@en)
 SubClassOf(obo:SWO_0000055 ObjectSomeValuesFrom(obo:RO_0002353 ObjectIntersectionOf(obo:SWO_9000055 ObjectHasValue(obo:RO_0000057 obo:SWO_9000061))))
 SubClassOf(obo:SWO_0000055 ObjectAllValuesFrom(obo:SWO_0004001 obo:SWO_9000053))
+SubClassOf(obo:SWO_0000055 ObjectHasValue(obo:SWO_0004000 obo:SWO_2000030))
 
 # Class: obo:SWO_0000056 (ClustalW 2.1)
 
 AnnotationAssertion(rdfs:label obo:SWO_0000056 "ClustalW 2.1"@en)
 SubClassOf(obo:SWO_0000056 ObjectSomeValuesFrom(obo:RO_0002353 ObjectIntersectionOf(obo:SWO_9000055 ObjectHasValue(obo:RO_0000057 obo:SWO_9000061))))
 SubClassOf(obo:SWO_0000056 ObjectAllValuesFrom(obo:SWO_0004001 obo:SWO_9000053))
+SubClassOf(obo:SWO_0000056 ObjectHasValue(obo:SWO_0004000 obo:SWO_2000028))
 
 # Class: obo:SWO_0000057 (ClustalX 2.1)
 
 AnnotationAssertion(rdfs:label obo:SWO_0000057 "ClustalX 2.1"@en)
 SubClassOf(obo:SWO_0000057 ObjectSomeValuesFrom(obo:RO_0002353 ObjectIntersectionOf(obo:SWO_9000055 ObjectHasValue(obo:RO_0000057 obo:SWO_9000061))))
 SubClassOf(obo:SWO_0000057 ObjectAllValuesFrom(obo:SWO_0004001 obo:SWO_9000052))
+SubClassOf(obo:SWO_0000057 ObjectHasValue(obo:SWO_0004000 obo:SWO_2000029))
 
 # Class: obo:SWO_0000058 (EBI Clustal W2 Web Tool)
 
@@ -1475,6 +1484,7 @@ SubClassOf(obo:SWO_0000071 ObjectSomeValuesFrom(obo:RO_0002353 ObjectIntersectio
 
 AnnotationAssertion(rdfs:label obo:SWO_0000072 "CRG TCoffee 9.02.r1228"@en)
 SubClassOf(obo:SWO_0000072 ObjectSomeValuesFrom(obo:RO_0002353 ObjectIntersectionOf(obo:SWO_9000055 ObjectHasValue(obo:RO_0000057 obo:SWO_9000062))))
+SubClassOf(obo:SWO_0000072 ObjectHasValue(obo:SWO_0004000 obo:SWO_2000032))
 
 # Class: obo:SWO_0000073 (Q)
 
@@ -1795,6 +1805,7 @@ SubClassOf(obo:SWO_0000143 obo:OBI_0200000)
 SubClassOf(obo:SWO_0000145 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectIntersectionOf(obo:IAO_0000027 ObjectSomeValuesFrom(obo:SWO_0004002 obo:SWO_3000071))))
 SubClassOf(obo:SWO_0000145 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectIntersectionOf(obo:IAO_0000027 ObjectSomeValuesFrom(obo:SWO_0004002 <http://edamontology.org/format_3003>))))
 SubClassOf(obo:SWO_0000145 ObjectSomeValuesFrom(obo:SWO_0000741 ObjectUnionOf(obo:SWO_0000146 obo:SWO_0000147)))
+SubClassOf(obo:SWO_0000145 ObjectHasValue(obo:SWO_0004000 obo:SWO_2000037))
 
 # Class: obo:SWO_0000146 (Python 2.6)
 
@@ -1980,6 +1991,7 @@ SubClassOf(obo:SWO_0000196 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectIntersecti
 SubClassOf(obo:SWO_0000201 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectIntersectionOf(obo:SWO_1100080 ObjectSomeValuesFrom(obo:SWO_0004002 <http://edamontology.org/format_2330>))))
 SubClassOf(obo:SWO_0000201 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000655)))
 SubClassOf(obo:SWO_0000201 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectIntersectionOf(obo:SWO_1100080 ObjectSomeValuesFrom(obo:SWO_0004002 <http://edamontology.org/format_2330>))))
+SubClassOf(obo:SWO_0000201 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000202 (GeneticsDesign)
 
@@ -1990,6 +2002,7 @@ SubClassOf(obo:SWO_0000202 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectIntersecti
 
 SubClassOf(obo:SWO_0000203 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000655)))
 SubClassOf(obo:SWO_0000203 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectIntersectionOf(obo:IAO_0000027 ObjectSomeValuesFrom(obo:SWO_0004002 obo:SWO_0000409))))
+SubClassOf(obo:SWO_0000203 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000205 (GenomeGraphs)
 
@@ -2533,6 +2546,7 @@ SubClassOf(obo:SWO_0000337 obo:IAO_0000064)
 # Class: obo:SWO_0000338 (RLMM)
 
 SubClassOf(obo:SWO_0000338 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectAllValuesFrom(obo:SWO_0004002 ObjectIntersectionOf(obo:SWO_0000449 obo:SWO_0000682))))
+SubClassOf(obo:SWO_0000338 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000339 (Regression model)
 
@@ -2557,11 +2571,13 @@ SubClassOf(obo:SWO_0000342 obo:IAO_0000064)
 # Class: obo:SWO_0000343 (RMAExpress)
 
 SubClassOf(obo:SWO_0000343 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectIntersectionOf(obo:IAO_0000027 ObjectAllValuesFrom(obo:SWO_0004002 ObjectUnionOf(obo:SWO_0000084 obo:SWO_1100054)))))
+SubClassOf(obo:SWO_0000343 ObjectHasValue(obo:SWO_0000394 obo:SWO_0000440))
 
 # Class: obo:SWO_0000346 (RMAGEML)
 
 SubClassOf(obo:SWO_0000346 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectAllValuesFrom(obo:SWO_0004002 <http://edamontology.org/format_3161>)))
 SubClassOf(obo:SWO_0000346 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectIntersectionOf(obo:SWO_1100080 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409))))
+SubClassOf(obo:SWO_0000346 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000347 (RNAither)
 
@@ -2570,27 +2586,33 @@ SubClassOf(obo:SWO_0000347 ObjectSomeValuesFrom(obo:SWO_0040005 ObjectIntersecti
 # Class: obo:SWO_0000348 (ROC)
 
 SubClassOf(obo:SWO_0000348 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409)))
+SubClassOf(obo:SWO_0000348 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000349 (RWebServices)
 
 SubClassOf(obo:SWO_0000349 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectAllValuesFrom(obo:SWO_0004002 ObjectIntersectionOf(obo:SWO_0000409 obo:SWO_0000516 obo:SWO_3000034))))
 SubClassOf(obo:SWO_0000349 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409)))
+SubClassOf(obo:SWO_0000349 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000350 (RankProd)
 
 SubClassOf(obo:SWO_0000350 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409)))
+SubClassOf(obo:SWO_0000350 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000353 (Rdbi)
 
 SubClassOf(obo:SWO_0000353 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409)))
+SubClassOf(obo:SWO_0000353 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000354 (RdbiPgSQL)
 
 SubClassOf(obo:SWO_0000354 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409)))
+SubClassOf(obo:SWO_0000354 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000355 (Rdisop)
 
 SubClassOf(obo:SWO_0000355 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409)))
+SubClassOf(obo:SWO_0000355 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000356 (RefPlus)
 
@@ -2599,17 +2621,20 @@ SubClassOf(obo:SWO_0000356 ObjectSomeValuesFrom(obo:SWO_0040005 ObjectIntersecti
 # Class: obo:SWO_0000359 (Rgraphviz)
 
 SubClassOf(obo:SWO_0000359 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409)))
+SubClassOf(obo:SWO_0000359 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000360 (Ringo)
 
 SubClassOf(obo:SWO_0000360 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectIntersectionOf(obo:SWO_0000661 ObjectAllValuesFrom(obo:SWO_0004002 <http://edamontology.org/format_2305>))))
 SubClassOf(obo:SWO_0000360 ObjectSomeValuesFrom(obo:SWO_0040005 ObjectIntersectionOf(obo:OBI_0200111 obo:SWO_7000015)))
 SubClassOf(obo:SWO_0000360 ObjectExactCardinality(2 obo:SWO_0000088 obo:SWO_1100080))
+SubClassOf(obo:SWO_0000360 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000361 (Rintact)
 
 SubClassOf(obo:SWO_0000361 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectAllValuesFrom(obo:SWO_0004002 <http://edamontology.org/format_2332>)))
 SubClassOf(obo:SWO_0000361 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409)))
+SubClassOf(obo:SWO_0000361 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000363 (Rnw)
 
@@ -2625,19 +2650,23 @@ SubClassOf(obo:SWO_0000364 obo:IAO_0000064)
 
 SubClassOf(obo:SWO_0000367 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectAllValuesFrom(obo:SWO_0004002 <http://edamontology.org/format_2332>)))
 SubClassOf(obo:SWO_0000367 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409)))
+SubClassOf(obo:SWO_0000367 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000368 (Rredland)
 
 SubClassOf(obo:SWO_0000368 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409)))
+SubClassOf(obo:SWO_0000368 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000369 (Rtreemix)
 
 SubClassOf(obo:SWO_0000369 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409)))
 SubClassOf(obo:SWO_0000369 ObjectSomeValuesFrom(obo:SWO_0000740 ObjectUnionOf(obo:SWO_0000592 obo:SWO_0000695)))
+SubClassOf(obo:SWO_0000369 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000370 (Ruuid)
 
 SubClassOf(obo:SWO_0000370 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409)))
+SubClassOf(obo:SWO_0000370 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000371 (S-Score algorithm)
 
@@ -2653,6 +2682,7 @@ SubClassOf(obo:SWO_0000372 obo:IAO_0000064)
 
 SubClassOf(obo:SWO_0000373 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectIntersectionOf(obo:SWO_0000661 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409))))
 SubClassOf(obo:SWO_0000373 ObjectSomeValuesFrom(obo:SWO_0000740 ObjectIntersectionOf(obo:SWO_0000595 obo:SWO_0000715)))
+SubClassOf(obo:SWO_0000373 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000374 (SAM)
 
@@ -2664,6 +2694,7 @@ SubClassOf(obo:SWO_0000374 obo:IAO_0000064)
 
 SubClassOf(obo:SWO_0000377 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectAllValuesFrom(obo:SWO_0004002 ObjectUnionOf(<http://edamontology.org/format_2585> obo:SWO_0000378))))
 SubClassOf(obo:SWO_0000377 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectAllValuesFrom(obo:SWO_0004002 ObjectUnionOf(<http://edamontology.org/format_2585> obo:SWO_0000378))))
+SubClassOf(obo:SWO_0000377 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000378 (SBMLR format)
 
@@ -2682,18 +2713,21 @@ SubClassOf(obo:SWO_0000382 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectIntersecti
 # Class: obo:SWO_0000383 (SLGI)
 
 SubClassOf(obo:SWO_0000383 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectIntersectionOf(obo:SWO_0000661 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409))))
+SubClassOf(obo:SWO_0000383 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000384 (SLqPCR)
 
 SubClassOf(obo:SWO_0000384 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409)))
 SubClassOf(obo:SWO_0000384 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectIntersectionOf(obo:SWO_0000661 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409))))
 SubClassOf(obo:SWO_0000384 ObjectSomeValuesFrom(obo:SWO_0040005 ObjectIntersectionOf(obo:SWO_7000015 obo:SWO_7000017)))
+SubClassOf(obo:SWO_0000384 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000385 (SMAP)
 
 SubClassOf(obo:SWO_0000385 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409)))
 SubClassOf(obo:SWO_0000385 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectIntersectionOf(obo:SWO_0000661 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409))))
 SubClassOf(obo:SWO_0000385 ObjectSomeValuesFrom(obo:SWO_0040005 ObjectIntersectionOf(obo:OBI_0200111 obo:SWO_7000017)))
+SubClassOf(obo:SWO_0000385 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000386 (SNPRMA algorithm)
 
@@ -2705,11 +2739,13 @@ SubClassOf(obo:SWO_0000386 obo:IAO_0000064)
 SubClassOf(obo:SWO_0000387 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409)))
 SubClassOf(obo:SWO_0000387 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectIntersectionOf(obo:SWO_0000661 obo:SWO_1100080)))
 SubClassOf(obo:SWO_0000387 ObjectSomeValuesFrom(obo:SWO_0040005 ObjectUnionOf(obo:OBI_0200111 obo:SWO_0000467 obo:SWO_7000017)))
+SubClassOf(obo:SWO_0000387 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000388 (SPIA)
 
 SubClassOf(obo:SWO_0000388 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectIntersectionOf(obo:SWO_0000661 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409))))
 SubClassOf(obo:SWO_0000388 ObjectSomeValuesFrom(obo:SWO_0040005 ObjectIntersectionOf(obo:SWO_7000017 obo:SWO_7000018)))
+SubClassOf(obo:SWO_0000388 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000389 (Semantic Similarity Measures)
 
@@ -2725,6 +2761,7 @@ SubClassOf(obo:SWO_0000389 obo:IAO_0000064)
 # Class: obo:SWO_0000390 (SSPA)
 
 SubClassOf(obo:SWO_0000390 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectIntersectionOf(obo:SWO_0000661 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409))))
+SubClassOf(obo:SWO_0000390 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000391 (SVDimpute algorithm)
 
@@ -2790,10 +2827,12 @@ SubClassOf(obo:SWO_0000415 obo:IAO_0000025)
 SubClassOf(obo:SWO_0000416 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409)))
 SubClassOf(obo:SWO_0000416 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectIntersectionOf(obo:SWO_0000575 obo:SWO_0000661)))
 SubClassOf(obo:SWO_0000416 ObjectSomeValuesFrom(obo:SWO_0040005 ObjectIntersectionOf(obo:SWO_0000467 obo:SWO_7000017)))
+SubClassOf(obo:SWO_0000416 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000422 (ShortRead)
 
 SubClassOf(obo:SWO_0000422 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409)))
+SubClassOf(obo:SWO_0000422 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000423 (Signaling Pathway Impact Analysis (SPIA) algorithm)
 
@@ -2814,6 +2853,7 @@ SubClassOf(obo:SWO_0000426 obo:IAO_0000064)
 
 SubClassOf(obo:SWO_0000435 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectIntersectionOf(obo:SWO_0000661 obo:SWO_1100080 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_3000015))))
 SubClassOf(obo:SWO_0000435 ObjectSomeValuesFrom(obo:SWO_0000740 ObjectIntersectionOf(obo:SWO_0000263 obo:SWO_0000321)))
+SubClassOf(obo:SWO_0000435 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000437 (Theodore Ts’o’s)
 
@@ -2824,6 +2864,7 @@ SubClassOf(obo:SWO_0000437 obo:IAO_0000064)
 
 SubClassOf(obo:SWO_0000438 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectUnionOf(obo:SWO_0000554 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409))))
 SubClassOf(obo:SWO_0000438 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectIntersectionOf(obo:SWO_0000554 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409))))
+SubClassOf(obo:SWO_0000438 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000441 (Variance-stabilizing transformation (VST) algorithm)
 
@@ -2834,6 +2875,7 @@ SubClassOf(obo:SWO_0000441 obo:IAO_0000064)
 
 SubClassOf(obo:SWO_0000442 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409)))
 SubClassOf(obo:SWO_0000442 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectIntersectionOf(obo:SWO_0000661 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409))))
+SubClassOf(obo:SWO_0000442 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000444 (WilcEbam)
 
@@ -2850,6 +2892,7 @@ SubClassOf(obo:SWO_0000445 obo:IAO_0000064)
 SubClassOf(obo:SWO_0000446 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectIntersectionOf(obo:SWO_0000661 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409))))
 SubClassOf(obo:SWO_0000446 ObjectSomeValuesFrom(obo:SWO_0000740 ObjectIntersectionOf(obo:SWO_0000277 obo:SWO_1100041)))
 SubClassOf(obo:SWO_0000446 ObjectSomeValuesFrom(obo:SWO_0040005 ObjectIntersectionOf(obo:SWO_7000013 obo:SWO_7000018)))
+SubClassOf(obo:SWO_0000446 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000449 (Xba.CQV and Xba.regions)
 
@@ -2865,15 +2908,18 @@ SubClassOf(obo:SWO_0000450 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectIntersecti
 # Class: obo:SWO_0000452 (affxparser)
 
 SubClassOf(obo:SWO_0000452 ObjectAllValuesFrom(obo:SWO_0000086 obo:SWO_3000060))
+SubClassOf(obo:SWO_0000452 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000453 (affyContam)
 
 SubClassOf(obo:SWO_0000453 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectAllValuesFrom(obo:SWO_0004002 ObjectUnionOf(obo:SWO_0000084 obo:SWO_3000059))))
 SubClassOf(obo:SWO_0000453 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectAllValuesFrom(obo:SWO_0004002 ObjectUnionOf(obo:SWO_0000084 obo:SWO_3000059))))
+SubClassOf(obo:SWO_0000453 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000454 (affyImGUI)
 
 SubClassOf(obo:SWO_0000454 ObjectSomeValuesFrom(obo:SWO_0000740 ObjectUnionOf(obo:SWO_0000318 obo:SWO_0000340)))
+SubClassOf(obo:SWO_0000454 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000455 (affyPLM)
 
@@ -2887,16 +2933,19 @@ SubClassOf(obo:SWO_0000455 ObjectSomeValuesFrom(obo:SWO_0040005 ObjectIntersecti
 SubClassOf(obo:SWO_0000456 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectAllValuesFrom(obo:SWO_0004002 ObjectUnionOf(obo:SWO_0000084 obo:SWO_3000059))))
 SubClassOf(obo:SWO_0000456 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectIntersectionOf(obo:SWO_0000661 ObjectSomeValuesFrom(obo:SWO_0004002 obo:SWO_0000409))))
 SubClassOf(obo:SWO_0000456 ObjectSomeValuesFrom(obo:SWO_0040005 ObjectIntersectionOf(obo:SWO_7000005 obo:SWO_7000010 obo:SWO_7000015)))
+SubClassOf(obo:SWO_0000456 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000457 (affyQCReport)
 
 SubClassOf(obo:SWO_0000457 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectSomeValuesFrom(obo:SWO_0004002 ObjectUnionOf(obo:SWO_0000084 obo:SWO_3000059))))
 SubClassOf(obo:SWO_0000457 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectIntersectionOf(obo:SWO_0000661 ObjectSomeValuesFrom(obo:SWO_0004002 obo:SWO_3000015))))
+SubClassOf(obo:SWO_0000457 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000458 (affyTiling)
 
 SubClassOf(obo:SWO_0000458 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectAllValuesFrom(obo:SWO_0004002 ObjectIntersectionOf(obo:SWO_0000084 obo:SWO_1100035))))
 SubClassOf(obo:SWO_0000458 ObjectSomeValuesFrom(obo:SWO_0040005 ObjectIntersectionOf(obo:SWO_7000010 obo:SWO_7000015)))
+SubClassOf(obo:SWO_0000458 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000459 (affycoretools)
 
@@ -2908,18 +2957,22 @@ SubClassOf(obo:SWO_0000459 ObjectSomeValuesFrom(obo:SWO_0000740 ObjectIntersecti
 
 SubClassOf(obo:SWO_0000460 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectAllValuesFrom(obo:SWO_0004002 ObjectUnionOf(obo:SWO_0000084 obo:SWO_1100054 obo:SWO_3000057 obo:SWO_3000059))))
 SubClassOf(obo:SWO_0000460 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectAllValuesFrom(obo:SWO_0004002 ObjectUnionOf(obo:SWO_0000084 obo:SWO_1100054 obo:SWO_3000057 obo:SWO_3000059))))
+SubClassOf(obo:SWO_0000460 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000461 (affypdnn)
 
 SubClassOf(obo:SWO_0000461 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectIntersectionOf(obo:SWO_1100080 ObjectSomeValuesFrom(obo:SWO_0004002 obo:SWO_0000409))))
+SubClassOf(obo:SWO_0000461 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000463 (altcdfenvs)
 
 SubClassOf(obo:SWO_0000463 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectAllValuesFrom(obo:SWO_0004002 <http://edamontology.org/format_1929>)))
+SubClassOf(obo:SWO_0000463 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000465 (annaffy)
 
 SubClassOf(obo:SWO_0000465 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409)))
+SubClassOf(obo:SWO_0000465 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000467 (data annotation)
 
@@ -2930,6 +2983,7 @@ SubClassOf(obo:SWO_0000467 obo:OBI_0200000)
 
 SubClassOf(obo:SWO_0000468 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409)))
 SubClassOf(obo:SWO_0000468 ObjectSomeValuesFrom(obo:SWO_0040005 ObjectIntersectionOf(obo:SWO_0000467 obo:SWO_0000553)))
+SubClassOf(obo:SWO_0000468 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000469 (Annotation data packages)
 
@@ -2940,10 +2994,12 @@ SubClassOf(obo:SWO_0000469 obo:IAO_0000027)
 
 SubClassOf(obo:SWO_0000471 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409)))
 SubClassOf(obo:SWO_0000471 ObjectSomeValuesFrom(obo:SWO_0040005 ObjectIntersectionOf(obo:SWO_7000005 obo:SWO_7000010 obo:SWO_7000015)))
+SubClassOf(obo:SWO_0000471 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000472 (arrayMvout)
 
 SubClassOf(obo:SWO_0000472 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectIntersectionOf(obo:SWO_0000661 ObjectAllValuesFrom(obo:SWO_0004002 ObjectIntersectionOf(obo:SWO_0000409 obo:SWO_3000018)))))
+SubClassOf(obo:SWO_0000472 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000473 (arrayQuality)
 
@@ -2954,6 +3010,7 @@ SubClassOf(obo:SWO_0000473 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectIntersecti
 
 SubClassOf(obo:SWO_0000474 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409)))
 SubClassOf(obo:SWO_0000474 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectIntersectionOf(obo:SWO_0000575 obo:SWO_0000661)))
+SubClassOf(obo:SWO_0000474 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000477 (Associative T method)
 
@@ -2968,16 +3025,19 @@ SubClassOf(obo:SWO_0000478 obo:IAO_0000064)
 # Class: obo:SWO_0000481 (betr)
 
 SubClassOf(obo:SWO_0000481 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409)))
+SubClassOf(obo:SWO_0000481 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000482 (bgafun)
 
 SubClassOf(obo:SWO_0000482 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectAllValuesFrom(obo:SWO_0004002 <http://edamontology.org/format_1929>)))
 SubClassOf(obo:SWO_0000482 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectIntersectionOf(obo:SWO_0000661 obo:SWO_1100080)))
+SubClassOf(obo:SWO_0000482 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000483 (bgx)
 
 SubClassOf(obo:SWO_0000483 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectAllValuesFrom(obo:SWO_0004002 ObjectUnionOf(obo:SWO_0000084 obo:SWO_3000059))))
 SubClassOf(obo:SWO_0000483 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectIntersectionOf(obo:SWO_0000661 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409))))
+SubClassOf(obo:SWO_0000483 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000484 (Bitmap object)
 
@@ -2988,6 +3048,7 @@ SubClassOf(obo:SWO_0000484 obo:IAO_0000027)
 
 SubClassOf(obo:SWO_0000485 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409)))
 SubClassOf(obo:SWO_0000485 ObjectSomeValuesFrom(obo:SWO_0000740 ObjectIntersectionOf(obo:SWO_0000250 obo:SWO_0000281)))
+SubClassOf(obo:SWO_0000485 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000487 (biocGraph)
 
@@ -2996,6 +3057,7 @@ SubClassOf(obo:SWO_0000487 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectIntersecti
 # Class: obo:SWO_0000489 (biomaRT)
 
 SubClassOf(obo:SWO_0000489 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectAllValuesFrom(obo:SWO_0004002 <http://edamontology.org/format_1929>)))
+SubClassOf(obo:SWO_0000489 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000490 (Bootstrap)
 
@@ -3028,6 +3090,7 @@ SubClassOf(obo:SWO_0000495 ObjectSomeValuesFrom(obo:SWO_0040005 ObjectIntersecti
 
 SubClassOf(obo:SWO_0000496 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409)))
 SubClassOf(obo:SWO_0000496 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectIntersectionOf(obo:SWO_0000661 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409))))
+SubClassOf(obo:SWO_0000496 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000497 (chamber slide format)
 
@@ -3066,6 +3129,7 @@ SubClassOf(obo:SWO_0000503 obo:IAO_0000064)
 
 SubClassOf(obo:SWO_0000504 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409)))
 SubClassOf(obo:SWO_0000504 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409)))
+SubClassOf(obo:SWO_0000504 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000505 (copa)
 
@@ -3073,16 +3137,19 @@ SubClassOf(obo:SWO_0000505 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectAllValuesF
 SubClassOf(obo:SWO_0000505 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectIntersectionOf(obo:SWO_0000661 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409))))
 SubClassOf(obo:SWO_0000505 ObjectSomeValuesFrom(obo:SWO_0000740 ObjectIntersectionOf(obo:SWO_0000267 obo:SWO_1100102)))
 SubClassOf(obo:SWO_0000505 ObjectSomeValuesFrom(obo:SWO_0040005 ObjectIntersectionOf(obo:SWO_7000017 obo:SWO_7000018)))
+SubClassOf(obo:SWO_0000505 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000506 (cosmo)
 
 SubClassOf(obo:SWO_0000506 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectAllValuesFrom(obo:SWO_0004002 ObjectUnionOf(<http://edamontology.org/format_1929> obo:SWO_0000409))))
 SubClassOf(obo:SWO_0000506 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectIntersectionOf(<http://edamontology.org/data_2968> ObjectUnionOf(obo:SWO_0000575 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409)))))
+SubClassOf(obo:SWO_0000506 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000507 (cosmoGUI)
 
 SubClassOf(obo:SWO_0000507 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectAllValuesFrom(obo:SWO_0004002 ObjectUnionOf(<http://edamontology.org/format_1929> obo:SWO_0000409))))
 SubClassOf(obo:SWO_0000507 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectIntersectionOf(<http://edamontology.org/data_2968> ObjectUnionOf(obo:SWO_0000575 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409)))))
+SubClassOf(obo:SWO_0000507 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000508 (covdesc file)
 
@@ -3101,15 +3168,18 @@ SubClassOf(obo:SWO_0000509 obo:OBI_0200000)
 
 SubClassOf(obo:SWO_0000510 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectAllValuesFrom(obo:SWO_0004002 ObjectUnionOf(obo:SWO_0000084 obo:SWO_3000059))))
 SubClassOf(obo:SWO_0000510 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectIntersectionOf(obo:SWO_0000661 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000684))))
+SubClassOf(obo:SWO_0000510 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000512 (ctc)
 
 SubClassOf(obo:SWO_0000512 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectIntersectionOf(<http://edamontology.org/data_1636> ObjectAllValuesFrom(obo:SWO_0004002 ObjectUnionOf(<http://edamontology.org/format_1910> obo:SWO_0000493 obo:SWO_0000569)))))
+SubClassOf(obo:SWO_0000512 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000514 (daMA)
 
 SubClassOf(obo:SWO_0000514 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409)))
 SubClassOf(obo:SWO_0000514 ObjectSomeValuesFrom(obo:SWO_0000740 ObjectIntersectionOf(obo:SWO_0000531 obo:SWO_1100102)))
+SubClassOf(obo:SWO_0000514 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000516 (.data)
 
@@ -3141,6 +3211,7 @@ SubClassOf(obo:SWO_0000522 ObjectSomeValuesFrom(obo:SWO_0040005 ObjectIntersecti
 
 SubClassOf(obo:SWO_0000523 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectUnionOf(ObjectIntersectionOf(obo:SWO_1100080 ObjectAllValuesFrom(obo:SWO_0004002 <http://edamontology.org/format_3162>)) ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409))))
 SubClassOf(obo:SWO_0000523 ObjectSomeValuesFrom(obo:SWO_0040005 ObjectIntersectionOf(obo:SWO_7000005 obo:SWO_7000010 obo:SWO_7000015)))
+SubClassOf(obo:SWO_0000523 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000524 (Dynamic programming algorithm)
 
@@ -3150,12 +3221,14 @@ SubClassOf(obo:SWO_0000524 obo:IAO_0000064)
 # Class: obo:SWO_0000525 (ecolitk)
 
 SubClassOf(obo:SWO_0000525 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectIntersectionOf(obo:SWO_0000661 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409))))
+SubClassOf(obo:SWO_0000525 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000526 (edd)
 
 SubClassOf(obo:SWO_0000526 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409)))
 SubClassOf(obo:SWO_0000526 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectIntersectionOf(obo:SWO_0000661 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409))))
 SubClassOf(obo:SWO_0000526 ObjectSomeValuesFrom(obo:SWO_0040005 ObjectIntersectionOf(obo:SWO_7000017 obo:SWO_7000018)))
+SubClassOf(obo:SWO_0000526 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000527 (edgeR)
 
@@ -3168,6 +3241,7 @@ SubClassOf(obo:SWO_0000528 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectAllValuesF
 SubClassOf(obo:SWO_0000528 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectAllValuesFrom(obo:SWO_0004002 ObjectUnionOf(obo:SWO_0000084 obo:SWO_1100054 obo:SWO_3000057 obo:SWO_3000059))))
 SubClassOf(obo:SWO_0000528 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectIntersectionOf(obo:SWO_0000661 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409))))
 SubClassOf(obo:SWO_0000528 ObjectSomeValuesFrom(obo:SWO_0000740 ObjectIntersectionOf(obo:SWO_0000340 obo:SWO_1100102)))
+SubClassOf(obo:SWO_0000528 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000529 (explorase)
 
@@ -3183,60 +3257,71 @@ SubClassOf(obo:SWO_0000531 obo:IAO_0000064)
 SubClassOf(obo:SWO_0000532 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectAllValuesFrom(obo:SWO_0004002 ObjectUnionOf(obo:SWO_0000084 obo:SWO_3000059))))
 SubClassOf(obo:SWO_0000532 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectIntersectionOf(<http://edamontology.org/data_1636> obo:SWO_0000661 obo:SWO_1100080)))
 SubClassOf(obo:SWO_0000532 ObjectSomeValuesFrom(obo:SWO_0000740 ObjectIntersectionOf(obo:SWO_0000340 obo:SWO_0000595 obo:SWO_1100011 obo:SWO_1100102)))
+SubClassOf(obo:SWO_0000532 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000533 (fbat)
 
 SubClassOf(obo:SWO_0000533 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000655)))
 SubClassOf(obo:SWO_0000533 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409)))
 SubClassOf(obo:SWO_0000533 ObjectSomeValuesFrom(obo:SWO_0000740 ObjectIntersectionOf(obo:SWO_0000221 obo:SWO_0000277)))
+SubClassOf(obo:SWO_0000533 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000534 (fdrame)
 
 SubClassOf(obo:SWO_0000534 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409)))
 SubClassOf(obo:SWO_0000534 ObjectSomeValuesFrom(obo:SWO_0000740 ObjectIntersectionOf(obo:SWO_1100011 obo:SWO_1100102)))
+SubClassOf(obo:SWO_0000534 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000536 (flagme)
 
 SubClassOf(obo:SWO_0000536 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectAllValuesFrom(obo:SWO_0004002 ObjectUnionOf(obo:SWO_1100054 obo:SWO_3000057))))
 SubClassOf(obo:SWO_0000536 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectIntersectionOf(obo:SWO_0000661 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409))))
 SubClassOf(obo:SWO_0000536 ObjectSomeValuesFrom(obo:SWO_0000740 ObjectIntersectionOf(obo:SWO_0000524 obo:SWO_1100009)))
+SubClassOf(obo:SWO_0000536 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000537 (flowClust)
 
 SubClassOf(obo:SWO_0000537 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectAllValuesFrom(obo:SWO_0004002 ObjectUnionOf(obo:SWO_0000409 obo:SWO_3000061))))
 SubClassOf(obo:SWO_0000537 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectIntersectionOf(obo:SWO_0000661 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409))))
 SubClassOf(obo:SWO_0000537 ObjectSomeValuesFrom(obo:SWO_0000740 ObjectIntersectionOf(obo:SWO_0000629 obo:SWO_1100041 obo:SWO_1100096)))
+SubClassOf(obo:SWO_0000537 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000538 (flowCore)
 
 SubClassOf(obo:SWO_0000538 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectAllValuesFrom(obo:SWO_0004002 ObjectUnionOf(obo:SWO_0000409 obo:SWO_3000061))))
 SubClassOf(obo:SWO_0000538 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectIntersectionOf(obo:SWO_0000661 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409))))
+SubClassOf(obo:SWO_0000538 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000539 (flowFlowJo)
 
 SubClassOf(obo:SWO_0000539 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectAllValuesFrom(obo:SWO_0004002 <http://edamontology.org/format_2332>)))
 SubClassOf(obo:SWO_0000539 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_3000061)))
 SubClassOf(obo:SWO_0000539 ObjectSomeValuesFrom(obo:SWO_0040005 ObjectIntersectionOf(obo:SWO_0000648 obo:SWO_7000017)))
+SubClassOf(obo:SWO_0000539 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000540 (flowQ)
 
 SubClassOf(obo:SWO_0000540 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_3000061)))
 SubClassOf(obo:SWO_0000540 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectIntersectionOf(obo:SWO_0000575 obo:SWO_0000661)))
+SubClassOf(obo:SWO_0000540 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000541 (flowStats)
 
 SubClassOf(obo:SWO_0000541 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_3000061)))
 SubClassOf(obo:SWO_0000541 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectIntersectionOf(obo:SWO_0000661 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409))))
+SubClassOf(obo:SWO_0000541 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000542 (flowUtils)
 
 SubClassOf(obo:SWO_0000542 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_3000061)))
 SubClassOf(obo:SWO_0000542 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectAllValuesFrom(obo:SWO_0004002 <http://edamontology.org/format_2332>)))
+SubClassOf(obo:SWO_0000542 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000543 (flowViz)
 
 SubClassOf(obo:SWO_0000543 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_3000061)))
 SubClassOf(obo:SWO_0000543 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectIntersectionOf(obo:SWO_0000661 obo:SWO_1100080)))
+SubClassOf(obo:SWO_0000543 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000544 (gaga)
 
@@ -3244,12 +3329,14 @@ SubClassOf(obo:SWO_0000544 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectAllValuesF
 SubClassOf(obo:SWO_0000544 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectIntersectionOf(obo:SWO_0000661 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409))))
 SubClassOf(obo:SWO_0000544 ObjectSomeValuesFrom(obo:SWO_0000740 ObjectIntersectionOf(obo:SWO_0000172 obo:SWO_1100102)))
 SubClassOf(obo:SWO_0000544 ObjectSomeValuesFrom(obo:SWO_0040005 ObjectIntersectionOf(obo:SWO_7000017 obo:SWO_7000018)))
+SubClassOf(obo:SWO_0000544 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000547 (gcrma)
 
 SubClassOf(obo:SWO_0000547 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectAllValuesFrom(obo:SWO_0004002 ObjectUnionOf(obo:SWO_0000084 obo:SWO_3000059))))
 SubClassOf(obo:SWO_0000547 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409)))
 SubClassOf(obo:SWO_0000547 ObjectSomeValuesFrom(obo:SWO_0040005 ObjectIntersectionOf(obo:SWO_7000010 obo:SWO_7000015)))
+SubClassOf(obo:SWO_0000547 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000548 (gct)
 
@@ -3265,11 +3352,13 @@ SubClassOf(obo:SWO_0000549 ObjectSomeValuesFrom(obo:SWO_0040005 ObjectIntersecti
 # Class: obo:SWO_0000550 (gene2pathway)
 
 SubClassOf(obo:SWO_0000550 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409)))
+SubClassOf(obo:SWO_0000550 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000551 (geneRecommender)
 
 SubClassOf(obo:SWO_0000551 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409)))
 SubClassOf(obo:SWO_0000551 ObjectSomeValuesFrom(obo:SWO_0040005 ObjectIntersectionOf(obo:SWO_7000015 obo:SWO_7000018)))
+SubClassOf(obo:SWO_0000551 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000552 (Gene array analysis algorithm)
 
@@ -3289,6 +3378,7 @@ SubClassOf(obo:SWO_0000554 obo:IAO_0000027)
 # Class: obo:SWO_0000555 (genefilter)
 
 SubClassOf(obo:SWO_0000555 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409)))
+SubClassOf(obo:SWO_0000555 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000556 (genemeta)
 
@@ -3298,6 +3388,7 @@ SubClassOf(obo:SWO_0000556 ObjectSomeValuesFrom(obo:SWO_0000740 ObjectIntersecti
 
 SubClassOf(obo:SWO_0000558 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectAllValuesFrom(obo:SWO_0004002 ObjectIntersectionOf(<http://edamontology.org/format_2305> obo:SWO_0000409))))
 SubClassOf(obo:SWO_0000558 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409)))
+SubClassOf(obo:SWO_0000558 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000560 (Global test)
 
@@ -3308,6 +3399,7 @@ SubClassOf(obo:SWO_0000560 obo:IAO_0000064)
 # Class: obo:SWO_0000561 (globaltest)
 
 SubClassOf(obo:SWO_0000561 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectIntersectionOf(obo:SWO_0000661 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409))))
+SubClassOf(obo:SWO_0000561 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000562 (gmt format)
 
@@ -3321,11 +3413,13 @@ SubClassOf(obo:SWO_0000563 ObjectSomeValuesFrom(obo:SWO_0040005 ObjectIntersecti
 # Class: obo:SWO_0000564 (goTools)
 
 SubClassOf(obo:SWO_0000564 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectIntersectionOf(obo:SWO_0000661 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409))))
+SubClassOf(obo:SWO_0000564 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000565 (gpls)
 
 SubClassOf(obo:SWO_0000565 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409)))
 SubClassOf(obo:SWO_0000565 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409)))
+SubClassOf(obo:SWO_0000565 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000566 (gpr format)
 
@@ -3337,6 +3431,7 @@ SubClassOf(obo:SWO_0000566 obo:SWO_3000046)
 
 SubClassOf(obo:SWO_0000567 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409)))
 SubClassOf(obo:SWO_0000567 ObjectSomeValuesFrom(obo:SWO_0040005 ObjectIntersectionOf(obo:SWO_1100074 obo:SWO_7000017)))
+SubClassOf(obo:SWO_0000567 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000569 (gtr)
 
@@ -3352,6 +3447,7 @@ SubClassOf(obo:SWO_0000570 <http://edamontology.org/format_2332>)
 
 SubClassOf(obo:SWO_0000572 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409)))
 SubClassOf(obo:SWO_0000572 ObjectSomeValuesFrom(obo:SWO_0040005 ObjectIntersectionOf(obo:OBI_0200111 obo:SWO_7000015)))
+SubClassOf(obo:SWO_0000572 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000573 (Hierarchical clustering)
 
@@ -3377,6 +3473,7 @@ SubClassOf(obo:SWO_0000576 obo:IAO_0000064)
 # Class: obo:SWO_0000577 (hypergraph)
 
 SubClassOf(obo:SWO_0000577 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409)))
+SubClassOf(obo:SWO_0000577 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000578 (Icens)
 
@@ -3387,6 +3484,7 @@ SubClassOf(obo:SWO_0000578 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectIntersecti
 
 SubClassOf(obo:SWO_0000579 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409)))
 SubClassOf(obo:SWO_0000579 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectIntersectionOf(<http://edamontology.org/data_2968> obo:SWO_0000661)))
+SubClassOf(obo:SWO_0000579 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000582 (iterativeBMA)
 
@@ -3395,6 +3493,7 @@ SubClassOf(obo:SWO_0000582 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectIntersecti
 # Class: obo:SWO_0000583 (iterativeBMAsurv)
 
 SubClassOf(obo:SWO_0000583 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409)))
+SubClassOf(obo:SWO_0000583 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000584 (Iterative local regression and model selection)
 
@@ -3419,10 +3518,12 @@ SubClassOf(obo:SWO_0000589 obo:IAO_0000064)
 # Class: obo:SWO_0000590 (keggorth)
 
 SubClassOf(obo:SWO_0000590 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409)))
+SubClassOf(obo:SWO_0000590 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000591 (lapmix)
 
 SubClassOf(obo:SWO_0000591 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectIntersectionOf(obo:SWO_0000661 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409))))
+SubClassOf(obo:SWO_0000591 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000592 (Likelihood method)
 
@@ -3432,10 +3533,13 @@ SubClassOf(obo:SWO_0000592 obo:IAO_0000064)
 # Class: obo:SWO_0000593 (limma)
 
 SubClassOf(obo:SWO_0000593 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectIntersectionOf(obo:SWO_1100080 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_3000016))))
+SubClassOf(obo:SWO_0000593 ObjectHasValue(obo:SWO_0000394 obo:SWO_0000443))
+SubClassOf(obo:SWO_0000593 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000594 (limmaGUI)
 
 SubClassOf(obo:SWO_0000594 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectIntersectionOf(obo:SWO_1100080 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_3000016))))
+SubClassOf(obo:SWO_0000594 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000595 (Linear modelling)
 
@@ -3461,6 +3565,7 @@ SubClassOf(obo:SWO_0000598 obo:IAO_0000098)
 
 SubClassOf(obo:SWO_0000599 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000600)))
 SubClassOf(obo:SWO_0000599 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectIntersectionOf(obo:SWO_0000661 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409))))
+SubClassOf(obo:SWO_0000599 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000600 (logicFS dataset)
 
@@ -3472,6 +3577,7 @@ SubClassOf(obo:SWO_0000600 obo:IAO_0000098)
 SubClassOf(obo:SWO_0000601 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectAllValuesFrom(obo:SWO_0004002 ObjectUnionOf(obo:SWO_0000084 obo:SWO_3000059))))
 SubClassOf(obo:SWO_0000601 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409)))
 SubClassOf(obo:SWO_0000601 ObjectSomeValuesFrom(obo:SWO_0000740 ObjectIntersectionOf(obo:SWO_0000602 obo:SWO_0000715)))
+SubClassOf(obo:SWO_0000601 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000602 (Logit-t algorithm)
 
@@ -3481,16 +3587,19 @@ SubClassOf(obo:SWO_0000602 obo:IAO_0000064)
 # Class: obo:SWO_0000603 (lumi)
 
 SubClassOf(obo:SWO_0000603 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409)))
+SubClassOf(obo:SWO_0000603 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000604 (maCorrPlot)
 
 SubClassOf(obo:SWO_0000604 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectAllValuesFrom(obo:SWO_0004002 ObjectUnionOf(obo:SWO_0000615 obo:SWO_0000687))))
 SubClassOf(obo:SWO_0000604 ObjectSomeValuesFrom(obo:SWO_0040005 ObjectIntersectionOf(obo:OBI_0200111 obo:SWO_7000011 obo:SWO_7000015)))
+SubClassOf(obo:SWO_0000604 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000605 (maDB)
 
 SubClassOf(obo:SWO_0000605 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectIntersectionOf(obo:SWO_0000661 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409))))
 SubClassOf(obo:SWO_0000605 ObjectSomeValuesFrom(obo:SWO_0040005 ObjectIntersectionOf(obo:OBI_0200111 obo:SWO_7000018)))
+SubClassOf(obo:SWO_0000605 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000606 (maSigPro)
 
@@ -3524,16 +3633,19 @@ SubClassOf(obo:SWO_0000610 ObjectSomeValuesFrom(obo:SWO_0040005 ObjectIntersecti
 
 SubClassOf(obo:SWO_0000611 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectAllValuesFrom(obo:SWO_0004002 ObjectUnionOf(<http://edamontology.org/format_1929> obo:SWO_1100054 obo:SWO_3000057))))
 SubClassOf(obo:SWO_0000611 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409)))
+SubClassOf(obo:SWO_0000611 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000612 (makecdfenv)
 
 SubClassOf(obo:SWO_0000612 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectAllValuesFrom(obo:SWO_0004002 ObjectUnionOf(obo:SWO_1100054 obo:SWO_3000057))))
 SubClassOf(obo:SWO_0000612 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409)))
+SubClassOf(obo:SWO_0000612 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000613 (marray)
 
 SubClassOf(obo:SWO_0000613 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectIntersectionOf(obo:SWO_0000554 obo:SWO_1100080)))
 SubClassOf(obo:SWO_0000613 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectUnionOf(obo:SWO_0000661 ObjectIntersectionOf(obo:SWO_1100080 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000566)))))
+SubClassOf(obo:SWO_0000613 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000614 (MAS5)
 
@@ -3549,6 +3661,7 @@ SubClassOf(obo:SWO_0000615 <http://edamontology.org/format_2330>)
 
 SubClassOf(obo:SWO_0000616 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectAllValuesFrom(obo:SWO_0004002 ObjectUnionOf(obo:SWO_0000084 obo:SWO_0000409 obo:SWO_3000059))))
 SubClassOf(obo:SWO_0000616 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_1100054)))
+SubClassOf(obo:SWO_0000616 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000617 (mdqc)
 
@@ -3563,6 +3676,7 @@ SubClassOf(obo:SWO_0000618 obo:IAO_0000064)
 # Class: obo:SWO_0000619 (metaArray)
 
 SubClassOf(obo:SWO_0000619 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectIntersectionOf(obo:SWO_0000661 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409))))
+SubClassOf(obo:SWO_0000619 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000620 (Meta data)
 
@@ -3572,15 +3686,18 @@ SubClassOf(obo:SWO_0000620 obo:IAO_0000027)
 # Class: obo:SWO_0000621 (metahdep)
 
 SubClassOf(obo:SWO_0000621 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectIntersectionOf(obo:SWO_0000661 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409))))
+SubClassOf(obo:SWO_0000621 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000622 (miRNApath)
 
 SubClassOf(obo:SWO_0000622 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectIntersectionOf(<http://edamontology.org/data_1636> ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409))))
+SubClassOf(obo:SWO_0000622 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000623 (microRNA)
 
 SubClassOf(obo:SWO_0000623 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409)))
 SubClassOf(obo:SWO_0000623 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409)))
+SubClassOf(obo:SWO_0000623 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000625 (minet)
 
@@ -3611,6 +3728,7 @@ SubClassOf(obo:SWO_0000629 obo:IAO_0000064)
 # Class: obo:SWO_0000630 (multtest)
 
 SubClassOf(obo:SWO_0000630 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409)))
+SubClassOf(obo:SWO_0000630 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000631 (Negative binomial distribution)
 
@@ -3629,22 +3747,26 @@ SubClassOf(obo:SWO_0000633 obo:IAO_0000064)
 # Class: obo:SWO_0000635 (nnNorm)
 
 SubClassOf(obo:SWO_0000635 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectUnionOf(<http://edamontology.org/data_2968> obo:SWO_0000661 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409))))
+SubClassOf(obo:SWO_0000635 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000636 (nudge)
 
 SubClassOf(obo:SWO_0000636 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409)))
 SubClassOf(obo:SWO_0000636 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409)))
+SubClassOf(obo:SWO_0000636 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000637 (occugene)
 
 SubClassOf(obo:SWO_0000637 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409)))
 SubClassOf(obo:SWO_0000637 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409)))
+SubClassOf(obo:SWO_0000637 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000638 (oligo)
 
 SubClassOf(obo:SWO_0000638 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectAllValuesFrom(obo:SWO_0004002 ObjectUnionOf(obo:SWO_0000084 obo:SWO_3000059))))
 SubClassOf(obo:SWO_0000638 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409)))
 SubClassOf(obo:SWO_0000638 ObjectSomeValuesFrom(obo:SWO_0000740 ObjectIntersectionOf(obo:SWO_0000386 obo:SWO_1100058)))
+SubClassOf(obo:SWO_0000638 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000640 (OMICS data)
 
@@ -3657,10 +3779,12 @@ SubClassOf(obo:SWO_0000641 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectUnionOf(ob
 SubClassOf(obo:SWO_0000641 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectIntersectionOf(obo:SWO_0000661 obo:SWO_1100080 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_3000015))))
 SubClassOf(obo:SWO_0000641 ObjectSomeValuesFrom(obo:SWO_0000740 ObjectIntersectionOf(obo:SWO_0000339 obo:SWO_0000340 obo:SWO_0000374 obo:SWO_1100102)))
 SubClassOf(obo:SWO_0000641 ObjectSomeValuesFrom(obo:SWO_0040005 ObjectIntersectionOf(obo:OBI_0200111 obo:SWO_7000011 obo:SWO_7000015 obo:SWO_7000016 obo:SWO_7000017 obo:SWO_7000018)))
+SubClassOf(obo:SWO_0000641 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000642 (ontoTools)
 
 SubClassOf(obo:SWO_0000642 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409)))
+SubClassOf(obo:SWO_0000642 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000644 (pair file)
 
@@ -3670,17 +3794,20 @@ SubClassOf(obo:SWO_0000644 obo:IAO_0000098)
 # Class: obo:SWO_0000645 (pamr)
 
 SubClassOf(obo:SWO_0000645 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectIntersectionOf(obo:SWO_0000661 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409))))
+SubClassOf(obo:SWO_0000645 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000646 (panp)
 
 SubClassOf(obo:SWO_0000646 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectIntersectionOf(obo:SWO_0000554 ObjectAllValuesFrom(obo:SWO_0004002 ObjectUnionOf(obo:SWO_0000084 obo:SWO_3000059)))))
 SubClassOf(obo:SWO_0000646 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectIntersectionOf(obo:SWO_0000661 obo:SWO_1100081)))
 SubClassOf(obo:SWO_0000646 ObjectSomeValuesFrom(obo:SWO_0040005 ObjectIntersectionOf(obo:SWO_0000553 obo:SWO_7000017)))
+SubClassOf(obo:SWO_0000646 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000647 (parody)
 
 SubClassOf(obo:SWO_0000647 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409)))
 SubClassOf(obo:SWO_0000647 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectIntersectionOf(obo:SWO_0000661 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409))))
+SubClassOf(obo:SWO_0000647 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000648 (parse)
 
@@ -3696,18 +3823,22 @@ SubClassOf(obo:SWO_0000649 ObjectSomeValuesFrom(obo:SWO_0040005 ObjectIntersecti
 SubClassOf(obo:SWO_0000650 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409)))
 SubClassOf(obo:SWO_0000650 ObjectSomeValuesFrom(obo:SWO_0000740 ObjectIntersectionOf(obo:SWO_0000306 obo:SWO_0000391 obo:SWO_1100041 obo:SWO_1100096)))
 SubClassOf(obo:SWO_0000650 ObjectSomeValuesFrom(obo:SWO_0040005 ObjectIntersectionOf(obo:OBI_0200111 obo:SWO_7000013)))
+SubClassOf(obo:SWO_0000650 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000651 (pcot2)
 
 SubClassOf(obo:SWO_0000651 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectIntersectionOf(obo:SWO_0000661 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_3000017))))
+SubClassOf(obo:SWO_0000651 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000653 (pdInfoBuilder)
 
 SubClassOf(obo:SWO_0000653 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectIntersectionOf(obo:SWO_1100080 obo:SWO_1100081 ObjectAllValuesFrom(obo:SWO_0004002 ObjectUnionOf(obo:SWO_1100054 obo:SWO_3000057)))))
+SubClassOf(obo:SWO_0000653 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000654 (pdmclass)
 
 SubClassOf(obo:SWO_0000654 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectIntersectionOf(obo:SWO_0000661 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409))))
+SubClassOf(obo:SWO_0000654 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000655 (pedigree data file)
 
@@ -3717,21 +3848,25 @@ SubClassOf(obo:SWO_0000655 obo:IAO_0000098)
 # Class: obo:SWO_0000656 (pgUtils)
 
 SubClassOf(obo:SWO_0000656 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000598)))
+SubClassOf(obo:SWO_0000656 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000657 (pickgene)
 
 SubClassOf(obo:SWO_0000657 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409)))
 SubClassOf(obo:SWO_0000657 ObjectSomeValuesFrom(obo:SWO_0000740 ObjectIntersectionOf(obo:SWO_0000267 obo:SWO_0000552)))
 SubClassOf(obo:SWO_0000657 ObjectSomeValuesFrom(obo:SWO_0040005 ObjectIntersectionOf(obo:SWO_7000011 obo:SWO_7000017 obo:SWO_7000018)))
+SubClassOf(obo:SWO_0000657 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000658 (pkgDepTools)
 
 SubClassOf(obo:SWO_0000658 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409)))
+SubClassOf(obo:SWO_0000658 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000659 (plgem)
 
 SubClassOf(obo:SWO_0000659 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectIntersectionOf(obo:SWO_0000661 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409))))
 SubClassOf(obo:SWO_0000659 ObjectSomeValuesFrom(obo:SWO_0040005 ObjectIntersectionOf(obo:SWO_7000017 obo:SWO_7000018)))
+SubClassOf(obo:SWO_0000659 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000661 (Graph plot)
 
@@ -3744,6 +3879,7 @@ SubClassOf(obo:SWO_0000662 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectAllValuesF
 SubClassOf(obo:SWO_0000662 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectIntersectionOf(obo:SWO_0000661 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409))))
 SubClassOf(obo:SWO_0000662 ObjectSomeValuesFrom(obo:SWO_0000740 ObjectIntersectionOf(obo:SWO_0000255 obo:SWO_0000320)))
 SubClassOf(obo:SWO_0000662 ObjectSomeValuesFrom(obo:SWO_0040005 ObjectIntersectionOf(obo:SWO_7000011 obo:SWO_7000015 obo:SWO_7000018)))
+SubClassOf(obo:SWO_0000662 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000664 (Position weight matrix (PWM ))
 
@@ -3753,16 +3889,19 @@ SubClassOf(obo:SWO_0000664 obo:IAO_0000064)
 # Class: obo:SWO_0000665 (ppiStats)
 
 SubClassOf(obo:SWO_0000665 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectIntersectionOf(obo:SWO_0000661 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409))))
+SubClassOf(obo:SWO_0000665 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000666 (prada)
 
 SubClassOf(obo:SWO_0000666 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectIntersectionOf(obo:SWO_1100099 ObjectSomeValuesFrom(obo:SWO_0004002 obo:SWO_3000062) ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_3000062))))
 SubClassOf(obo:SWO_0000666 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectIntersectionOf(obo:SWO_0000661 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409))))
+SubClassOf(obo:SWO_0000666 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000667 (preprocessCore)
 
 SubClassOf(obo:SWO_0000667 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409)))
 SubClassOf(obo:SWO_0000667 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409)))
+SubClassOf(obo:SWO_0000667 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000669 (puma)
 
@@ -3770,6 +3909,7 @@ SubClassOf(obo:SWO_0000669 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectAllValuesF
 SubClassOf(obo:SWO_0000669 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectIntersectionOf(obo:SWO_0000661 obo:SWO_1100081)))
 SubClassOf(obo:SWO_0000669 ObjectSomeValuesFrom(obo:SWO_0000740 ObjectIntersectionOf(obo:SWO_0000323 obo:SWO_0000340)))
 SubClassOf(obo:SWO_0000669 ObjectSomeValuesFrom(obo:SWO_0040005 ObjectIntersectionOf(obo:SWO_7000015 obo:SWO_7000018)))
+SubClassOf(obo:SWO_0000669 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000670 (qPCR data)
 
@@ -3784,6 +3924,7 @@ SubClassOf(obo:SWO_0000671 ObjectSomeValuesFrom(obo:SWO_0000740 ObjectIntersecti
 
 SubClassOf(obo:SWO_0000672 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectIntersectionOf(obo:SWO_0000661 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409))))
 SubClassOf(obo:SWO_0000672 ObjectSomeValuesFrom(obo:SWO_0000740 ObjectIntersectionOf(obo:SWO_0000315 obo:SWO_0000478)))
+SubClassOf(obo:SWO_0000672 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000673 (Quantile normalization)
 
@@ -3812,6 +3953,7 @@ SubClassOf(obo:SWO_0000677 ObjectSomeValuesFrom(obo:SWO_0040005 ObjectIntersecti
 SubClassOf(obo:SWO_0000678 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectAllValuesFrom(obo:SWO_0004002 ObjectUnionOf(obo:SWO_0000084 obo:SWO_1100035))))
 SubClassOf(obo:SWO_0000678 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectAllValuesFrom(obo:SWO_0004002 ObjectUnionOf(obo:SWO_0000084 obo:SWO_1100035))))
 SubClassOf(obo:SWO_0000678 ObjectSomeValuesFrom(obo:SWO_0040005 ObjectIntersectionOf(obo:SWO_0000553 obo:SWO_0000648 obo:SWO_7000015)))
+SubClassOf(obo:SWO_0000678 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000679 (rama)
 
@@ -3819,6 +3961,7 @@ SubClassOf(obo:SWO_0000679 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectIntersecti
 SubClassOf(obo:SWO_0000679 ObjectSomeValuesFrom(obo:SWO_0000740 ObjectIntersectionOf(obo:SWO_0000277 obo:SWO_1100041)))
 SubClassOf(obo:SWO_0000679 ObjectSomeValuesFrom(obo:SWO_0040005 ObjectIntersectionOf(obo:SWO_7000017 obo:SWO_7000018)))
 SubClassOf(obo:SWO_0000679 ObjectExactCardinality(2 obo:SWO_0000088 obo:SWO_0000554))
+SubClassOf(obo:SWO_0000679 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000680 (Rank-invariant set normalization)
 
@@ -3838,6 +3981,7 @@ SubClassOf(obo:SWO_0000682 obo:SWO_3000042)
 # Class: obo:SWO_0000683 (rbsurv)
 
 SubClassOf(obo:SWO_0000683 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409)))
+SubClassOf(obo:SWO_0000683 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000684 (rda)
 
@@ -3852,6 +3996,7 @@ SubClassOf(obo:SWO_0000685 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectIntersecti
 
 SubClassOf(obo:SWO_0000686 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_3000061)))
 SubClassOf(obo:SWO_0000686 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectIntersectionOf(obo:SWO_0000661 obo:SWO_1100080)))
+SubClassOf(obo:SWO_0000686 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000687 (.rma format)
 
@@ -3863,27 +4008,32 @@ SubClassOf(obo:SWO_0000687 obo:SWO_3000079)
 SubClassOf(obo:SWO_0000688 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectAllValuesFrom(obo:SWO_0004002 <http://edamontology.org/format_2585>)))
 SubClassOf(obo:SWO_0000688 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectAllValuesFrom(obo:SWO_0004002 <http://edamontology.org/format_2332>)))
 SubClassOf(obo:SWO_0000688 ObjectSomeValuesFrom(obo:SWO_0040005 ObjectIntersectionOf(obo:SWO_0000648 obo:SWO_7000013)))
+SubClassOf(obo:SWO_0000688 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000689 (rtracklayer)
 
 SubClassOf(obo:SWO_0000689 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectAllValuesFrom(obo:SWO_0004002 ObjectUnionOf(<http://edamontology.org/format_2305> <http://edamontology.org/format_3003>))))
 SubClassOf(obo:SWO_0000689 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409)))
+SubClassOf(obo:SWO_0000689 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000690 (safe)
 
 SubClassOf(obo:SWO_0000690 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectIntersectionOf(obo:SWO_0000661 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409))))
 SubClassOf(obo:SWO_0000690 ObjectSomeValuesFrom(obo:SWO_0000740 ObjectIntersectionOf(obo:SWO_0000490 obo:SWO_0000560 obo:SWO_0000715 obo:SWO_1100011)))
 SubClassOf(obo:SWO_0000690 ObjectExactCardinality(3 obo:SWO_0000088 obo:SWO_1100080))
+SubClassOf(obo:SWO_0000690 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000691 (sagenhaft)
 
 SubClassOf(obo:SWO_0000691 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409)))
 SubClassOf(obo:SWO_0000691 ObjectSomeValuesFrom(obo:SWO_0040005 ObjectIntersectionOf(obo:SWO_7000017 obo:SWO_7000018)))
+SubClassOf(obo:SWO_0000691 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000692 (seqLogo)
 
 SubClassOf(obo:SWO_0000692 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409)))
 SubClassOf(obo:SWO_0000692 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409)))
+SubClassOf(obo:SWO_0000692 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000693 (sigPathway)
 
@@ -3904,6 +4054,7 @@ SubClassOf(obo:SWO_0000696 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectAllValuesF
 SubClassOf(obo:SWO_0000696 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectIntersectionOf(<http://edamontology.org/data_1636> obo:SWO_0000661 obo:SWO_1100080)))
 SubClassOf(obo:SWO_0000696 ObjectSomeValuesFrom(obo:SWO_0000740 ObjectIntersectionOf(obo:SWO_0000340 obo:SWO_0000614)))
 SubClassOf(obo:SWO_0000696 ObjectSomeValuesFrom(obo:SWO_0040005 ObjectIntersectionOf(obo:SWO_7000011 obo:SWO_7000015 obo:SWO_7000017)))
+SubClassOf(obo:SWO_0000696 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000697 (simulatorAPMS)
 
@@ -3914,21 +4065,25 @@ SubClassOf(obo:SWO_0000697 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectIntersecti
 SubClassOf(obo:SWO_0000698 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409)))
 SubClassOf(obo:SWO_0000698 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409)))
 SubClassOf(obo:SWO_0000698 ObjectSomeValuesFrom(obo:SWO_0040005 ObjectIntersectionOf(obo:SWO_7000011 obo:SWO_7000015 obo:SWO_7000018)))
+SubClassOf(obo:SWO_0000698 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000699 (xmapbridge)
 
 SubClassOf(obo:SWO_0000699 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409)))
+SubClassOf(obo:SWO_0000699 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000700 (snapCGH)
 
 SubClassOf(obo:SWO_0000700 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectIntersectionOf(obo:SWO_0000661 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409))))
 SubClassOf(obo:SWO_0000700 ObjectSomeValuesFrom(obo:SWO_0040005 ObjectIntersectionOf(obo:OBI_0200111 obo:SWO_7000010)))
+SubClassOf(obo:SWO_0000700 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000701 (snpMatrix)
 
 SubClassOf(obo:SWO_0000701 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409)))
 SubClassOf(obo:SWO_0000701 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectIntersectionOf(obo:SWO_0000661 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409))))
 SubClassOf(obo:SWO_0000701 ObjectSomeValuesFrom(obo:SWO_0040005 ObjectIntersectionOf(obo:OBI_0200111 obo:SWO_7000017)))
+SubClassOf(obo:SWO_0000701 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000703 (spikeLI)
 
@@ -3943,14 +4098,17 @@ SubClassOf(obo:SWO_0000704 ObjectSomeValuesFrom(obo:SWO_0000740 ObjectIntersecti
 
 SubClassOf(obo:SWO_0000705 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectAllValuesFrom(obo:SWO_0004002 <http://edamontology.org/format_2332>)))
 SubClassOf(obo:SWO_0000705 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectIntersectionOf(obo:SWO_0000661 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409))))
+SubClassOf(obo:SWO_0000705 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000706 (splots)
 
 SubClassOf(obo:SWO_0000706 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000497)))
+SubClassOf(obo:SWO_0000706 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000707 (spotSegmentation)
 
 SubClassOf(obo:SWO_0000707 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409)))
+SubClassOf(obo:SWO_0000707 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000708 (sproc)
 
@@ -3965,11 +4123,13 @@ SubClassOf(obo:SWO_0000709 obo:IAO_0000098)
 # Class: obo:SWO_0000710 (sscore)
 
 SubClassOf(obo:SWO_0000710 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000084)))
+SubClassOf(obo:SWO_0000710 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000711 (ssize)
 
 SubClassOf(obo:SWO_0000711 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409)))
 SubClassOf(obo:SWO_0000711 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectIntersectionOf(obo:SWO_0000661 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409))))
+SubClassOf(obo:SWO_0000711 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000712 (stam)
 
@@ -3993,24 +4153,29 @@ SubClassOf(obo:SWO_0000715 obo:IAO_0000064)
 SubClassOf(obo:SWO_0000716 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000084)))
 SubClassOf(obo:SWO_0000716 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectIntersectionOf(obo:SWO_0000661 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409))))
 SubClassOf(obo:SWO_0000716 ObjectSomeValuesFrom(obo:SWO_0040005 ObjectIntersectionOf(obo:OBI_0200111 obo:SWO_7000011 obo:SWO_7000015)))
+SubClassOf(obo:SWO_0000716 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000717 (timecourse)
 
 SubClassOf(obo:SWO_0000717 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000084)))
+SubClassOf(obo:SWO_0000717 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000719 (topGO)
 
 SubClassOf(obo:SWO_0000719 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409)))
+SubClassOf(obo:SWO_0000719 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000720 (tspair)
 
 SubClassOf(obo:SWO_0000720 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectIntersectionOf(obo:SWO_0000661 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409))))
 SubClassOf(obo:SWO_0000720 ObjectSomeValuesFrom(obo:SWO_0040005 ObjectIntersectionOf(obo:SWO_7000013 obo:SWO_7000017)))
+SubClassOf(obo:SWO_0000720 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000721 (twilight)
 
 SubClassOf(obo:SWO_0000721 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectIntersectionOf(obo:SWO_0000661 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409))))
 SubClassOf(obo:SWO_0000721 ObjectSomeValuesFrom(obo:SWO_0000740 ObjectIntersectionOf(obo:SWO_0000315 obo:SWO_0000715)))
+SubClassOf(obo:SWO_0000721 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000722 (Two-stage measurement error model)
 
@@ -4021,6 +4186,7 @@ SubClassOf(obo:SWO_0000722 obo:IAO_0000064)
 
 SubClassOf(obo:SWO_0000723 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409)))
 SubClassOf(obo:SWO_0000723 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectIntersectionOf(obo:SWO_0000661 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409))))
+SubClassOf(obo:SWO_0000723 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000725 (vsn)
 
@@ -4030,20 +4196,24 @@ SubClassOf(obo:SWO_0000725 ObjectSomeValuesFrom(obo:SWO_0040005 ObjectIntersecti
 
 SubClassOf(obo:SWO_0000726 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000363)))
 SubClassOf(obo:SWO_0000726 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000363)))
+SubClassOf(obo:SWO_0000726 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000727 (webbioc)
 
 SubClassOf(obo:SWO_0000727 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000084)))
+SubClassOf(obo:SWO_0000727 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000729 (xcms)
 
 SubClassOf(obo:SWO_0000729 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409)))
+SubClassOf(obo:SWO_0000729 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000730 (xps)
 
 SubClassOf(obo:SWO_0000730 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000084)))
 SubClassOf(obo:SWO_0000730 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectIntersectionOf(obo:SWO_0000661 obo:SWO_1100080)))
 SubClassOf(obo:SWO_0000730 ObjectSomeValuesFrom(obo:SWO_0000740 ObjectIntersectionOf(obo:SWO_0000340 obo:SWO_0000614 obo:SWO_1100091 obo:SWO_1100100)))
+SubClassOf(obo:SWO_0000730 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000750 (SAEM)
 
@@ -5999,6 +6169,7 @@ SubClassOf(obo:SWO_1100061 obo:IAO_0000064)
 
 SubClassOf(obo:SWO_1100062 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectAllValuesFrom(obo:SWO_0004002 obo:SWO_0000409)))
 SubClassOf(obo:SWO_1100062 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectIntersectionOf(<http://edamontology.org/data_1636> ObjectSomeValuesFrom(obo:SWO_0004002 obo:SWO_3000008))))
+SubClassOf(obo:SWO_1100062 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_1100063 (ChemmineR)
 
@@ -6016,6 +6187,7 @@ SubClassOf(obo:SWO_1100068 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectSomeValues
 SubClassOf(obo:SWO_1100068 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectIntersectionOf(<http://edamontology.org/data_2968> obo:SWO_0000661 obo:SWO_1100080)))
 SubClassOf(obo:SWO_1100068 ObjectSomeValuesFrom(obo:SWO_0000740 ObjectIntersectionOf(obo:SWO_0000340 obo:SWO_0000614)))
 SubClassOf(obo:SWO_1100068 ObjectSomeValuesFrom(obo:SWO_0040005 ObjectIntersectionOf(obo:SWO_7000011 obo:SWO_7000015 obo:SWO_7000018)))
+SubClassOf(obo:SWO_1100068 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_1100069 (affycomp)
 
@@ -7341,6 +7513,7 @@ EquivalentClasses(obo:SWO_9000076 ObjectIntersectionOf(obo:SWO_0000001 ObjectSom
 
 AnnotationAssertion(dc:contributor obo:SWO_9000077 "Andy Brown")
 SubClassOf(obo:SWO_9000077 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectIntersectionOf(obo:IAO_0000027 ObjectSomeValuesFrom(obo:SWO_0004002 obo:SWO_3000015))))
+SubClassOf(obo:SWO_9000077 ObjectHasValue(obo:SWO_0004000 obo:SWO_2000018))
 
 # Class: obo:SWO_9000078 (Annotare)
 
@@ -7348,10 +7521,12 @@ AnnotationAssertion(dc:contributor obo:SWO_9000078 "Andy Brown")
 SubClassOf(obo:SWO_9000078 ObjectSomeValuesFrom(obo:RO_0002353 ObjectIntersectionOf(obo:SWO_9000056 ObjectHasValue(obo:RO_0000057 obo:SWO_9000003))))
 SubClassOf(obo:SWO_9000078 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectIntersectionOf(obo:IAO_0000027 ObjectSomeValuesFrom(obo:SWO_0004002 <http://edamontology.org/format_3162>))))
 SubClassOf(obo:SWO_9000078 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectIntersectionOf(obo:IAO_0000027 ObjectSomeValuesFrom(obo:SWO_0004002 <http://edamontology.org/format_3162>))))
+SubClassOf(obo:SWO_9000078 ObjectHasValue(obo:SWO_0004000 obo:SWO_2000019))
 
 # Class: obo:SWO_9000079 (BioJava)
 
 SubClassOf(obo:SWO_9000079 ObjectSomeValuesFrom(obo:RO_0002353 ObjectIntersectionOf(obo:SWO_9000056 ObjectHasValue(obo:RO_0000057 obo:SWO_0000761))))
+SubClassOf(obo:SWO_9000079 ObjectHasValue(obo:SWO_0004000 obo:SWO_2000020))
 
 # Class: obo:SWO_9000080 (GNU LGPL)
 
@@ -7462,11 +7637,13 @@ SubClassOf(obo:SWO_9000090 ObjectSomeValuesFrom(obo:RO_0002353 ObjectIntersectio
 AnnotationAssertion(dc:contributor obo:SWO_9000091 "Andy Brown")
 SubClassOf(obo:SWO_9000091 ObjectSomeValuesFrom(obo:RO_0002353 ObjectIntersectionOf(obo:SWO_9000056 ObjectHasValue(obo:RO_0000057 obo:SWO_0000764))))
 SubClassOf(obo:SWO_9000091 ObjectSomeValuesFrom(obo:SWO_0000086 ObjectIntersectionOf(obo:IAO_0000027 ObjectSomeValuesFrom(obo:SWO_0004002 <http://edamontology.org/format_2330>))))
+SubClassOf(obo:SWO_9000091 ObjectHasValue(obo:SWO_0004000 obo:SWO_2000023))
 
 # Class: obo:SWO_9000094 (Grimoires)
 
 AnnotationAssertion(dc:contributor obo:SWO_9000094 "Andy Brown")
 SubClassOf(obo:SWO_9000094 ObjectSomeValuesFrom(obo:SWO_0000087 ObjectIntersectionOf(obo:IAO_0000027 ObjectSomeValuesFrom(obo:SWO_0004002 <http://edamontology.org/format_2332>))))
+SubClassOf(obo:SWO_9000094 ObjectHasValue(obo:SWO_0004000 obo:SWO_2000025))
 
 # Class: <http://www.ontodm.com/OntoDM-core/OntoDM_000037> (ensemble specification)
 
@@ -8175,6 +8352,11 @@ ClassAssertion(obo:IAO_0000129 obo:SWO_2000035)
 AnnotationAssertion(rdfs:label obo:SWO_2000036 "7.2.0"@en)
 ClassAssertion(obo:IAO_0000129 obo:SWO_2000036)
 
+# Individual: obo:SWO_2000037 (Segway version 1.2)
+
+AnnotationAssertion(rdfs:label obo:SWO_2000037 "Segway version 1.2"@en)
+ClassAssertion(obo:IAO_0000129 obo:SWO_2000037)
+
 # Individual: obo:SWO_3000063 (FCS Data Standard Version 3.0)
 
 AnnotationAssertion(rdfs:label obo:SWO_3000063 "FCS Data Standard Version 3.0"@en)
@@ -8373,4 +8555,85 @@ AnnotationAssertion(rdfs:label obo:SWO_2000037 "Segway version 1.2"@en)
 AnnotationAssertion(dc:contributor obo:SWO_9000081 "Andy Brown")
 AnnotationAssertion(dc:contributor obo:SWO_9000093 "Andy Brown")
 AnnotationAssertion(owl:hasValue _:genid2147484245 "https://opensource.org/licenses/MIT")
+
+
+# Restored ObjectHasValue axioms (is published by / has version / is developed by)
+SubClassOf(obo:SWO_0000015 ObjectHasValue(obo:SWO_0004000 obo:SWO_2000004))
+SubClassOf(obo:SWO_0000016 ObjectHasValue(obo:SWO_0004000 obo:SWO_2000011))
+SubClassOf(obo:SWO_0000017 ObjectHasValue(obo:SWO_0004000 obo:SWO_2000012))
+SubClassOf(obo:SWO_0000018 ObjectHasValue(obo:SWO_0004000 obo:SWO_2000013))
+SubClassOf(obo:SWO_0000062 ObjectHasValue(obo:SWO_0004000 obo:SWO_2000031))
+SubClassOf(obo:SWO_0000137 ObjectHasValue(obo:SWO_0004000 obo:SWO_2000036))
+SubClassOf(obo:SWO_0000365 ObjectHasValue(obo:SWO_0000394 obo:SWO_0000366))
+SubClassOf(obo:SWO_0000375 ObjectHasValue(obo:SWO_0000394 obo:SWO_0000376))
+SubClassOf(obo:SWO_0000417 ObjectHasValue(obo:SWO_0000394 obo:SWO_0000431))
+SubClassOf(obo:SWO_0000418 ObjectHasValue(obo:SWO_0000394 obo:SWO_0000325))
+SubClassOf(obo:SWO_0000421 ObjectHasValue(obo:SWO_0000394 obo:SWO_0000033))
+SubClassOf(obo:SWO_0000424 ObjectHasValue(obo:SWO_0000394 obo:SWO_0000033))
+SubClassOf(obo:SWO_0000429 ObjectHasValue(obo:SWO_0000394 obo:SWO_0000244))
+SubClassOf(obo:SWO_0000429 ObjectHasValue(obo:SWO_0000394 obo:SWO_1200008))
+SubClassOf(obo:SWO_0000430 ObjectHasValue(obo:SWO_0000394 obo:SWO_0000433))
+SubClassOf(obo:SWO_0000432 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200000))
+SubClassOf(obo:SWO_0000447 ObjectHasValue(obo:SWO_0000394 obo:SWO_1200006))
+SubClassOf(obo:SWO_9000071 ObjectHasValue(obo:SWO_0004000 obo:SWO_2000008))
+SubClassOf(obo:SWO_9000071 ObjectHasValue(obo:SWO_0004000 obo:SWO_2000015))
+SubClassOf(obo:SWO_9000074 ObjectHasValue(obo:SWO_0004000 obo:SWO_2000014))
+SubClassOf(obo:SWO_9000074 ObjectHasValue(obo:SWO_0004000 obo:SWO_2000016))
+SubClassOf(obo:SWO_9000081 ObjectHasValue(obo:SWO_0004000 obo:SWO_2000021))
+SubClassOf(obo:SWO_9000089 ObjectHasValue(obo:SWO_0004000 obo:SWO_2000022))
+SubClassOf(obo:SWO_9000092 ObjectHasValue(obo:SWO_0004000 obo:SWO_2000024))
+
+# Restored: nested process-participant ObjectHasValue axioms
+SubClassOf(obo:SWO_0000005 ObjectSomeValuesFrom(obo:RO_0002353 ObjectIntersectionOf(obo:SWO_9000055 ObjectHasValue(obo:RO_0000057 obo:SWO_9000002))))
+SubClassOf(obo:SWO_0000006 ObjectSomeValuesFrom(obo:RO_0002353 ObjectIntersectionOf(obo:SWO_9000055 ObjectHasValue(obo:RO_0000057 obo:SWO_9000003))))
+SubClassOf(obo:SWO_0000007 ObjectSomeValuesFrom(obo:RO_0002353 ObjectIntersectionOf(obo:SWO_9000055 ObjectHasValue(obo:RO_0000057 obo:SWO_9000004))))
+SubClassOf(obo:SWO_0000010 ObjectSomeValuesFrom(obo:RO_0002353 ObjectIntersectionOf(obo:SWO_9000055 ObjectHasValue(obo:RO_0000057 obo:SWO_0000757))))
+SubClassOf(obo:SWO_0000025 ObjectSomeValuesFrom(obo:RO_0002353 ObjectIntersectionOf(obo:SWO_9000055 ObjectHasValue(obo:RO_0000057 obo:SWO_9000001))))
+SubClassOf(obo:SWO_0000032 ObjectSomeValuesFrom(obo:RO_0002353 ObjectIntersectionOf(obo:SWO_9000055 ObjectHasValue(obo:RO_0000057 obo:SWO_0000033))))
+SubClassOf(obo:SWO_0000037 ObjectSomeValuesFrom(obo:RO_0002353 ObjectIntersectionOf(obo:SWO_9000055 ObjectHasValue(obo:RO_0000057 obo:SWO_0000036))))
+SubClassOf(obo:SWO_0000039 ObjectSomeValuesFrom(obo:RO_0002353 ObjectIntersectionOf(obo:SWO_9000055 ObjectHasValue(obo:RO_0000057 obo:SWO_1200010))))
+SubClassOf(obo:SWO_0000040 ObjectSomeValuesFrom(obo:RO_0002353 ObjectIntersectionOf(obo:SWO_9000055 ObjectHasValue(obo:RO_0000057 obo:SWO_0000242))))
+SubClassOf(obo:SWO_0000042 ObjectSomeValuesFrom(obo:RO_0002353 ObjectIntersectionOf(obo:SWO_9000055 ObjectHasValue(obo:RO_0000057 obo:SWO_1200011))))
+SubClassOf(obo:SWO_0000149 ObjectSomeValuesFrom(obo:RO_0002353 ObjectIntersectionOf(obo:SWO_9000055 ObjectHasValue(obo:RO_0000057 obo:SWO_0000766))))
+SubClassOf(obo:SWO_0000166 ObjectSomeValuesFrom(obo:RO_0002353 ObjectIntersectionOf(obo:SWO_9000055 ObjectHasValue(obo:RO_0000057 obo:SWO_1200012))))
+SubClassOf(obo:SWO_0000175 ObjectSomeValuesFrom(obo:RO_0002353 ObjectIntersectionOf(obo:SWO_9000055 ObjectHasValue(obo:RO_0000057 obo:SWO_0000198))))
+SubClassOf(obo:SWO_0000176 ObjectSomeValuesFrom(obo:RO_0002353 ObjectIntersectionOf(obo:SWO_9000055 ObjectHasValue(obo:RO_0000057 obo:SWO_0000299))))
+SubClassOf(obo:SWO_0000193 ObjectSomeValuesFrom(obo:RO_0002353 ObjectIntersectionOf(obo:SWO_9000055 ObjectHasValue(obo:RO_0000057 obo:SWO_0000033))))
+SubClassOf(obo:SWO_0000210 ObjectSomeValuesFrom(obo:RO_0002353 ObjectIntersectionOf(obo:SWO_9000055 ObjectHasValue(obo:RO_0000057 obo:SWO_0000211))))
+SubClassOf(obo:SWO_0000245 ObjectSomeValuesFrom(obo:RO_0002353 ObjectIntersectionOf(obo:SWO_9000055 ObjectHasValue(obo:RO_0000057 obo:SWO_1200000))))
+SubClassOf(obo:SWO_0000275 ObjectSomeValuesFrom(obo:RO_0002353 ObjectIntersectionOf(obo:SWO_9000055 ObjectHasValue(obo:RO_0000057 obo:SWO_0000286))))
+SubClassOf(obo:SWO_0000405 ObjectSomeValuesFrom(obo:RO_0002353 ObjectIntersectionOf(obo:SWO_9000055 ObjectHasValue(obo:RO_0000057 obo:SWO_0000768))))
+SubClassOf(obo:SWO_0000405 ObjectSomeValuesFrom(obo:RO_0002353 ObjectIntersectionOf(obo:SWO_9000055 ObjectHasValue(obo:RO_0000057 obo:SWO_1200004))))
+SubClassOf(obo:SWO_0000451 ObjectSomeValuesFrom(obo:RO_0002353 ObjectIntersectionOf(obo:SWO_9000055 ObjectHasValue(obo:RO_0000057 obo:SWO_0000299))))
+SubClassOf(obo:SWO_0000546 ObjectSomeValuesFrom(obo:RO_0002353 ObjectIntersectionOf(obo:SWO_9000055 ObjectHasValue(obo:RO_0000057 obo:SWO_1200004))))
+SubClassOf(obo:SWO_1100001 ObjectSomeValuesFrom(obo:RO_0002353 ObjectIntersectionOf(obo:SWO_9000055 ObjectHasValue(obo:RO_0000057 obo:SWO_0000290))))
+SubClassOf(obo:SWO_1100005 ObjectSomeValuesFrom(obo:RO_0002353 ObjectIntersectionOf(obo:SWO_9000055 ObjectHasValue(obo:RO_0000057 obo:SWO_1200000))))
+SubClassOf(obo:SWO_1100006 ObjectSomeValuesFrom(obo:RO_0002353 ObjectIntersectionOf(obo:SWO_9000055 ObjectHasValue(obo:RO_0000057 obo:SWO_0000351))))
+SubClassOf(obo:SWO_1100021 ObjectSomeValuesFrom(obo:RO_0002353 ObjectIntersectionOf(obo:SWO_9000055 ObjectHasValue(obo:RO_0000057 obo:SWO_1200000))))
+SubClassOf(obo:SWO_1100032 ObjectSomeValuesFrom(obo:RO_0002353 ObjectIntersectionOf(obo:SWO_9000055 ObjectHasValue(obo:RO_0000057 obo:SWO_0000303))))
+SubClassOf(obo:SWO_1100036 ObjectSomeValuesFrom(obo:RO_0002353 ObjectIntersectionOf(obo:SWO_9000055 ObjectHasValue(obo:RO_0000057 obo:SWO_1200005))))
+SubClassOf(obo:SWO_1100038 ObjectSomeValuesFrom(obo:RO_0002353 ObjectIntersectionOf(obo:SWO_9000055 ObjectHasValue(obo:RO_0000057 obo:SWO_0000436))))
+SubClassOf(obo:SWO_1100040 ObjectSomeValuesFrom(obo:RO_0002353 ObjectIntersectionOf(obo:SWO_9000055 ObjectHasValue(obo:RO_0000057 obo:SWO_0000351))))
+SubClassOf(obo:SWO_1100042 ObjectSomeValuesFrom(obo:RO_0002353 ObjectIntersectionOf(obo:SWO_9000055 ObjectHasValue(obo:RO_0000057 obo:SWO_0000232))))
+SubClassOf(obo:SWO_1100049 ObjectSomeValuesFrom(obo:RO_0002353 ObjectIntersectionOf(obo:SWO_9000055 ObjectHasValue(obo:RO_0000057 obo:SWO_0000492))))
+SubClassOf(obo:SWO_1100060 ObjectSomeValuesFrom(obo:RO_0002353 ObjectIntersectionOf(obo:SWO_9000055 ObjectHasValue(obo:RO_0000057 obo:SWO_0000242))))
+SubClassOf(obo:SWO_1100064 ObjectSomeValuesFrom(obo:RO_0002353 ObjectIntersectionOf(obo:SWO_9000055 ObjectHasValue(obo:RO_0000057 obo:SWO_1200002))))
+SubClassOf(obo:SWO_1100065 ObjectSomeValuesFrom(obo:RO_0002353 ObjectIntersectionOf(obo:SWO_9000055 ObjectHasValue(obo:RO_0000057 obo:SWO_1200009))))
+SubClassOf(obo:SWO_1100084 ObjectSomeValuesFrom(obo:RO_0002353 ObjectIntersectionOf(obo:SWO_9000055 ObjectHasValue(obo:RO_0000057 obo:SWO_0000302))))
+SubClassOf(obo:SWO_1100085 ObjectSomeValuesFrom(obo:RO_0002353 ObjectIntersectionOf(obo:SWO_9000055 ObjectHasValue(obo:RO_0000057 obo:SWO_0000302))))
+SubClassOf(obo:SWO_1100087 ObjectSomeValuesFrom(obo:RO_0002353 ObjectIntersectionOf(obo:SWO_9000055 ObjectHasValue(obo:RO_0000057 obo:SWO_0000439))))
+SubClassOf(obo:SWO_1100098 ObjectSomeValuesFrom(obo:RO_0002353 ObjectIntersectionOf(obo:SWO_9000055 ObjectHasValue(obo:RO_0000057 obo:SWO_0000033))))
+SubClassOf(obo:SWO_1100104 ObjectSomeValuesFrom(obo:RO_0002353 ObjectIntersectionOf(obo:SWO_9000055 ObjectHasValue(obo:RO_0000057 obo:SWO_0000033))))
+SubClassOf(obo:SWO_1100106 ObjectSomeValuesFrom(obo:RO_0002353 ObjectIntersectionOf(obo:SWO_9000055 ObjectHasValue(obo:RO_0000057 obo:SWO_9000003))))
+SubClassOf(obo:SWO_1100108 ObjectSomeValuesFrom(obo:RO_0002353 ObjectIntersectionOf(obo:SWO_9000055 ObjectHasValue(obo:RO_0000057 obo:SWO_0000033))))
+SubClassOf(obo:SWO_1100109 ObjectSomeValuesFrom(obo:RO_0002353 ObjectIntersectionOf(obo:SWO_9000055 ObjectHasValue(obo:RO_0000057 obo:SWO_0000240))))
+SubClassOf(obo:SWO_1100116 ObjectSomeValuesFrom(obo:RO_0002353 ObjectIntersectionOf(obo:SWO_9000055 ObjectHasValue(obo:RO_0000057 obo:SWO_1200007))))
+SubClassOf(obo:SWO_9000070 ObjectSomeValuesFrom(obo:RO_0002353 ObjectIntersectionOf(obo:SWO_9000055 ObjectHasValue(obo:RO_0000057 obo:SWO_9000001))))
+SubClassOf(obo:SWO_9000072 ObjectSomeValuesFrom(obo:RO_0002353 ObjectIntersectionOf(obo:SWO_9000055 ObjectHasValue(obo:RO_0000057 obo:SWO_9000001))))
+SubClassOf(obo:SWO_9000077 ObjectSomeValuesFrom(obo:RO_0002353 ObjectIntersectionOf(obo:SWO_9000055 ObjectHasValue(obo:RO_0000057 obo:SWO_0000760))))
+SubClassOf(obo:SWO_9000089 ObjectSomeValuesFrom(obo:RO_0002353 ObjectIntersectionOf(obo:SWO_9000055 ObjectHasValue(obo:RO_0000057 obo:SWO_0000763))))
+SubClassOf(obo:SWO_9000090 ObjectSomeValuesFrom(obo:RO_0002353 ObjectIntersectionOf(obo:SWO_9000055 ObjectHasValue(obo:RO_0000057 obo:SWO_9000014))))
+SubClassOf(obo:SWO_9000092 ObjectSomeValuesFrom(obo:RO_0002353 ObjectIntersectionOf(obo:SWO_9000055 ObjectHasValue(obo:RO_0000057 obo:SWO_1200009))))
+SubClassOf(obo:SWO_9000093 ObjectSomeValuesFrom(obo:RO_0002353 ObjectIntersectionOf(obo:SWO_9000055 ObjectHasValue(obo:RO_0000057 obo:SWO_9000015))))
+SubClassOf(obo:SWO_9000094 ObjectSomeValuesFrom(obo:RO_0002353 ObjectIntersectionOf(obo:SWO_9000055 ObjectHasValue(obo:RO_0000057 obo:SWO_0000765))))
 )
