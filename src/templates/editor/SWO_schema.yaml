@@ -464,55 +464,12 @@ classes:
       uses_software:
         rank: 38
         slot_group: Properties
-  SoftwareInterface:
-    name: SoftwareInterface
-    title: Software Interface
-    class_uri: SWO:9000050
+  DataFormatSpecification:
+    name: DataFormatSpecification
+    title: Data Format Specification
+    class_uri: IAO:0000098
     description: >-
-      A software interface entry referenced by the ontology.
-    slots:
-      - ontology_id
-      - label
-      - exact_synonym
-      - parent
-      - definition
-      - definition_source
-      - comment
-      - term_creator
-    slot_usage:
-      ontology_id:
-        rank: 1
-        slot_group: Ontology Metadata
-        required: true
-      label:
-        rank: 2
-        slot_group: Ontology Metadata
-        required: true
-      exact_synonym:
-        rank: 3
-        slot_group: Ontology Metadata
-      parent:
-        rank: 4
-        slot_group: Ontology Metadata
-        range: SoftwareInterfaceMenu
-      definition:
-        rank: 5
-        slot_group: Ontology Metadata
-      definition_source:
-        rank: 6
-        slot_group: Ontology Metadata
-      comment:
-        rank: 7
-        slot_group: Ontology Metadata
-      term_creator:
-        rank: 8
-        slot_group: Ontology Metadata
-  Algorithm:
-    name: Algorithm
-    title: Algorithm
-    class_uri: IAO:0000064
-    description: >-
-      A algorithm entry referenced by the ontology.
+      A data format specification entry referenced by the ontology.
     slots:
       - ontology_id
       - label
@@ -523,7 +480,7 @@ classes:
       - comment
       - term_creator
       - term_editor
-      - is_implemented_by
+      - is_alternative_format_of
     slot_usage:
       ontology_id:
         rank: 1
@@ -539,7 +496,7 @@ classes:
       parent:
         rank: 4
         slot_group: Ontology Metadata
-        range: AlgorithmMenu
+        range: DataFormatSpecificationMenu
       definition:
         rank: 5
         slot_group: Ontology Metadata
@@ -555,7 +512,7 @@ classes:
       term_editor:
         rank: 9
         slot_group: Ontology Metadata
-      is_implemented_by:
+      is_alternative_format_of:
         rank: 10
         slot_group: Properties
   DataItem:
@@ -617,12 +574,12 @@ classes:
       is_specified_data_output_of:
         rank: 12
         slot_group: Properties
-  DataFormatSpecification:
-    name: DataFormatSpecification
-    title: Data Format Specification
-    class_uri: IAO:0000098
+  Algorithm:
+    name: Algorithm
+    title: Algorithm
+    class_uri: IAO:0000064
     description: >-
-      A data format specification entry referenced by the ontology.
+      A algorithm entry referenced by the ontology.
     slots:
       - ontology_id
       - label
@@ -633,7 +590,7 @@ classes:
       - comment
       - term_creator
       - term_editor
-      - is_alternative_format_of
+      - is_implemented_by
     slot_usage:
       ontology_id:
         rank: 1
@@ -649,7 +606,7 @@ classes:
       parent:
         rank: 4
         slot_group: Ontology Metadata
-        range: DataFormatSpecificationMenu
+        range: AlgorithmMenu
       definition:
         rank: 5
         slot_group: Ontology Metadata
@@ -665,9 +622,95 @@ classes:
       term_editor:
         rank: 9
         slot_group: Ontology Metadata
-      is_alternative_format_of:
+      is_implemented_by:
         rank: 10
         slot_group: Properties
+  SoftwareInterface:
+    name: SoftwareInterface
+    title: Software Interface
+    class_uri: SWO:9000050
+    description: >-
+      A software interface entry referenced by the ontology.
+    slots:
+      - ontology_id
+      - label
+      - exact_synonym
+      - parent
+      - definition
+      - definition_source
+      - comment
+      - term_creator
+    slot_usage:
+      ontology_id:
+        rank: 1
+        slot_group: Ontology Metadata
+        required: true
+      label:
+        rank: 2
+        slot_group: Ontology Metadata
+        required: true
+      exact_synonym:
+        rank: 3
+        slot_group: Ontology Metadata
+      parent:
+        rank: 4
+        slot_group: Ontology Metadata
+        range: SoftwareInterfaceMenu
+      definition:
+        rank: 5
+        slot_group: Ontology Metadata
+      definition_source:
+        rank: 6
+        slot_group: Ontology Metadata
+      comment:
+        rank: 7
+        slot_group: Ontology Metadata
+      term_creator:
+        rank: 8
+        slot_group: Ontology Metadata
+  OperatingSystem:
+    name: OperatingSystem
+    title: Operating System
+    class_uri: SWO:0000021
+    description: >-
+      A operating system entry referenced by the ontology.
+    slots:
+      - ontology_id
+      - label
+      - exact_synonym
+      - parent
+      - definition
+      - definition_source
+      - comment
+      - term_creator
+    slot_usage:
+      ontology_id:
+        rank: 1
+        slot_group: Ontology Metadata
+        required: true
+      label:
+        rank: 2
+        slot_group: Ontology Metadata
+        required: true
+      exact_synonym:
+        rank: 3
+        slot_group: Ontology Metadata
+      parent:
+        rank: 4
+        slot_group: Ontology Metadata
+        range: OperatingSystemMenu
+      definition:
+        rank: 5
+        slot_group: Ontology Metadata
+      definition_source:
+        rank: 6
+        slot_group: Ontology Metadata
+      comment:
+        rank: 7
+        slot_group: Ontology Metadata
+      term_creator:
+        rank: 8
+        slot_group: Ontology Metadata
   Licence:
     name: Licence
     title: Licence
@@ -762,49 +805,6 @@ classes:
       term_creator:
         rank: 8
         slot_group: Ontology Metadata
-  OperatingSystem:
-    name: OperatingSystem
-    title: Operating System
-    class_uri: SWO:0000021
-    description: >-
-      A operating system entry referenced by the ontology.
-    slots:
-      - ontology_id
-      - label
-      - exact_synonym
-      - parent
-      - definition
-      - definition_source
-      - comment
-      - term_creator
-    slot_usage:
-      ontology_id:
-        rank: 1
-        slot_group: Ontology Metadata
-        required: true
-      label:
-        rank: 2
-        slot_group: Ontology Metadata
-        required: true
-      exact_synonym:
-        rank: 3
-        slot_group: Ontology Metadata
-      parent:
-        rank: 4
-        slot_group: Ontology Metadata
-        range: OperatingSystemMenu
-      definition:
-        rank: 5
-        slot_group: Ontology Metadata
-      definition_source:
-        rank: 6
-        slot_group: Ontology Metadata
-      comment:
-        rank: 7
-        slot_group: Ontology Metadata
-      term_creator:
-        rank: 8
-        slot_group: Ontology Metadata
 
   Container:
     name: Container
@@ -817,14 +817,9 @@ classes:
         range: Software
         multivalued: true
         inlined_as_list: true
-      SoftwareInterfaces:
-        name: SoftwareInterfaces
-        range: SoftwareInterface
-        multivalued: true
-        inlined_as_list: true
-      Algorithms:
-        name: Algorithms
-        range: Algorithm
+      DataFormatSpecifications:
+        name: DataFormatSpecifications
+        range: DataFormatSpecification
         multivalued: true
         inlined_as_list: true
       DataItems:
@@ -832,9 +827,19 @@ classes:
         range: DataItem
         multivalued: true
         inlined_as_list: true
-      DataFormatSpecifications:
-        name: DataFormatSpecifications
-        range: DataFormatSpecification
+      Algorithms:
+        name: Algorithms
+        range: Algorithm
+        multivalued: true
+        inlined_as_list: true
+      SoftwareInterfaces:
+        name: SoftwareInterfaces
+        range: SoftwareInterface
+        multivalued: true
+        inlined_as_list: true
+      OperatingSystems:
+        name: OperatingSystems
+        range: OperatingSystem
         multivalued: true
         inlined_as_list: true
       Licences:
@@ -845,11 +850,6 @@ classes:
       DevelopmentStatuses:
         name: DevelopmentStatuses
         range: DevelopmentStatus
-        multivalued: true
-        inlined_as_list: true
-      OperatingSystems:
-        name: OperatingSystems
-        range: OperatingSystem
         multivalued: true
         inlined_as_list: true
 
@@ -988,70 +988,16 @@ slots:
       - range: WhitespaceMinimizedString
       - range: TermEditorMenu
 
-  has_interface:
-    name: has_interface
-    title: has interface
+  has_specified_data_input:
+    name: has_specified_data_input
+    title: has specified data input
     annotations:
-      robot: "SC 'has interface' some % SPLIT=|"
+      robot: "SC 'has specified data input' some % SPLIT=|"
     description: >-
-      has interface.
-    slot_uri: SWO:0004001
+      has specified data input.
+    slot_uri: SWO:0000086
     multivalued: true
-    range: SoftwareInterfaceMenu
-
-  is_executed_in:
-    name: is_executed_in
-    title: is executed in
-    annotations:
-      robot: "SC 'is executed in' some % SPLIT=|"
-    description: >-
-      is executed in.
-    slot_uri: SWO:0040005
-    multivalued: true
-    range: IsExecutedInMenu
-
-  output_of:
-    name: output_of
-    title: output of
-    annotations:
-      robot: "SC 'output of' some % SPLIT=|"
-    description: >-
-      output of.
-    slot_uri: RO:0002353
-    multivalued: true
-    range: OutputOfMenu_SoftwarePublishingProcess
-
-  has_download_location:
-    name: has_download_location
-    title: has download location
-    annotations:
-      robot: "SC 'has download location' value %"
-    description: >-
-      has download location.
-    slot_uri: SWO:0000046
-    range: string
-
-  implements:
-    name: implements
-    title: implements
-    annotations:
-      robot: "SC 'implements' some % SPLIT=|"
-    description: >-
-      implements.
-    slot_uri: SWO:0000740
-    multivalued: true
-    range: AlgorithmMenu
-
-  is_encoded_in:
-    name: is_encoded_in
-    title: is encoded in
-    annotations:
-      robot: "SC 'is encoded in' some % SPLIT=|"
-    description: >-
-      is encoded in.
-    slot_uri: SWO:0000741
-    multivalued: true
-    range: IsEncodedInMenu
+    range: DataItemMenu
 
   has_specified_data_output:
     name: has_specified_data_output
@@ -1064,16 +1010,70 @@ slots:
     multivalued: true
     range: DataItemMenu
 
-  has_specified_data_input:
-    name: has_specified_data_input
-    title: has specified data input
+  implements:
+    name: implements
+    title: implements
     annotations:
-      robot: "SC 'has specified data input' some % SPLIT=|"
+      robot: "SC 'implements' some % SPLIT=|"
     description: >-
-      has specified data input.
-    slot_uri: SWO:0000086
+      implements.
+    slot_uri: SWO:0000740
     multivalued: true
-    range: DataItemMenu
+    range: AlgorithmMenu
+
+  is_executed_in:
+    name: is_executed_in
+    title: is executed in
+    annotations:
+      robot: "SC 'is executed in' some % SPLIT=|"
+    description: >-
+      is executed in.
+    slot_uri: SWO:0040005
+    multivalued: true
+    range: IsExecutedInMenu_BackgroundCorrection
+
+  is_encoded_in:
+    name: is_encoded_in
+    title: is encoded in
+    annotations:
+      robot: "SC 'is encoded in' some % SPLIT=|"
+    description: >-
+      is encoded in.
+    slot_uri: SWO:0000741
+    multivalued: true
+    range: IsEncodedInMenu
+
+  has_documentation:
+    name: has_documentation
+    title: has documentation
+    annotations:
+      robot: "SC 'has documentation' value %"
+    description: >-
+      has documentation.
+    slot_uri: SWO:0000043
+    range: string
+
+  has_interface:
+    name: has_interface
+    title: has interface
+    annotations:
+      robot: "SC 'has interface' some % SPLIT=|"
+    description: >-
+      has interface.
+    slot_uri: SWO:0004001
+    multivalued: true
+    range: SoftwareInterfaceMenu
+
+  uses_platform:
+    name: uses_platform
+    title: uses platform
+    annotations:
+      robot: "SC 'uses platform' some % SPLIT=|"
+    description: >-
+      uses platform.
+    slot_uri: SWO:0000150
+    multivalued: true
+    range: OperatingSystemMenu
 
   has_license:
     name: has_license
@@ -1095,6 +1095,17 @@ slots:
       has website homepage.
     slot_uri: SWO:0004006
     range: string
+
+  output_of:
+    name: output_of
+    title: output of
+    annotations:
+      robot: "SC 'output of' some % SPLIT=|"
+    description: >-
+      output of.
+    slot_uri: RO:0002353
+    multivalued: true
+    range: OutputOfMenu_SoftwarePublishingProcess
 
   has_declared_status:
     name: has_declared_status
@@ -1118,27 +1129,6 @@ slots:
     multivalued: true
     range: string
 
-  has_documentation:
-    name: has_documentation
-    title: has documentation
-    annotations:
-      robot: "SC 'has documentation' value %"
-    description: >-
-      has documentation.
-    slot_uri: SWO:0000043
-    range: string
-
-  has_part:
-    name: has_part
-    title: has part
-    annotations:
-      robot: "SC 'has part' some % SPLIT=|"
-    description: >-
-      has part.
-    slot_uri: BFO:0000051
-    multivalued: true
-    range: HasPartMenu
-
   has_release_date:
     name: has_release_date
     title: has release date
@@ -1158,6 +1148,26 @@ slots:
       is developed by.
     slot_uri: SWO:0000394
     multivalued: true
+    range: string
+
+  has_download_location:
+    name: has_download_location
+    title: has download location
+    annotations:
+      robot: "SC 'has download location' value %"
+    description: >-
+      has download location.
+    slot_uri: SWO:0000046
+    range: string
+
+  has_support_url:
+    name: has_support_url
+    title: has support URL
+    annotations:
+      robot: "SC 'has support URL' value %"
+    description: >-
+      has support URL.
+    slot_uri: SWO:0000784
     range: string
 
   is_software_for:
@@ -1182,16 +1192,16 @@ slots:
     multivalued: true
     range: SoftwareMenu
 
-  uses_platform:
-    name: uses_platform
-    title: uses platform
+  has_part:
+    name: has_part
+    title: has part
     annotations:
-      robot: "SC 'uses platform' some % SPLIT=|"
+      robot: "SC 'has part' some % SPLIT=|"
     description: >-
-      uses platform.
-    slot_uri: SWO:0000150
+      has part.
+    slot_uri: BFO:0000051
     multivalued: true
-    range: OperatingSystemMenu
+    range: HasPartMenu
 
   directly_followed_by:
     name: directly_followed_by
@@ -1204,16 +1214,6 @@ slots:
     multivalued: true
     range: DirectlyFollowedByMenu
 
-  has_support_url:
-    name: has_support_url
-    title: has support URL
-    annotations:
-      robot: "SC 'has support URL' value %"
-    description: >-
-      has support URL.
-    slot_uri: SWO:0000784
-    range: string
-
   directly_preceded_by:
     name: directly_preceded_by
     title: directly preceded by
@@ -1225,16 +1225,16 @@ slots:
     multivalued: true
     range: DirectlyPrecededByMenu
 
-  is_implemented_by:
-    name: is_implemented_by
-    title: is implemented by
+  is_alternative_format_of:
+    name: is_alternative_format_of
+    title: is alternative format of
     annotations:
-      robot: "SC 'is implemented by' some % SPLIT=|"
+      robot: "SC 'is alternative format of' some % SPLIT=|"
     description: >-
-      is implemented by.
-    slot_uri: SWO:0000085
+      is alternative format of.
+    slot_uri: SWO:3000054
     multivalued: true
-    range: SoftwareMenu
+    range: DataFormatSpecificationMenu
 
   is_specified_data_input_of:
     name: is_specified_data_input_of
@@ -1269,16 +1269,16 @@ slots:
     multivalued: true
     range: DataFormatSpecificationMenu
 
-  is_alternative_format_of:
-    name: is_alternative_format_of
-    title: is alternative format of
+  is_implemented_by:
+    name: is_implemented_by
+    title: is implemented by
     annotations:
-      robot: "SC 'is alternative format of' some % SPLIT=|"
+      robot: "SC 'is implemented by' some % SPLIT=|"
     description: >-
-      is alternative format of.
-    slot_uri: SWO:3000054
+      is implemented by.
+    slot_uri: SWO:0000085
     multivalued: true
-    range: DataFormatSpecificationMenu
+    range: SoftwareMenu
 
   is_compatible_license_of:
     name: is_compatible_license_of
@@ -3998,9 +3998,9 @@ enums:
         meaning: SWO:0000731
         is_a: software
 
-  IsExecutedInMenu:
-    name: IsExecutedInMenu
-    description: Permissible values for IsExecutedInMenu.
+  IsExecutedInMenu_BackgroundCorrection:
+    name: IsExecutedInMenu_BackgroundCorrection
+    description: Permissible values for IsExecutedInMenu_BackgroundCorrection.
     permissible_values:
       annotation editing:
         text: annotation editing
@@ -4289,475 +4289,6 @@ enums:
         text: word processing
         title: word processing
         meaning: SWO:4000006
-
-  OutputOfMenu_SoftwarePublishingProcess:
-    name: OutputOfMenu_SoftwarePublishingProcess
-    description: Permissible values for OutputOfMenu_SoftwarePublishingProcess.
-    permissible_values:
-      "1":
-        text: "1"
-        title: "1"
-        meaning: SWO:2000019
-      1.6.9:
-        text: 1.6.9
-        title: 1.6.9
-        meaning: SWO:2000021
-      2.0.0:
-        text: 2.0.0
-        title: 2.0.0
-        meaning: SWO:2000025
-      3.0.1:
-        text: 3.0.1
-        title: 3.0.1
-        meaning: SWO:2000020
-      3.5.1:
-        text: 3.5.1
-        title: 3.5.1
-        meaning: SWO:2000017
-      4.2.2:
-        text: 4.2.2
-        title: 4.2.2
-        meaning: SWO:2000035
-      "6.02":
-        text: "6.02"
-        title: "6.02"
-        meaning: SWO:2000022
-      6.3.0:
-        text: 6.3.0
-        title: 6.3.0
-        meaning: SWO:2000024
-      7.2.0:
-        text: 7.2.0
-        title: 7.2.0
-        meaning: SWO:2000036
-      Adobe Acrobat 10.1:
-        text: Adobe Acrobat 10.1
-        title: Adobe Acrobat 10.1
-        meaning: SWO:2000018
-      Adobe Systems:
-        text: Adobe Systems
-        title: Adobe Systems
-        meaning: SWO:0000760
-      Affymetrix:
-        text: Affymetrix
-        title: Affymetrix
-        meaning: SWO:1200000
-      Agilent Technologies:
-        text: Agilent Technologies
-        title: Agilent Technologies
-        meaning: SWO:0000033
-      alpha version:
-        text: alpha version
-        title: alpha version
-        meaning: SWO:2000002
-      Altova:
-        text: Altova
-        title: Altova
-        meaning: SWO:0000773
-      Apache Software Foundation:
-        text: Apache Software Foundation
-        title: Apache Software Foundation
-        meaning: SWO:0000776
-      Apple Inc.:
-        text: Apple Inc.
-        title: Apple Inc.
-        meaning: SWO:0000766
-      Applied Biosystems:
-        text: Applied Biosystems
-        title: Applied Biosystems
-        meaning: SWO:0000036
-      Applied Precision Life Science:
-        text: Applied Precision Life Science
-        title: Applied Precision Life Science
-        meaning: SWO:0000038
-      Bahler Lab:
-        text: Bahler Lab
-        title: Bahler Lab
-        meaning: SWO:1200001
-      beta version:
-        text: beta version
-        title: beta version
-        meaning: SWO:2000001
-      Bio Discovery:
-        text: Bio Discovery
-        title: Bio Discovery
-        meaning: SWO:1200003
-      Bio-Rad Laboratories, Inc.:
-        text: Bio-Rad Laboratories, Inc.
-        title: Bio-Rad Laboratories, Inc.
-        meaning: SWO:1200002
-      Bioconductor:
-        text: Bioconductor
-        title: Bioconductor
-        meaning: SWO:1200004
-      Biometric Research Branch:
-        text: Biometric Research Branch
-        title: Biometric Research Branch
-        meaning: SWO:1200005
-      BLAST+ version 2.2.26:
-        text: BLAST+ version 2.2.26
-        title: BLAST+ version 2.2.26
-        meaning: SWO:2000027
-      Cambridge Bluegnome:
-        text: Cambridge Bluegnome
-        title: Cambridge Bluegnome
-        meaning: SWO:0000492
-      Canonical Ltd:
-        text: Canonical Ltd
-        title: Canonical Ltd
-        meaning: SWO:0000775
-      Centre for Genomic Regulation (CRG) of Barcelona:
-        text: Centre for Genomic Regulation (CRG) of Barcelona
-        title: Centre for Genomic Regulation (CRG) of Barcelona
-        meaning: SWO:9000062
-      Clontech Laboratories, Inc:
-        text: Clontech Laboratories, Inc
-        title: Clontech Laboratories, Inc
-        meaning: SWO:1200007
-      Clustal Omega version 1.1:
-        text: Clustal Omega version 1.1
-        title: Clustal Omega version 1.1
-        meaning: SWO:2000030
-      ClustalW version 2.1:
-        text: ClustalW version 2.1
-        title: ClustalW version 2.1
-        meaning: SWO:2000028
-      ClustalX version 2.1:
-        text: ClustalX version 2.1
-        title: ClustalX version 2.1
-        meaning: SWO:2000029
-      Conway Institute UCD Dublin:
-        text: Conway Institute UCD Dublin
-        title: Conway Institute UCD Dublin
-        meaning: SWO:9000061
-      COSE, France:
-        text: COSE, France
-        title: COSE, France
-        meaning: SWO:1200006
-      CRG TCoffee version 9.02.r1228:
-        text: CRG TCoffee version 9.02.r1228
-        title: CRG TCoffee version 9.02.r1228
-        meaning: SWO:2000032
-      Dana-Farber Cancer Institute and Harvard School of Public Health:
-        text: Dana-Farber Cancer Institute and Harvard School of Public Health
-        title: Dana-Farber Cancer Institute and Harvard School of Public Health
-        meaning: SWO:1200008
-      Drive5:
-        text: Drive5
-        title: Drive5
-        meaning: SWO:9000060
-      Dropbox, Inc.:
-        text: Dropbox, Inc.
-        title: Dropbox, Inc.
-        meaning: SWO:9000014
-      Eclipse Foundation:
-        text: Eclipse Foundation
-        title: Eclipse Foundation
-        meaning: SWO:0000764
-      EMBL:
-        text: EMBL
-        title: EMBL
-        meaning: SWO:1200009
-      EPCC:
-        text: EPCC
-        title: EPCC
-        meaning: SWO:0000769
-      European Bioinformatics Institute:
-        text: European Bioinformatics Institute
-        title: European Bioinformatics Institute
-        meaning: SWO:0000768
-      European Patent Office:
-        text: European Patent Office
-        title: European Patent Office
-        meaning: SWO:0000777
-      Excel 14:
-        text: Excel 14
-        title: Excel 14
-        meaning: SWO:2000015
-      FCS Data Standard Version 3.0:
-        text: FCS Data Standard Version 3.0
-        title: FCS Data Standard Version 3.0
-        meaning: SWO:3000063
-      Free Software Foundation:
-        text: Free Software Foundation
-        title: Free Software Foundation
-        meaning: SWO:0000759
-      Fujifilm:
-        text: Fujifilm
-        title: Fujifilm
-        meaning: SWO:1200010
-      GE Healthcare Life Sciences:
-        text: GE Healthcare Life Sciences
-        title: GE Healthcare Life Sciences
-        meaning: SWO:1200011
-      Genedata:
-        text: Genedata
-        title: Genedata
-        meaning: SWO:0000198
-      Genicon Sciences:
-        text: Genicon Sciences
-        title: Genicon Sciences
-        meaning: SWO:0000204
-      Grid grinder:
-        text: Grid grinder
-        title: Grid grinder
-        meaning: SWO:0000211
-      Havard School of Public Health:
-        text: Havard School of Public Health
-        title: Havard School of Public Health
-        meaning: SWO:0000223
-      Helios Service Release 2:
-        text: Helios Service Release 2
-        title: Helios Service Release 2
-        meaning: SWO:2000023
-      IBM:
-        text: IBM
-        title: IBM
-        meaning: SWO:9000063
-      Illumina:
-        text: Illumina
-        title: Illumina
-        meaning: SWO:0000232
-      Incyte Genomics:
-        text: Incyte Genomics
-        title: Incyte Genomics
-        meaning: SWO:0000240
-      Institute for Genomics and Bioinformatics Graz University of Technology:
-        text: Institute for Genomics and Bioinformatics Graz University of Technology
-        title: Institute for Genomics and Bioinformatics Graz University of Technology
-        meaning: SWO:0000242
-      J. Craig Venter Institute:
-        text: J. Craig Venter Institute
-        title: J. Craig Venter Institute
-        meaning: SWO:0000244
-      JetBrains:
-        text: JetBrains
-        title: JetBrains
-        meaning: SWO:0000758
-      Matforsk:
-        text: Matforsk
-        title: Matforsk
-        meaning: SWO:0000290
-      MathWorks:
-        text: MathWorks
-        title: MathWorks
-        meaning: SWO:9000002
-      Matlab R12:
-        text: Matlab R12
-        title: Matlab R12
-        meaning: SWO:2000012
-      Matlab R14:
-        text: Matlab R14
-        title: Matlab R14
-        meaning: SWO:2000011
-      MicroPro International:
-        text: MicroPro International
-        title: MicroPro International
-        meaning: SWO:0000757
-      Microsoft:
-        text: Microsoft
-        title: Microsoft
-        meaning: SWO:9000001
-      Microsoft 2002 version:
-        text: Microsoft 2002 version
-        title: Microsoft 2002 version
-        meaning: SWO:2000004
-      Microsoft 2003 version:
-        text: Microsoft 2003 version
-        title: Microsoft 2003 version
-        meaning: SWO:2000005
-      Microsoft 2007 version:
-        text: Microsoft 2007 version
-        title: Microsoft 2007 version
-        meaning: SWO:2000007
-      Microsoft 2010 version:
-        text: Microsoft 2010 version
-        title: Microsoft 2010 version
-        meaning: SWO:2000008
-      Microsoft 95 version:
-        text: Microsoft 95 version
-        title: Microsoft 95 version
-        meaning: SWO:2000006
-      Microsoft 98 version:
-        text: Microsoft 98 version
-        title: Microsoft 98 version
-        meaning: SWO:2000003
-      Microsoft XP:
-        text: Microsoft XP
-        title: Microsoft XP
-        meaning: SWO:2000014
-      Molecular Devices:
-        text: Molecular Devices
-        title: Molecular Devices
-        meaning: SWO:0000299
-      Molecular Dynamics:
-        text: Molecular Dynamics
-        title: Molecular Dynamics
-        meaning: SWO:1200013
-      Molecular Neuroscience Core, Center for Behavioral Neuroscience, Atlanta:
-        text: Molecular Neuroscience Core, Center for Behavioral Neuroscience, Atlanta
-        title: Molecular Neuroscience Core, Center for Behavioral Neuroscience, Atlanta
-        meaning: SWO:1200012
-      Motorola Life Sciences:
-        text: Motorola Life Sciences
-        title: Motorola Life Sciences
-        meaning: SWO:0000302
-      Mozilla Foundation:
-        text: Mozilla Foundation
-        title: Mozilla Foundation
-        meaning: SWO:0000772
-      MUSCLE version 3.8.31:
-        text: MUSCLE version 3.8.31
-        title: MUSCLE version 3.8.31
-        meaning: SWO:2000031
-      MWG Biotech:
-        text: MWG Biotech
-        title: MWG Biotech
-        meaning: SWO:0000286
-      National Cancer Institute:
-        text: National Cancer Institute
-        title: National Cancer Institute
-        meaning: SWO:0000778
-      NIH:
-        text: NIH
-        title: NIH
-        meaning: SWO:0000303
-      obsolete_Stanford University:
-        text: obsolete_Stanford University
-        title: obsolete_Stanford University
-        meaning: SWO:0000431
-      OMII-UK:
-        text: OMII-UK
-        title: OMII-UK
-        meaning: SWO:0000765
-      Omni:
-        text: Omni
-        title: Omni
-        meaning: SWO:9000004
-      PerkinElmer:
-        text: PerkinElmer
-        title: PerkinElmer
-        meaning: SWO:0000325
-      PLT Scheme Inc:
-        text: PLT Scheme Inc
-        title: PLT Scheme Inc
-        meaning: SWO:0000756
-      Python version 2.6:
-        text: Python version 2.6
-        title: Python version 2.6
-        meaning: SWO:2000033
-      Python version 2.7:
-        text: Python version 2.7
-        title: Python version 2.7
-        meaning: SWO:2000034
-      R2011a:
-        text: R2011a
-        title: R2011a
-        meaning: SWO:2000013
-      Raytest:
-        text: Raytest
-        title: Raytest
-        meaning: SWO:0000351
-      Research Genetics:
-        text: Research Genetics
-        title: Research Genetics
-        meaning: SWO:0000357
-      Rosetta Biosoftware:
-        text: Rosetta Biosoftware
-        title: Rosetta Biosoftware
-        meaning: SWO:0000366
-      SAS Institute Inc.:
-        text: SAS Institute Inc.
-        title: SAS Institute Inc.
-        meaning: SWO:0000376
-      Speed Berkeley Research Group:
-        text: Speed Berkeley Research Group
-        title: Speed Berkeley Research Group
-        meaning: SWO:0000427
-      Spotify Ltd.:
-        text: Spotify Ltd.
-        title: Spotify Ltd.
-        meaning: SWO:0000771
-      Stanford University:
-        text: Stanford University
-        title: Stanford University
-        meaning: SWO:9000003
-      Strand Life Sciences:
-        text: Strand Life Sciences
-        title: Strand Life Sciences
-        meaning: SWO:0000743
-      Technological Advances for Genomics and Clinics, France:
-        text: Technological Advances for Genomics and Clinics, France
-        title: Technological Advances for Genomics and Clinics, France
-        meaning: SWO:0000436
-      The Community:
-        text: The Community
-        title: The Community
-        meaning: SWO:0000761
-      The GIMP Development Team:
-        text: The GIMP Development Team
-        title: The GIMP Development Team
-        meaning: SWO:0000774
-      The National Archives:
-        text: The National Archives
-        title: The National Archives
-        meaning: SWO:0000763
-      The National Archives, Tessella:
-        text: The National Archives, Tessella
-        title: The National Archives, Tessella
-        meaning: SWO:0000770
-      The University of Manchester:
-        text: The University of Manchester
-        title: The University of Manchester
-        meaning: SWO:0000767
-      Thompson Reuters:
-        text: Thompson Reuters
-        title: Thompson Reuters
-        meaning: SWO:9000015
-      TIBCO Software Inc:
-        text: TIBCO Software Inc
-        title: TIBCO Software Inc
-        meaning: SWO:0000433
-      UC Irvine:
-        text: UC Irvine
-        title: UC Irvine
-        meaning: SWO:0000439
-      UC Santa Cruz Computational Biology Group :
-        text: UC Santa Cruz Computational Biology Group 
-        title: UC Santa Cruz Computational Biology Group 
-        meaning: SWO:9000065
-      University Of California, Berkeley:
-        text: University Of California, Berkeley
-        title: University Of California, Berkeley
-        meaning: SWO:0000440
-      University of New Hampshire:
-        text: University of New Hampshire
-        title: University of New Hampshire
-        meaning: SWO:0000762
-      Uppsala Molekylmekaniska HB:
-        text: Uppsala Molekylmekaniska HB
-        title: Uppsala Molekylmekaniska HB
-        meaning: SWO:9000064
-      version 3:
-        text: version 3
-        title: version 3
-        meaning: SWO:2000009
-      version 4:
-        text: version 4
-        title: version 4
-        meaning: SWO:2000010
-      Walter and Eliza Hall Institute:
-        text: Walter and Eliza Hall Institute
-        title: Walter and Eliza Hall Institute
-        meaning: SWO:0000443
-      Windows 5.1:
-        text: Windows 5.1
-        title: Windows 5.1
-        meaning: SWO:2000016
-      Windows 6.0:
-        text: Windows 6.0
-        title: Windows 6.0
-        meaning: SWO:0000789
 
   IsEncodedInMenu:
     name: IsEncodedInMenu
@@ -5958,16 +5489,16 @@ enums:
         title: ClustalX 2.1
         meaning: SWO:0000057
         is_a: ClustalX
-      clustered data set:
-        text: clustered data set
-        title: clustered data set
-        meaning: OBI:0000648
-        is_a: data set
       Clustered data set:
         text: Clustered data set
         title: Clustered data set
         meaning: SWO:0000408
         is_a: data item
+      clustered data set:
+        text: clustered data set
+        title: clustered data set
+        meaning: OBI:0000648
+        is_a: data set
       Clustered gene expression profiles:
         text: Clustered gene expression profiles
         title: Clustered gene expression profiles
@@ -10586,6 +10117,475 @@ enums:
         title: yaqcaffy
         meaning: SWO:0000731
         is_a: software
+
+  OutputOfMenu_SoftwarePublishingProcess:
+    name: OutputOfMenu_SoftwarePublishingProcess
+    description: Permissible values for OutputOfMenu_SoftwarePublishingProcess.
+    permissible_values:
+      "1":
+        text: "1"
+        title: "1"
+        meaning: SWO:2000019
+      1.6.9:
+        text: 1.6.9
+        title: 1.6.9
+        meaning: SWO:2000021
+      2.0.0:
+        text: 2.0.0
+        title: 2.0.0
+        meaning: SWO:2000025
+      3.0.1:
+        text: 3.0.1
+        title: 3.0.1
+        meaning: SWO:2000020
+      3.5.1:
+        text: 3.5.1
+        title: 3.5.1
+        meaning: SWO:2000017
+      4.2.2:
+        text: 4.2.2
+        title: 4.2.2
+        meaning: SWO:2000035
+      "6.02":
+        text: "6.02"
+        title: "6.02"
+        meaning: SWO:2000022
+      6.3.0:
+        text: 6.3.0
+        title: 6.3.0
+        meaning: SWO:2000024
+      7.2.0:
+        text: 7.2.0
+        title: 7.2.0
+        meaning: SWO:2000036
+      Adobe Acrobat 10.1:
+        text: Adobe Acrobat 10.1
+        title: Adobe Acrobat 10.1
+        meaning: SWO:2000018
+      Adobe Systems:
+        text: Adobe Systems
+        title: Adobe Systems
+        meaning: SWO:0000760
+      Affymetrix:
+        text: Affymetrix
+        title: Affymetrix
+        meaning: SWO:1200000
+      Agilent Technologies:
+        text: Agilent Technologies
+        title: Agilent Technologies
+        meaning: SWO:0000033
+      alpha version:
+        text: alpha version
+        title: alpha version
+        meaning: SWO:2000002
+      Altova:
+        text: Altova
+        title: Altova
+        meaning: SWO:0000773
+      Apache Software Foundation:
+        text: Apache Software Foundation
+        title: Apache Software Foundation
+        meaning: SWO:0000776
+      Apple Inc.:
+        text: Apple Inc.
+        title: Apple Inc.
+        meaning: SWO:0000766
+      Applied Biosystems:
+        text: Applied Biosystems
+        title: Applied Biosystems
+        meaning: SWO:0000036
+      Applied Precision Life Science:
+        text: Applied Precision Life Science
+        title: Applied Precision Life Science
+        meaning: SWO:0000038
+      Bahler Lab:
+        text: Bahler Lab
+        title: Bahler Lab
+        meaning: SWO:1200001
+      beta version:
+        text: beta version
+        title: beta version
+        meaning: SWO:2000001
+      Bio Discovery:
+        text: Bio Discovery
+        title: Bio Discovery
+        meaning: SWO:1200003
+      Bio-Rad Laboratories, Inc.:
+        text: Bio-Rad Laboratories, Inc.
+        title: Bio-Rad Laboratories, Inc.
+        meaning: SWO:1200002
+      Bioconductor:
+        text: Bioconductor
+        title: Bioconductor
+        meaning: SWO:1200004
+      Biometric Research Branch:
+        text: Biometric Research Branch
+        title: Biometric Research Branch
+        meaning: SWO:1200005
+      BLAST+ version 2.2.26:
+        text: BLAST+ version 2.2.26
+        title: BLAST+ version 2.2.26
+        meaning: SWO:2000027
+      Cambridge Bluegnome:
+        text: Cambridge Bluegnome
+        title: Cambridge Bluegnome
+        meaning: SWO:0000492
+      Canonical Ltd:
+        text: Canonical Ltd
+        title: Canonical Ltd
+        meaning: SWO:0000775
+      Centre for Genomic Regulation (CRG) of Barcelona:
+        text: Centre for Genomic Regulation (CRG) of Barcelona
+        title: Centre for Genomic Regulation (CRG) of Barcelona
+        meaning: SWO:9000062
+      Clontech Laboratories, Inc:
+        text: Clontech Laboratories, Inc
+        title: Clontech Laboratories, Inc
+        meaning: SWO:1200007
+      Clustal Omega version 1.1:
+        text: Clustal Omega version 1.1
+        title: Clustal Omega version 1.1
+        meaning: SWO:2000030
+      ClustalW version 2.1:
+        text: ClustalW version 2.1
+        title: ClustalW version 2.1
+        meaning: SWO:2000028
+      ClustalX version 2.1:
+        text: ClustalX version 2.1
+        title: ClustalX version 2.1
+        meaning: SWO:2000029
+      Conway Institute UCD Dublin:
+        text: Conway Institute UCD Dublin
+        title: Conway Institute UCD Dublin
+        meaning: SWO:9000061
+      COSE, France:
+        text: COSE, France
+        title: COSE, France
+        meaning: SWO:1200006
+      CRG TCoffee version 9.02.r1228:
+        text: CRG TCoffee version 9.02.r1228
+        title: CRG TCoffee version 9.02.r1228
+        meaning: SWO:2000032
+      Dana-Farber Cancer Institute and Harvard School of Public Health:
+        text: Dana-Farber Cancer Institute and Harvard School of Public Health
+        title: Dana-Farber Cancer Institute and Harvard School of Public Health
+        meaning: SWO:1200008
+      Drive5:
+        text: Drive5
+        title: Drive5
+        meaning: SWO:9000060
+      Dropbox, Inc.:
+        text: Dropbox, Inc.
+        title: Dropbox, Inc.
+        meaning: SWO:9000014
+      Eclipse Foundation:
+        text: Eclipse Foundation
+        title: Eclipse Foundation
+        meaning: SWO:0000764
+      EMBL:
+        text: EMBL
+        title: EMBL
+        meaning: SWO:1200009
+      EPCC:
+        text: EPCC
+        title: EPCC
+        meaning: SWO:0000769
+      European Bioinformatics Institute:
+        text: European Bioinformatics Institute
+        title: European Bioinformatics Institute
+        meaning: SWO:0000768
+      European Patent Office:
+        text: European Patent Office
+        title: European Patent Office
+        meaning: SWO:0000777
+      Excel 14:
+        text: Excel 14
+        title: Excel 14
+        meaning: SWO:2000015
+      FCS Data Standard Version 3.0:
+        text: FCS Data Standard Version 3.0
+        title: FCS Data Standard Version 3.0
+        meaning: SWO:3000063
+      Free Software Foundation:
+        text: Free Software Foundation
+        title: Free Software Foundation
+        meaning: SWO:0000759
+      Fujifilm:
+        text: Fujifilm
+        title: Fujifilm
+        meaning: SWO:1200010
+      GE Healthcare Life Sciences:
+        text: GE Healthcare Life Sciences
+        title: GE Healthcare Life Sciences
+        meaning: SWO:1200011
+      Genedata:
+        text: Genedata
+        title: Genedata
+        meaning: SWO:0000198
+      Genicon Sciences:
+        text: Genicon Sciences
+        title: Genicon Sciences
+        meaning: SWO:0000204
+      Grid grinder:
+        text: Grid grinder
+        title: Grid grinder
+        meaning: SWO:0000211
+      Havard School of Public Health:
+        text: Havard School of Public Health
+        title: Havard School of Public Health
+        meaning: SWO:0000223
+      Helios Service Release 2:
+        text: Helios Service Release 2
+        title: Helios Service Release 2
+        meaning: SWO:2000023
+      IBM:
+        text: IBM
+        title: IBM
+        meaning: SWO:9000063
+      Illumina:
+        text: Illumina
+        title: Illumina
+        meaning: SWO:0000232
+      Incyte Genomics:
+        text: Incyte Genomics
+        title: Incyte Genomics
+        meaning: SWO:0000240
+      Institute for Genomics and Bioinformatics Graz University of Technology:
+        text: Institute for Genomics and Bioinformatics Graz University of Technology
+        title: Institute for Genomics and Bioinformatics Graz University of Technology
+        meaning: SWO:0000242
+      J. Craig Venter Institute:
+        text: J. Craig Venter Institute
+        title: J. Craig Venter Institute
+        meaning: SWO:0000244
+      JetBrains:
+        text: JetBrains
+        title: JetBrains
+        meaning: SWO:0000758
+      Matforsk:
+        text: Matforsk
+        title: Matforsk
+        meaning: SWO:0000290
+      MathWorks:
+        text: MathWorks
+        title: MathWorks
+        meaning: SWO:9000002
+      Matlab R12:
+        text: Matlab R12
+        title: Matlab R12
+        meaning: SWO:2000012
+      Matlab R14:
+        text: Matlab R14
+        title: Matlab R14
+        meaning: SWO:2000011
+      MicroPro International:
+        text: MicroPro International
+        title: MicroPro International
+        meaning: SWO:0000757
+      Microsoft:
+        text: Microsoft
+        title: Microsoft
+        meaning: SWO:9000001
+      Microsoft 2002 version:
+        text: Microsoft 2002 version
+        title: Microsoft 2002 version
+        meaning: SWO:2000004
+      Microsoft 2003 version:
+        text: Microsoft 2003 version
+        title: Microsoft 2003 version
+        meaning: SWO:2000005
+      Microsoft 2007 version:
+        text: Microsoft 2007 version
+        title: Microsoft 2007 version
+        meaning: SWO:2000007
+      Microsoft 2010 version:
+        text: Microsoft 2010 version
+        title: Microsoft 2010 version
+        meaning: SWO:2000008
+      Microsoft 95 version:
+        text: Microsoft 95 version
+        title: Microsoft 95 version
+        meaning: SWO:2000006
+      Microsoft 98 version:
+        text: Microsoft 98 version
+        title: Microsoft 98 version
+        meaning: SWO:2000003
+      Microsoft XP:
+        text: Microsoft XP
+        title: Microsoft XP
+        meaning: SWO:2000014
+      Molecular Devices:
+        text: Molecular Devices
+        title: Molecular Devices
+        meaning: SWO:0000299
+      Molecular Dynamics:
+        text: Molecular Dynamics
+        title: Molecular Dynamics
+        meaning: SWO:1200013
+      Molecular Neuroscience Core, Center for Behavioral Neuroscience, Atlanta:
+        text: Molecular Neuroscience Core, Center for Behavioral Neuroscience, Atlanta
+        title: Molecular Neuroscience Core, Center for Behavioral Neuroscience, Atlanta
+        meaning: SWO:1200012
+      Motorola Life Sciences:
+        text: Motorola Life Sciences
+        title: Motorola Life Sciences
+        meaning: SWO:0000302
+      Mozilla Foundation:
+        text: Mozilla Foundation
+        title: Mozilla Foundation
+        meaning: SWO:0000772
+      MUSCLE version 3.8.31:
+        text: MUSCLE version 3.8.31
+        title: MUSCLE version 3.8.31
+        meaning: SWO:2000031
+      MWG Biotech:
+        text: MWG Biotech
+        title: MWG Biotech
+        meaning: SWO:0000286
+      National Cancer Institute:
+        text: National Cancer Institute
+        title: National Cancer Institute
+        meaning: SWO:0000778
+      NIH:
+        text: NIH
+        title: NIH
+        meaning: SWO:0000303
+      obsolete_Stanford University:
+        text: obsolete_Stanford University
+        title: obsolete_Stanford University
+        meaning: SWO:0000431
+      OMII-UK:
+        text: OMII-UK
+        title: OMII-UK
+        meaning: SWO:0000765
+      Omni:
+        text: Omni
+        title: Omni
+        meaning: SWO:9000004
+      PerkinElmer:
+        text: PerkinElmer
+        title: PerkinElmer
+        meaning: SWO:0000325
+      PLT Scheme Inc:
+        text: PLT Scheme Inc
+        title: PLT Scheme Inc
+        meaning: SWO:0000756
+      Python version 2.6:
+        text: Python version 2.6
+        title: Python version 2.6
+        meaning: SWO:2000033
+      Python version 2.7:
+        text: Python version 2.7
+        title: Python version 2.7
+        meaning: SWO:2000034
+      R2011a:
+        text: R2011a
+        title: R2011a
+        meaning: SWO:2000013
+      Raytest:
+        text: Raytest
+        title: Raytest
+        meaning: SWO:0000351
+      Research Genetics:
+        text: Research Genetics
+        title: Research Genetics
+        meaning: SWO:0000357
+      Rosetta Biosoftware:
+        text: Rosetta Biosoftware
+        title: Rosetta Biosoftware
+        meaning: SWO:0000366
+      SAS Institute Inc.:
+        text: SAS Institute Inc.
+        title: SAS Institute Inc.
+        meaning: SWO:0000376
+      Speed Berkeley Research Group:
+        text: Speed Berkeley Research Group
+        title: Speed Berkeley Research Group
+        meaning: SWO:0000427
+      Spotify Ltd.:
+        text: Spotify Ltd.
+        title: Spotify Ltd.
+        meaning: SWO:0000771
+      Stanford University:
+        text: Stanford University
+        title: Stanford University
+        meaning: SWO:9000003
+      Strand Life Sciences:
+        text: Strand Life Sciences
+        title: Strand Life Sciences
+        meaning: SWO:0000743
+      Technological Advances for Genomics and Clinics, France:
+        text: Technological Advances for Genomics and Clinics, France
+        title: Technological Advances for Genomics and Clinics, France
+        meaning: SWO:0000436
+      The Community:
+        text: The Community
+        title: The Community
+        meaning: SWO:0000761
+      The GIMP Development Team:
+        text: The GIMP Development Team
+        title: The GIMP Development Team
+        meaning: SWO:0000774
+      The National Archives:
+        text: The National Archives
+        title: The National Archives
+        meaning: SWO:0000763
+      The National Archives, Tessella:
+        text: The National Archives, Tessella
+        title: The National Archives, Tessella
+        meaning: SWO:0000770
+      The University of Manchester:
+        text: The University of Manchester
+        title: The University of Manchester
+        meaning: SWO:0000767
+      Thompson Reuters:
+        text: Thompson Reuters
+        title: Thompson Reuters
+        meaning: SWO:9000015
+      TIBCO Software Inc:
+        text: TIBCO Software Inc
+        title: TIBCO Software Inc
+        meaning: SWO:0000433
+      UC Irvine:
+        text: UC Irvine
+        title: UC Irvine
+        meaning: SWO:0000439
+      UC Santa Cruz Computational Biology Group :
+        text: UC Santa Cruz Computational Biology Group 
+        title: UC Santa Cruz Computational Biology Group 
+        meaning: SWO:9000065
+      University Of California, Berkeley:
+        text: University Of California, Berkeley
+        title: University Of California, Berkeley
+        meaning: SWO:0000440
+      University of New Hampshire:
+        text: University of New Hampshire
+        title: University of New Hampshire
+        meaning: SWO:0000762
+      Uppsala Molekylmekaniska HB:
+        text: Uppsala Molekylmekaniska HB
+        title: Uppsala Molekylmekaniska HB
+        meaning: SWO:9000064
+      version 3:
+        text: version 3
+        title: version 3
+        meaning: SWO:2000009
+      version 4:
+        text: version 4
+        title: version 4
+        meaning: SWO:2000010
+      Walter and Eliza Hall Institute:
+        text: Walter and Eliza Hall Institute
+        title: Walter and Eliza Hall Institute
+        meaning: SWO:0000443
+      Windows 5.1:
+        text: Windows 5.1
+        title: Windows 5.1
+        meaning: SWO:2000016
+      Windows 6.0:
+        text: Windows 6.0
+        title: Windows 6.0
+        meaning: SWO:0000789
 
   HasPartMenu:
     name: HasPartMenu
@@ -17328,60 +17328,810 @@ enums:
         title: yaqcaffy
         meaning: SWO:0000731
 
-  SoftwareInterfaceMenu:
-    name: SoftwareInterfaceMenu
-    enum_uri: SWO:9000050
-    description: All subclasses of SWO:9000050, including the root.
+  DataFormatSpecificationMenu:
+    name: DataFormatSpecificationMenu
+    enum_uri: IAO:0000098
+    description: All subclasses of IAO:0000098, including the root.
     permissible_values:
-      application programming interface:
-        text: application programming interface
-        title: application programming interface
-        meaning: SWO:9000054
-        is_a: software interface
-      command-line interface:
-        text: command-line interface
-        title: command-line interface
-        meaning: SWO:9000053
-        is_a: software interface
-      desktop graphical user interface:
-        text: desktop graphical user interface
-        title: desktop graphical user interface
-        meaning: SWO:5000003
-        is_a: graphical user interface
-      graphical user interface:
-        text: graphical user interface
-        title: graphical user interface
-        meaning: SWO:9000052
-        is_a: software interface
-      JSON web service:
-        text: JSON web service
-        title: JSON web service
-        meaning: SWO:5000006
-        is_a: web service
-      REST service:
-        text: REST service
-        title: REST service
-        meaning: SWO:5000005
-        is_a: web service
-      SOAP service:
-        text: SOAP service
-        title: SOAP service
-        meaning: SWO:5000004
-        is_a: web service
-      software interface:
-        text: software interface
-        title: software interface
-        meaning: SWO:9000050
-      web service:
-        text: web service
-        title: web service
-        meaning: SWO:9000051
-        is_a: software interface
-      web user interface:
-        text: web user interface
-        title: web user interface
-        meaning: SWO:5000002
-        is_a: graphical user interface
+      .bw:
+        text: .bw
+        title: .bw
+        meaning: SWO:3000081
+        is_a: data format specification
+      .class file:
+        text: .class file
+        title: .class file
+        meaning: SWO:3000035
+        is_a: programming language format
+      .csv:
+        text: .csv
+        title: .csv
+        meaning: SWO:3000082
+        is_a: Textual format
+      .data:
+        text: .data
+        title: .data
+        meaning: SWO:0000516
+        is_a: data format specification
+      .gz:
+        text: .gz
+        title: .gz
+        meaning: SWO:3000077
+        is_a: data format specification
+      .java file:
+        text: .java file
+        title: .java file
+        meaning: SWO:3000034
+        is_a: programming language format
+      .mgf:
+        text: .mgf
+        title: .mgf
+        meaning: SWO:3000083
+        is_a: Textual format
+      .mysql:
+        text: .mysql
+        title: .mysql
+        meaning: SWO:3000084
+        is_a: Textual format
+      .raw files:
+        text: .raw files
+        title: .raw files
+        meaning: SWO:0000682
+        is_a: ASCII format
+      .rma format:
+        text: .rma format
+        title: .rma format
+        meaning: SWO:0000687
+        is_a: audio format
+      .sql:
+        text: .sql
+        title: .sql
+        meaning: SWO:3000085
+        is_a: Textual format
+      .zip:
+        text: .zip
+        title: .zip
+        meaning: SWO:3000078
+        is_a: data format specification
+      AI:
+        text: AI
+        title: AI
+        meaning: SWO:3000023
+        is_a: vector image format
+      ARR:
+        text: ARR
+        title: ARR
+        meaning: SWO:1100014
+        is_a: XML
+      ASCII format:
+        text: ASCII format
+        title: ASCII format
+        meaning: SWO:3000042
+        is_a: plain text file format
+      audio format:
+        text: audio format
+        title: audio format
+        meaning: SWO:3000079
+        is_a: data format specification
+      BAR:
+        text: BAR
+        title: BAR
+        meaning: SWO:3000058
+        is_a: binary format
+      BED format:
+        text: BED format
+        title: BED format
+        meaning: EDAM:format_3003
+        is_a: Textual format
+      BedGraph:
+        text: BedGraph
+        title: BedGraph
+        meaning: SWO:3000072
+        is_a: Textual format
+      binary format:
+        text: binary format
+        title: binary format
+        meaning: EDAM:format_2333
+        is_a: data format specification
+      BioPAX Manchester OWL Syntax format:
+        text: BioPAX Manchester OWL Syntax format
+        title: BioPAX Manchester OWL Syntax format
+        meaning: SWO:3000056
+        is_a: Textual format
+      BioPAX RDF/XML format:
+        text: BioPAX RDF/XML format
+        title: BioPAX RDF/XML format
+        meaning: SWO:3000055
+        is_a: RDF-XML
+      BMP:
+        text: BMP
+        title: BMP
+        meaning: SWO:3000011
+        is_a: raster image format
+      BPMAP:
+        text: BPMAP
+        title: BPMAP
+        meaning: SWO:1100035
+        is_a: binary format
+      CDF ASCII format:
+        text: CDF ASCII format
+        title: CDF ASCII format
+        meaning: SWO:3000057
+        is_a: ASCII format
+      CDF binary format:
+        text: CDF binary format
+        title: CDF binary format
+        meaning: SWO:1100054
+        is_a: binary format
+      cdt:
+        text: cdt
+        title: cdt
+        meaning: SWO:0000493
+        is_a: tab delimited file format
+      CEL ASCII format:
+        text: CEL ASCII format
+        title: CEL ASCII format
+        meaning: SWO:3000059
+        is_a: ASCII format
+      CEL binary format:
+        text: CEL binary format
+        title: CEL binary format
+        meaning: SWO:0000084
+        is_a: binary format
+      CGM:
+        text: CGM
+        title: CGM
+        meaning: SWO:3000012
+        is_a: raster image format
+      chamber slide format:
+        text: chamber slide format
+        title: chamber slide format
+        meaning: SWO:0000497
+        is_a: data format specification
+      CHP binary format:
+        text: CHP binary format
+        title: CHP binary format
+        meaning: SWO:1100122
+        is_a: binary format
+      cls:
+        text: cls
+        title: cls
+        meaning: SWO:0000498
+        is_a: Textual format
+      CopasiML:
+        text: CopasiML
+        title: CopasiML
+        meaning: EDAM:format_3239
+        is_a: data format specification
+      covdesc file:
+        text: covdesc file
+        title: covdesc file
+        meaning: SWO:0000508
+        is_a: data format specification
+      Data File Standard for Flow Cytometry:
+        text: Data File Standard for Flow Cytometry
+        title: Data File Standard for Flow Cytometry
+        meaning: SWO:3000061
+        is_a: ASCII format
+      data format specification:
+        text: data format specification
+        title: data format specification
+        meaning: IAO:0000098
+      dcf:
+        text: dcf
+        title: dcf
+        meaning: SWO:0000518
+        is_a: Textual format
+      design file:
+        text: design file
+        title: design file
+        meaning: SWO:0000519
+        is_a: data format specification
+      document exchange format:
+        text: document exchange format
+        title: document exchange format
+        meaning: SWO:3000014
+        is_a: data format specification
+      DWG:
+        text: DWG
+        title: DWG
+        meaning: SWO:3000009
+        is_a: image format
+      DXF:
+        text: DXF
+        title: DXF
+        meaning: SWO:3000010
+        is_a: image format
+      FASTA format:
+        text: FASTA format
+        title: FASTA format
+        meaning: EDAM:format_1929
+        is_a: Textual format
+      FCS3.0:
+        text: FCS3.0
+        title: FCS3.0
+        meaning: SWO:3000062
+        is_a: Data File Standard for Flow Cytometry
+      FieldML:
+        text: FieldML
+        title: FieldML
+        meaning: SWO:3000075
+        is_a: XML
+      gct:
+        text: gct
+        title: gct
+        meaning: SWO:0000548
+        is_a: tab delimited file format
+      GenBank format:
+        text: GenBank format
+        title: GenBank format
+        meaning: EDAM:format_1936
+        is_a: data format specification
+      genomedata format:
+        text: genomedata format
+        title: genomedata format
+        meaning: SWO:3000071
+        is_a: data format specification
+      GEO Matrix Series format:
+        text: GEO Matrix Series format
+        title: GEO Matrix Series format
+        meaning: SWO:1100126
+        is_a: Textual format
+      GFF:
+        text: GFF
+        title: GFF
+        meaning: EDAM:format_2305
+        is_a: Textual format
+      GIF:
+        text: GIF
+        title: GIF
+        meaning: SWO:3000019
+        is_a: raster image format
+      GML:
+        text: GML
+        title: GML
+        meaning: SWO:3000050
+        is_a: XML
+      gmt format:
+        text: gmt format
+        title: gmt format
+        meaning: SWO:0000562
+        is_a: data format specification
+      gpr format:
+        text: gpr format
+        title: gpr format
+        meaning: SWO:0000566
+        is_a: tab delimited file format
+      gtr:
+        text: gtr
+        title: gtr
+        meaning: SWO:0000569
+        is_a: tab delimited file format
+      gxl format:
+        text: gxl format
+        title: gxl format
+        meaning: SWO:0000570
+        is_a: XML
+      HTML:
+        text: HTML
+        title: HTML
+        meaning: EDAM:format_2331
+        is_a: web page specification
+      image format:
+        text: image format
+        title: image format
+        meaning: SWO:3000008
+        is_a: data format specification
+      JPEG:
+        text: JPEG
+        title: JPEG
+        meaning: SWO:3000017
+        is_a: raster image format
+      JPEG 2000:
+        text: JPEG 2000
+        title: JPEG 2000
+        meaning: SWO:3000029
+        is_a: raster image format
+      KGML:
+        text: KGML
+        title: KGML
+        meaning: SWO:0000249
+        is_a: XML
+      lma:
+        text: lma
+        title: lma
+        meaning: SWO:0000596
+        is_a: binary format
+      log file:
+        text: log file
+        title: log file
+        meaning: SWO:0000598
+        is_a: data format specification
+      logicFS dataset:
+        text: logicFS dataset
+        title: logicFS dataset
+        meaning: SWO:0000600
+        is_a: data format specification
+      MAGE-ML:
+        text: MAGE-ML
+        title: MAGE-ML
+        meaning: EDAM:format_3161
+        is_a: XML
+      MAGE-TAB:
+        text: MAGE-TAB
+        title: MAGE-TAB
+        meaning: EDAM:format_3162
+        is_a: tab delimited file format
+      mas5 format:
+        text: mas5 format
+        title: mas5 format
+        meaning: SWO:0000615
+        is_a: Textual format
+      MathML 2.0:
+        text: MathML 2.0
+        title: MathML 2.0
+        meaning: SWO:3000074
+        is_a: XML
+      Matlab .m file:
+        text: Matlab .m file
+        title: Matlab .m file
+        meaning: SWO:3000004
+        is_a: programming language format
+      Microsoft Word doc:
+        text: Microsoft Word doc
+        title: Microsoft Word doc
+        meaning: SWO:3000032
+        is_a: word processing document format
+      newick:
+        text: newick
+        title: newick
+        meaning: EDAM:format_1910
+        is_a: Textual format
+      NONMEM data format:
+        text: NONMEM data format
+        title: NONMEM data format
+        meaning: SWO:3000064
+        is_a: data format specification
+      OBO Flat File Format:
+        text: OBO Flat File Format
+        title: OBO Flat File Format
+        meaning: EDAM:format_2549
+        is_a: Textual format
+      OmniOutline format:
+        text: OmniOutline format
+        title: OmniOutline format
+        meaning: SWO:3000027
+        is_a: outline document format
+      OPML:
+        text: OPML
+        title: OPML
+        meaning: SWO:3000028
+        is_a: outline document format
+      outline document format:
+        text: outline document format
+        title: outline document format
+        meaning: SWO:3000026
+        is_a: data format specification
+      OWL-XML:
+        text: OWL-XML
+        title: OWL-XML
+        meaning: SWO:3000038
+        is_a: XML
+      OWL2-XML:
+        text: OWL2-XML
+        title: OWL2-XML
+        meaning: SWO:3000039
+        is_a: XML
+      pair file:
+        text: pair file
+        title: pair file
+        meaning: SWO:0000644
+        is_a: data format specification
+      PDBML:
+        text: PDBML
+        title: PDBML
+        meaning: EDAM:format_1478
+        is_a: XML
+      pdf:
+        text: pdf
+        title: pdf
+        meaning: SWO:3000015
+        is_a: document exchange format
+      pedigree data file:
+        text: pedigree data file
+        title: pedigree data file
+        meaning: SWO:0000655
+        is_a: data format specification
+      plain text file format:
+        text: plain text file format
+        title: plain text file format
+        meaning: SWO:3000043
+        is_a: Textual format
+      PNG:
+        text: PNG
+        title: PNG
+        meaning: SWO:3000018
+        is_a: raster image format
+      PostScript:
+        text: PostScript
+        title: PostScript
+        meaning: SWO:3000024
+        is_a: document exchange format
+      programming language format:
+        text: programming language format
+        title: programming language format
+        meaning: SWO:3000033
+        is_a: data format specification
+      PSI MI XML (MIF):
+        text: PSI MI XML (MIF)
+        title: PSI MI XML (MIF)
+        meaning: EDAM:format_3158
+        is_a: XML
+      R data frame:
+        text: R data frame
+        title: R data frame
+        meaning: SWO:0000409
+        is_a: Textual format
+      raster image format:
+        text: raster image format
+        title: raster image format
+        meaning: SWO:3000020
+        is_a: image format
+      rda:
+        text: rda
+        title: rda
+        meaning: SWO:0000684
+        is_a: Textual format
+      RDF:
+        text: RDF
+        title: RDF
+        meaning: SWO:3000006
+        is_a: data format specification
+      RDF-XML:
+        text: RDF-XML
+        title: RDF-XML
+        meaning: SWO:3000007
+        is_a: XML
+      RIFF:
+        text: RIFF
+        title: RIFF
+        meaning: SWO:3000080
+        is_a: data format specification
+      Rnw:
+        text: Rnw
+        title: Rnw
+        meaning: SWO:0000363
+        is_a: Textual format
+      SBML:
+        text: SBML
+        title: SBML
+        meaning: EDAM:format_2585
+        is_a: XML
+      SBMLR format:
+        text: SBMLR format
+        title: SBMLR format
+        meaning: SWO:0000378
+        is_a: Textual format
+      SDF format:
+        text: SDF format
+        title: SDF format
+        meaning: SWO:0000381
+        is_a: Textual format
+      sequence feature format:
+        text: sequence feature format
+        title: sequence feature format
+        meaning: SWO:3000069
+        is_a: data format specification
+      SIF:
+        text: SIF
+        title: SIF
+        meaning: SWO:3000049
+        is_a: Textual format
+      spreadsheet format:
+        text: spreadsheet format
+        title: spreadsheet format
+        meaning: SWO:3000001
+        is_a: data format specification
+      sproc:
+        text: sproc
+        title: sproc
+        meaning: SWO:0000708
+        is_a: data format specification
+      sqlite:
+        text: sqlite
+        title: sqlite
+        meaning: SWO:0000709
+        is_a: data format specification
+      SVG:
+        text: SVG
+        title: SVG
+        meaning: SWO:3000022
+        is_a: vector image format
+      tab delimited file format:
+        text: tab delimited file format
+        title: tab delimited file format
+        meaning: SWO:3000046
+        is_a: plain text file format
+      tabix file format:
+        text: tabix file format
+        title: tabix file format
+        meaning: SWO:3000070
+        is_a: sequence feature format
+      Taverna workflow format:
+        text: Taverna workflow format
+        title: Taverna workflow format
+        meaning: EDAM:format_1665
+        is_a: XML
+      tex:
+        text: tex
+        title: tex
+        meaning: SWO:3000025
+        is_a: document exchange format
+      Textual format:
+        text: Textual format
+        title: Textual format
+        meaning: EDAM:format_2330
+        is_a: data format specification
+      TIFF:
+        text: TIFF
+        title: TIFF
+        meaning: SWO:3000016
+        is_a: raster image format
+      vector image format:
+        text: vector image format
+        title: vector image format
+        meaning: SWO:3000021
+        is_a: image format
+      web page specification:
+        text: web page specification
+        title: web page specification
+        meaning: SWO:3000013
+        is_a: data format specification
+      WKn:
+        text: WKn
+        title: WKn
+        meaning: SWO:3000076
+        is_a: spreadsheet format
+      word processing document format:
+        text: word processing document format
+        title: word processing document format
+        meaning: SWO:3000030
+        is_a: data format specification
+      WordStar format:
+        text: WordStar format
+        title: WordStar format
+        meaning: SWO:3000031
+        is_a: word processing document format
+      Xba.CQV and Xba.regions:
+        text: Xba.CQV and Xba.regions
+        title: Xba.CQV and Xba.regions
+        meaning: SWO:0000449
+        is_a: data format specification
+      XGMML:
+        text: XGMML
+        title: XGMML
+        meaning: SWO:3000051
+        is_a: XML
+      XLS spreadsheet:
+        text: XLS spreadsheet
+        title: XLS spreadsheet
+        meaning: SWO:3000002
+        is_a: spreadsheet format
+      XML:
+        text: XML
+        title: XML
+        meaning: EDAM:format_2332
+        is_a: data format specification
+      XML spreadsheet:
+        text: XML spreadsheet
+        title: XML spreadsheet
+        meaning: SWO:3000003
+        is_a: spreadsheet format
+
+  DataItemMenu:
+    name: DataItemMenu
+    enum_uri: IAO:0000027
+    description: All subclasses of IAO:0000027, including the root.
+    permissible_values:
+      Affymetrix-compliant data:
+        text: Affymetrix-compliant data
+        title: Affymetrix-compliant data
+        meaning: SWO:3000060
+        is_a: data item
+      ALL/AML data set:
+        text: ALL/AML data set
+        title: ALL/AML data set
+        meaning: SWO:1100008
+        is_a: data item
+      amino acid protein sequence data:
+        text: amino acid protein sequence data
+        title: amino acid protein sequence data
+        meaning: SWO:3000067
+        is_a: biological sequence data
+      Annotation data packages:
+        text: Annotation data packages
+        title: Annotation data packages
+        meaning: SWO:0000469
+        is_a: data item
+      AP-MS data:
+        text: AP-MS data
+        title: AP-MS data
+        meaning: SWO:1100012
+        is_a: data item
+      biological sequence data:
+        text: biological sequence data
+        title: biological sequence data
+        meaning: SWO:3000066
+        is_a: data item
+      Bitmap object:
+        text: Bitmap object
+        title: Bitmap object
+        meaning: SWO:0000484
+        is_a: data item
+      classified data set:
+        text: classified data set
+        title: classified data set
+        meaning: OBI:0000023
+        is_a: data set
+      Clustered data set:
+        text: Clustered data set
+        title: Clustered data set
+        meaning: SWO:0000408
+        is_a: data item
+      clustered data set:
+        text: clustered data set
+        title: clustered data set
+        meaning: OBI:0000648
+        is_a: data set
+      Clustered gene expression profiles:
+        text: Clustered gene expression profiles
+        title: Clustered gene expression profiles
+        meaning: EDAM:data_3768
+        is_a: Gene expression data
+      CSV data set:
+        text: CSV data set
+        title: CSV data set
+        meaning: SWO:1100081
+        is_a: data item
+      curation status specification:
+        text: curation status specification
+        title: curation status specification
+        meaning: IAO:0000078
+        is_a: data about an ontology part
+      data about an ontology part:
+        text: data about an ontology part
+        title: data about an ontology part
+        meaning: IAO:0000102
+        is_a: data item
+      data item:
+        text: data item
+        title: data item
+        meaning: IAO:0000027
+      data set:
+        text: data set
+        title: data set
+        meaning: IAO:0000100
+        is_a: data item
+      denotator type:
+        text: denotator type
+        title: denotator type
+        meaning: IAO:0000409
+        is_a: data about an ontology part
+      Digital gene expression (DGE) datasets:
+        text: Digital gene expression (DGE) datasets
+        title: Digital gene expression (DGE) datasets
+        meaning: SWO:1100092
+        is_a: data item
+      DNA nucleotide sequence:
+        text: DNA nucleotide sequence
+        title: DNA nucleotide sequence
+        meaning: SWO:3000065
+        is_a: biological sequence data
+      FACS data:
+        text: FACS data
+        title: FACS data
+        meaning: SWO:1100099
+        is_a: data item
+      Gene expression data:
+        text: Gene expression data
+        title: Gene expression data
+        meaning: EDAM:data_2603
+        is_a: data item
+      Gene expression dataset:
+        text: Gene expression dataset
+        title: Gene expression dataset
+        meaning: SWO:0000554
+        is_a: data item
+      Gene list:
+        text: Gene list
+        title: Gene list
+        meaning: SWO:0000406
+        is_a: data item
+      GEO data type:
+        text: GEO data type
+        title: GEO data type
+        meaning: SWO:1100110
+        is_a: data item
+      GMTK parameter data:
+        text: GMTK parameter data
+        title: GMTK parameter data
+        meaning: SWO:3000073
+        is_a: data item
+      Graph plot:
+        text: Graph plot
+        title: Graph plot
+        meaning: SWO:0000661
+        is_a: data item
+      Heat map:
+        text: Heat map
+        title: Heat map
+        meaning: EDAM:data_1636
+        is_a: Image
+      HTML report:
+        text: HTML report
+        title: HTML report
+        meaning: SWO:0000575
+        is_a: data item
+      ILLUMINA data:
+        text: ILLUMINA data
+        title: ILLUMINA data
+        meaning: SWO:0000233
+        is_a: data item
+      Image:
+        text: Image
+        title: Image
+        meaning: EDAM:data_2968
+        is_a: data item
+      Interaction data:
+        text: Interaction data
+        title: Interaction data
+        meaning: SWO:3000052
+        is_a: data item
+      LC-MS data:
+        text: LC-MS data
+        title: LC-MS data
+        meaning: SWO:0000253
+        is_a: data item
+      MAQC data:
+        text: MAQC data
+        title: MAQC data
+        meaning: SWO:0000270
+        is_a: data item
+      Meta data:
+        text: Meta data
+        title: Meta data
+        meaning: SWO:0000620
+        is_a: data item
+      Mutual information matrix (MIM):
+        text: Mutual information matrix (MIM)
+        title: Mutual information matrix (MIM)
+        meaning: SWO:0000282
+        is_a: data item
+      obsolescence reason specification:
+        text: obsolescence reason specification
+        title: obsolescence reason specification
+        meaning: IAO:0000225
+        is_a: data about an ontology part
+      OMICS data:
+        text: OMICS data
+        title: OMICS data
+        meaning: SWO:0000640
+        is_a: data item
+      Ontology:
+        text: Ontology
+        title: Ontology
+        meaning: EDAM:data_0582
+        is_a: data item
+      qPCR data:
+        text: qPCR data
+        title: qPCR data
+        meaning: SWO:0000670
+        is_a: data item
+      Text data set:
+        text: Text data set
+        title: Text data set
+        meaning: SWO:1100080
+        is_a: data item
 
   AlgorithmMenu:
     name: AlgorithmMenu
@@ -18218,810 +18968,100 @@ enums:
         meaning: SWO:0000445
         is_a: algorithm
 
-  DataItemMenu:
-    name: DataItemMenu
-    enum_uri: IAO:0000027
-    description: All subclasses of IAO:0000027, including the root.
+  SoftwareInterfaceMenu:
+    name: SoftwareInterfaceMenu
+    enum_uri: SWO:9000050
+    description: All subclasses of SWO:9000050, including the root.
     permissible_values:
-      Affymetrix-compliant data:
-        text: Affymetrix-compliant data
-        title: Affymetrix-compliant data
-        meaning: SWO:3000060
-        is_a: data item
-      ALL/AML data set:
-        text: ALL/AML data set
-        title: ALL/AML data set
-        meaning: SWO:1100008
-        is_a: data item
-      amino acid protein sequence data:
-        text: amino acid protein sequence data
-        title: amino acid protein sequence data
-        meaning: SWO:3000067
-        is_a: biological sequence data
-      Annotation data packages:
-        text: Annotation data packages
-        title: Annotation data packages
-        meaning: SWO:0000469
-        is_a: data item
-      AP-MS data:
-        text: AP-MS data
-        title: AP-MS data
-        meaning: SWO:1100012
-        is_a: data item
-      biological sequence data:
-        text: biological sequence data
-        title: biological sequence data
-        meaning: SWO:3000066
-        is_a: data item
-      Bitmap object:
-        text: Bitmap object
-        title: Bitmap object
-        meaning: SWO:0000484
-        is_a: data item
-      classified data set:
-        text: classified data set
-        title: classified data set
-        meaning: OBI:0000023
-        is_a: data set
-      Clustered data set:
-        text: Clustered data set
-        title: Clustered data set
-        meaning: SWO:0000408
-        is_a: data item
-      clustered data set:
-        text: clustered data set
-        title: clustered data set
-        meaning: OBI:0000648
-        is_a: data set
-      Clustered gene expression profiles:
-        text: Clustered gene expression profiles
-        title: Clustered gene expression profiles
-        meaning: EDAM:data_3768
-        is_a: Gene expression data
-      CSV data set:
-        text: CSV data set
-        title: CSV data set
-        meaning: SWO:1100081
-        is_a: data item
-      curation status specification:
-        text: curation status specification
-        title: curation status specification
-        meaning: IAO:0000078
-        is_a: data about an ontology part
-      data about an ontology part:
-        text: data about an ontology part
-        title: data about an ontology part
-        meaning: IAO:0000102
-        is_a: data item
-      data item:
-        text: data item
-        title: data item
-        meaning: IAO:0000027
-      data set:
-        text: data set
-        title: data set
-        meaning: IAO:0000100
-        is_a: data item
-      denotator type:
-        text: denotator type
-        title: denotator type
-        meaning: IAO:0000409
-        is_a: data about an ontology part
-      Digital gene expression (DGE) datasets:
-        text: Digital gene expression (DGE) datasets
-        title: Digital gene expression (DGE) datasets
-        meaning: SWO:1100092
-        is_a: data item
-      DNA nucleotide sequence:
-        text: DNA nucleotide sequence
-        title: DNA nucleotide sequence
-        meaning: SWO:3000065
-        is_a: biological sequence data
-      FACS data:
-        text: FACS data
-        title: FACS data
-        meaning: SWO:1100099
-        is_a: data item
-      Gene expression data:
-        text: Gene expression data
-        title: Gene expression data
-        meaning: EDAM:data_2603
-        is_a: data item
-      Gene expression dataset:
-        text: Gene expression dataset
-        title: Gene expression dataset
-        meaning: SWO:0000554
-        is_a: data item
-      Gene list:
-        text: Gene list
-        title: Gene list
-        meaning: SWO:0000406
-        is_a: data item
-      GEO data type:
-        text: GEO data type
-        title: GEO data type
-        meaning: SWO:1100110
-        is_a: data item
-      GMTK parameter data:
-        text: GMTK parameter data
-        title: GMTK parameter data
-        meaning: SWO:3000073
-        is_a: data item
-      Graph plot:
-        text: Graph plot
-        title: Graph plot
-        meaning: SWO:0000661
-        is_a: data item
-      Heat map:
-        text: Heat map
-        title: Heat map
-        meaning: EDAM:data_1636
-        is_a: Image
-      HTML report:
-        text: HTML report
-        title: HTML report
-        meaning: SWO:0000575
-        is_a: data item
-      ILLUMINA data:
-        text: ILLUMINA data
-        title: ILLUMINA data
-        meaning: SWO:0000233
-        is_a: data item
-      Image:
-        text: Image
-        title: Image
-        meaning: EDAM:data_2968
-        is_a: data item
-      Interaction data:
-        text: Interaction data
-        title: Interaction data
-        meaning: SWO:3000052
-        is_a: data item
-      LC-MS data:
-        text: LC-MS data
-        title: LC-MS data
-        meaning: SWO:0000253
-        is_a: data item
-      MAQC data:
-        text: MAQC data
-        title: MAQC data
-        meaning: SWO:0000270
-        is_a: data item
-      Meta data:
-        text: Meta data
-        title: Meta data
-        meaning: SWO:0000620
-        is_a: data item
-      Mutual information matrix (MIM):
-        text: Mutual information matrix (MIM)
-        title: Mutual information matrix (MIM)
-        meaning: SWO:0000282
-        is_a: data item
-      obsolescence reason specification:
-        text: obsolescence reason specification
-        title: obsolescence reason specification
-        meaning: IAO:0000225
-        is_a: data about an ontology part
-      OMICS data:
-        text: OMICS data
-        title: OMICS data
-        meaning: SWO:0000640
-        is_a: data item
-      Ontology:
-        text: Ontology
-        title: Ontology
-        meaning: EDAM:data_0582
-        is_a: data item
-      qPCR data:
-        text: qPCR data
-        title: qPCR data
-        meaning: SWO:0000670
-        is_a: data item
-      Text data set:
-        text: Text data set
-        title: Text data set
-        meaning: SWO:1100080
-        is_a: data item
+      application programming interface:
+        text: application programming interface
+        title: application programming interface
+        meaning: SWO:9000054
+        is_a: software interface
+      command-line interface:
+        text: command-line interface
+        title: command-line interface
+        meaning: SWO:9000053
+        is_a: software interface
+      desktop graphical user interface:
+        text: desktop graphical user interface
+        title: desktop graphical user interface
+        meaning: SWO:5000003
+        is_a: graphical user interface
+      graphical user interface:
+        text: graphical user interface
+        title: graphical user interface
+        meaning: SWO:9000052
+        is_a: software interface
+      JSON web service:
+        text: JSON web service
+        title: JSON web service
+        meaning: SWO:5000006
+        is_a: web service
+      REST service:
+        text: REST service
+        title: REST service
+        meaning: SWO:5000005
+        is_a: web service
+      SOAP service:
+        text: SOAP service
+        title: SOAP service
+        meaning: SWO:5000004
+        is_a: web service
+      software interface:
+        text: software interface
+        title: software interface
+        meaning: SWO:9000050
+      web service:
+        text: web service
+        title: web service
+        meaning: SWO:9000051
+        is_a: software interface
+      web user interface:
+        text: web user interface
+        title: web user interface
+        meaning: SWO:5000002
+        is_a: graphical user interface
 
-  DataFormatSpecificationMenu:
-    name: DataFormatSpecificationMenu
-    enum_uri: IAO:0000098
-    description: All subclasses of IAO:0000098, including the root.
+  OperatingSystemMenu:
+    name: OperatingSystemMenu
+    enum_uri: SWO:0000021
+    description: All subclasses of SWO:0000021, including the root.
     permissible_values:
-      .bw:
-        text: .bw
-        title: .bw
-        meaning: SWO:3000081
-        is_a: data format specification
-      .class file:
-        text: .class file
-        title: .class file
-        meaning: SWO:3000035
-        is_a: programming language format
-      .csv:
-        text: .csv
-        title: .csv
-        meaning: SWO:3000082
-        is_a: Textual format
-      .data:
-        text: .data
-        title: .data
-        meaning: SWO:0000516
-        is_a: data format specification
-      .gz:
-        text: .gz
-        title: .gz
-        meaning: SWO:3000077
-        is_a: data format specification
-      .java file:
-        text: .java file
-        title: .java file
-        meaning: SWO:3000034
-        is_a: programming language format
-      .mgf:
-        text: .mgf
-        title: .mgf
-        meaning: SWO:3000083
-        is_a: Textual format
-      .mysql:
-        text: .mysql
-        title: .mysql
-        meaning: SWO:3000084
-        is_a: Textual format
-      .raw files:
-        text: .raw files
-        title: .raw files
-        meaning: SWO:0000682
-        is_a: ASCII format
-      .rma format:
-        text: .rma format
-        title: .rma format
-        meaning: SWO:0000687
-        is_a: audio format
-      .sql:
-        text: .sql
-        title: .sql
-        meaning: SWO:3000085
-        is_a: Textual format
-      .zip:
-        text: .zip
-        title: .zip
-        meaning: SWO:3000078
-        is_a: data format specification
-      AI:
-        text: AI
-        title: AI
-        meaning: SWO:3000023
-        is_a: vector image format
-      ARR:
-        text: ARR
-        title: ARR
-        meaning: SWO:1100014
-        is_a: XML
-      ASCII format:
-        text: ASCII format
-        title: ASCII format
-        meaning: SWO:3000042
-        is_a: plain text file format
-      audio format:
-        text: audio format
-        title: audio format
-        meaning: SWO:3000079
-        is_a: data format specification
-      BAR:
-        text: BAR
-        title: BAR
-        meaning: SWO:3000058
-        is_a: binary format
-      BED format:
-        text: BED format
-        title: BED format
-        meaning: EDAM:format_3003
-        is_a: Textual format
-      BedGraph:
-        text: BedGraph
-        title: BedGraph
-        meaning: SWO:3000072
-        is_a: Textual format
-      binary format:
-        text: binary format
-        title: binary format
-        meaning: EDAM:format_2333
-        is_a: data format specification
-      BioPAX Manchester OWL Syntax format:
-        text: BioPAX Manchester OWL Syntax format
-        title: BioPAX Manchester OWL Syntax format
-        meaning: SWO:3000056
-        is_a: Textual format
-      BioPAX RDF/XML format:
-        text: BioPAX RDF/XML format
-        title: BioPAX RDF/XML format
-        meaning: SWO:3000055
-        is_a: RDF-XML
-      BMP:
-        text: BMP
-        title: BMP
-        meaning: SWO:3000011
-        is_a: raster image format
-      BPMAP:
-        text: BPMAP
-        title: BPMAP
-        meaning: SWO:1100035
-        is_a: binary format
-      CDF ASCII format:
-        text: CDF ASCII format
-        title: CDF ASCII format
-        meaning: SWO:3000057
-        is_a: ASCII format
-      CDF binary format:
-        text: CDF binary format
-        title: CDF binary format
-        meaning: SWO:1100054
-        is_a: binary format
-      cdt:
-        text: cdt
-        title: cdt
-        meaning: SWO:0000493
-        is_a: tab delimited file format
-      CEL ASCII format:
-        text: CEL ASCII format
-        title: CEL ASCII format
-        meaning: SWO:3000059
-        is_a: ASCII format
-      CEL binary format:
-        text: CEL binary format
-        title: CEL binary format
-        meaning: SWO:0000084
-        is_a: binary format
-      CGM:
-        text: CGM
-        title: CGM
-        meaning: SWO:3000012
-        is_a: raster image format
-      chamber slide format:
-        text: chamber slide format
-        title: chamber slide format
-        meaning: SWO:0000497
-        is_a: data format specification
-      CHP binary format:
-        text: CHP binary format
-        title: CHP binary format
-        meaning: SWO:1100122
-        is_a: binary format
-      cls:
-        text: cls
-        title: cls
-        meaning: SWO:0000498
-        is_a: Textual format
-      CopasiML:
-        text: CopasiML
-        title: CopasiML
-        meaning: EDAM:format_3239
-        is_a: data format specification
-      covdesc file:
-        text: covdesc file
-        title: covdesc file
-        meaning: SWO:0000508
-        is_a: data format specification
-      Data File Standard for Flow Cytometry:
-        text: Data File Standard for Flow Cytometry
-        title: Data File Standard for Flow Cytometry
-        meaning: SWO:3000061
-        is_a: ASCII format
-      data format specification:
-        text: data format specification
-        title: data format specification
-        meaning: IAO:0000098
-      dcf:
-        text: dcf
-        title: dcf
-        meaning: SWO:0000518
-        is_a: Textual format
-      design file:
-        text: design file
-        title: design file
-        meaning: SWO:0000519
-        is_a: data format specification
-      document exchange format:
-        text: document exchange format
-        title: document exchange format
-        meaning: SWO:3000014
-        is_a: data format specification
-      DWG:
-        text: DWG
-        title: DWG
-        meaning: SWO:3000009
-        is_a: image format
-      DXF:
-        text: DXF
-        title: DXF
-        meaning: SWO:3000010
-        is_a: image format
-      FASTA format:
-        text: FASTA format
-        title: FASTA format
-        meaning: EDAM:format_1929
-        is_a: Textual format
-      FCS3.0:
-        text: FCS3.0
-        title: FCS3.0
-        meaning: SWO:3000062
-        is_a: Data File Standard for Flow Cytometry
-      FieldML:
-        text: FieldML
-        title: FieldML
-        meaning: SWO:3000075
-        is_a: XML
-      gct:
-        text: gct
-        title: gct
-        meaning: SWO:0000548
-        is_a: tab delimited file format
-      GenBank format:
-        text: GenBank format
-        title: GenBank format
-        meaning: EDAM:format_1936
-        is_a: data format specification
-      genomedata format:
-        text: genomedata format
-        title: genomedata format
-        meaning: SWO:3000071
-        is_a: data format specification
-      GEO Matrix Series format:
-        text: GEO Matrix Series format
-        title: GEO Matrix Series format
-        meaning: SWO:1100126
-        is_a: Textual format
-      GFF:
-        text: GFF
-        title: GFF
-        meaning: EDAM:format_2305
-        is_a: Textual format
-      GIF:
-        text: GIF
-        title: GIF
-        meaning: SWO:3000019
-        is_a: raster image format
-      GML:
-        text: GML
-        title: GML
-        meaning: SWO:3000050
-        is_a: XML
-      gmt format:
-        text: gmt format
-        title: gmt format
-        meaning: SWO:0000562
-        is_a: data format specification
-      gpr format:
-        text: gpr format
-        title: gpr format
-        meaning: SWO:0000566
-        is_a: tab delimited file format
-      gtr:
-        text: gtr
-        title: gtr
-        meaning: SWO:0000569
-        is_a: tab delimited file format
-      gxl format:
-        text: gxl format
-        title: gxl format
-        meaning: SWO:0000570
-        is_a: XML
-      HTML:
-        text: HTML
-        title: HTML
-        meaning: EDAM:format_2331
-        is_a: web page specification
-      image format:
-        text: image format
-        title: image format
-        meaning: SWO:3000008
-        is_a: data format specification
-      JPEG:
-        text: JPEG
-        title: JPEG
-        meaning: SWO:3000017
-        is_a: raster image format
-      JPEG 2000:
-        text: JPEG 2000
-        title: JPEG 2000
-        meaning: SWO:3000029
-        is_a: raster image format
-      KGML:
-        text: KGML
-        title: KGML
-        meaning: SWO:0000249
-        is_a: XML
-      lma:
-        text: lma
-        title: lma
-        meaning: SWO:0000596
-        is_a: binary format
-      log file:
-        text: log file
-        title: log file
-        meaning: SWO:0000598
-        is_a: data format specification
-      logicFS dataset:
-        text: logicFS dataset
-        title: logicFS dataset
-        meaning: SWO:0000600
-        is_a: data format specification
-      MAGE-ML:
-        text: MAGE-ML
-        title: MAGE-ML
-        meaning: EDAM:format_3161
-        is_a: XML
-      MAGE-TAB:
-        text: MAGE-TAB
-        title: MAGE-TAB
-        meaning: EDAM:format_3162
-        is_a: tab delimited file format
-      mas5 format:
-        text: mas5 format
-        title: mas5 format
-        meaning: SWO:0000615
-        is_a: Textual format
-      MathML 2.0:
-        text: MathML 2.0
-        title: MathML 2.0
-        meaning: SWO:3000074
-        is_a: XML
-      Matlab .m file:
-        text: Matlab .m file
-        title: Matlab .m file
-        meaning: SWO:3000004
-        is_a: programming language format
-      Microsoft Word doc:
-        text: Microsoft Word doc
-        title: Microsoft Word doc
-        meaning: SWO:3000032
-        is_a: word processing document format
-      newick:
-        text: newick
-        title: newick
-        meaning: EDAM:format_1910
-        is_a: Textual format
-      NONMEM data format:
-        text: NONMEM data format
-        title: NONMEM data format
-        meaning: SWO:3000064
-        is_a: data format specification
-      OBO Flat File Format:
-        text: OBO Flat File Format
-        title: OBO Flat File Format
-        meaning: EDAM:format_2549
-        is_a: Textual format
-      OmniOutline format:
-        text: OmniOutline format
-        title: OmniOutline format
-        meaning: SWO:3000027
-        is_a: outline document format
-      OPML:
-        text: OPML
-        title: OPML
-        meaning: SWO:3000028
-        is_a: outline document format
-      outline document format:
-        text: outline document format
-        title: outline document format
-        meaning: SWO:3000026
-        is_a: data format specification
-      OWL-XML:
-        text: OWL-XML
-        title: OWL-XML
-        meaning: SWO:3000038
-        is_a: XML
-      OWL2-XML:
-        text: OWL2-XML
-        title: OWL2-XML
-        meaning: SWO:3000039
-        is_a: XML
-      pair file:
-        text: pair file
-        title: pair file
-        meaning: SWO:0000644
-        is_a: data format specification
-      PDBML:
-        text: PDBML
-        title: PDBML
-        meaning: EDAM:format_1478
-        is_a: XML
-      pdf:
-        text: pdf
-        title: pdf
-        meaning: SWO:3000015
-        is_a: document exchange format
-      pedigree data file:
-        text: pedigree data file
-        title: pedigree data file
-        meaning: SWO:0000655
-        is_a: data format specification
-      plain text file format:
-        text: plain text file format
-        title: plain text file format
-        meaning: SWO:3000043
-        is_a: Textual format
-      PNG:
-        text: PNG
-        title: PNG
-        meaning: SWO:3000018
-        is_a: raster image format
-      PostScript:
-        text: PostScript
-        title: PostScript
-        meaning: SWO:3000024
-        is_a: document exchange format
-      programming language format:
-        text: programming language format
-        title: programming language format
-        meaning: SWO:3000033
-        is_a: data format specification
-      PSI MI XML (MIF):
-        text: PSI MI XML (MIF)
-        title: PSI MI XML (MIF)
-        meaning: EDAM:format_3158
-        is_a: XML
-      R data frame:
-        text: R data frame
-        title: R data frame
-        meaning: SWO:0000409
-        is_a: Textual format
-      raster image format:
-        text: raster image format
-        title: raster image format
-        meaning: SWO:3000020
-        is_a: image format
-      rda:
-        text: rda
-        title: rda
-        meaning: SWO:0000684
-        is_a: Textual format
-      RDF:
-        text: RDF
-        title: RDF
-        meaning: SWO:3000006
-        is_a: data format specification
-      RDF-XML:
-        text: RDF-XML
-        title: RDF-XML
-        meaning: SWO:3000007
-        is_a: XML
-      RIFF:
-        text: RIFF
-        title: RIFF
-        meaning: SWO:3000080
-        is_a: data format specification
-      Rnw:
-        text: Rnw
-        title: Rnw
-        meaning: SWO:0000363
-        is_a: Textual format
-      SBML:
-        text: SBML
-        title: SBML
-        meaning: EDAM:format_2585
-        is_a: XML
-      SBMLR format:
-        text: SBMLR format
-        title: SBMLR format
-        meaning: SWO:0000378
-        is_a: Textual format
-      SDF format:
-        text: SDF format
-        title: SDF format
-        meaning: SWO:0000381
-        is_a: Textual format
-      sequence feature format:
-        text: sequence feature format
-        title: sequence feature format
-        meaning: SWO:3000069
-        is_a: data format specification
-      SIF:
-        text: SIF
-        title: SIF
-        meaning: SWO:3000049
-        is_a: Textual format
-      spreadsheet format:
-        text: spreadsheet format
-        title: spreadsheet format
-        meaning: SWO:3000001
-        is_a: data format specification
-      sproc:
-        text: sproc
-        title: sproc
-        meaning: SWO:0000708
-        is_a: data format specification
-      sqlite:
-        text: sqlite
-        title: sqlite
-        meaning: SWO:0000709
-        is_a: data format specification
-      SVG:
-        text: SVG
-        title: SVG
-        meaning: SWO:3000022
-        is_a: vector image format
-      tab delimited file format:
-        text: tab delimited file format
-        title: tab delimited file format
-        meaning: SWO:3000046
-        is_a: plain text file format
-      tabix file format:
-        text: tabix file format
-        title: tabix file format
-        meaning: SWO:3000070
-        is_a: sequence feature format
-      Taverna workflow format:
-        text: Taverna workflow format
-        title: Taverna workflow format
-        meaning: EDAM:format_1665
-        is_a: XML
-      tex:
-        text: tex
-        title: tex
-        meaning: SWO:3000025
-        is_a: document exchange format
-      Textual format:
-        text: Textual format
-        title: Textual format
-        meaning: EDAM:format_2330
-        is_a: data format specification
-      TIFF:
-        text: TIFF
-        title: TIFF
-        meaning: SWO:3000016
-        is_a: raster image format
-      vector image format:
-        text: vector image format
-        title: vector image format
-        meaning: SWO:3000021
-        is_a: image format
-      web page specification:
-        text: web page specification
-        title: web page specification
-        meaning: SWO:3000013
-        is_a: data format specification
-      WKn:
-        text: WKn
-        title: WKn
-        meaning: SWO:3000076
-        is_a: spreadsheet format
-      word processing document format:
-        text: word processing document format
-        title: word processing document format
-        meaning: SWO:3000030
-        is_a: data format specification
-      WordStar format:
-        text: WordStar format
-        title: WordStar format
-        meaning: SWO:3000031
-        is_a: word processing document format
-      Xba.CQV and Xba.regions:
-        text: Xba.CQV and Xba.regions
-        title: Xba.CQV and Xba.regions
-        meaning: SWO:0000449
-        is_a: data format specification
-      XGMML:
-        text: XGMML
-        title: XGMML
-        meaning: SWO:3000051
-        is_a: XML
-      XLS spreadsheet:
-        text: XLS spreadsheet
-        title: XLS spreadsheet
-        meaning: SWO:3000002
-        is_a: spreadsheet format
-      XML:
-        text: XML
-        title: XML
-        meaning: EDAM:format_2332
-        is_a: data format specification
-      XML spreadsheet:
-        text: XML spreadsheet
-        title: XML spreadsheet
-        meaning: SWO:3000003
-        is_a: spreadsheet format
+      Linux:
+        text: Linux
+        title: Linux
+        meaning: SWO:0000022
+        is_a: operating system
+      Mac OS:
+        text: Mac OS
+        title: Mac OS
+        meaning: SWO:0000149
+        is_a: operating system
+      Microsoft Windows:
+        text: Microsoft Windows
+        title: Microsoft Windows
+        meaning: SWO:9000072
+        is_a: operating system
+      operating system:
+        text: operating system
+        title: operating system
+        meaning: SWO:0000021
+      OS X:
+        text: OS X
+        title: OS X
+        meaning: SWO:0000151
+        is_a: Mac OS
+      Windows Vista:
+        text: Windows Vista
+        title: Windows Vista
+        meaning: SWO:9000073
+        is_a: Microsoft Windows
+      Windows XP:
+        text: Windows XP
+        title: Windows XP
+        meaning: SWO:9000074
+        is_a: Microsoft Windows
 
   LicenceMenu:
     name: LicenceMenu
@@ -19638,46 +19678,6 @@ enums:
         meaning: SWO:9000069
         is_a: Development status
 
-  OperatingSystemMenu:
-    name: OperatingSystemMenu
-    enum_uri: SWO:0000021
-    description: All subclasses of SWO:0000021, including the root.
-    permissible_values:
-      Linux:
-        text: Linux
-        title: Linux
-        meaning: SWO:0000022
-        is_a: operating system
-      Mac OS:
-        text: Mac OS
-        title: Mac OS
-        meaning: SWO:0000149
-        is_a: operating system
-      Microsoft Windows:
-        text: Microsoft Windows
-        title: Microsoft Windows
-        meaning: SWO:9000072
-        is_a: operating system
-      operating system:
-        text: operating system
-        title: operating system
-        meaning: SWO:0000021
-      OS X:
-        text: OS X
-        title: OS X
-        meaning: SWO:0000151
-        is_a: Mac OS
-      Windows Vista:
-        text: Windows Vista
-        title: Windows Vista
-        meaning: SWO:9000073
-        is_a: Microsoft Windows
-      Windows XP:
-        text: Windows XP
-        title: Windows XP
-        meaning: SWO:9000074
-        is_a: Microsoft Windows
-
   TermCreatorMenu:
     name: TermCreatorMenu
     description: Unique values for dcterms:creator found in the ontology.
@@ -19790,12 +19790,12 @@ enums:
       Elisabetta Manduchi:
         text: Elisabetta Manduchi
         title: Elisabetta Manduchi
-      "GROUP:  Role Branch":
-        text: "GROUP:  Role Branch"
-        title: "GROUP:  Role Branch"
       "GROUP:  Role branch":
         text: "GROUP:  Role branch"
         title: "GROUP:  Role branch"
+      "GROUP:  Role Branch":
+        text: "GROUP:  Role Branch"
+        title: "GROUP:  Role Branch"
       "GROUP: IAO":
         text: "GROUP: IAO"
         title: "GROUP: IAO"
@@ -19895,15 +19895,15 @@ enums:
       "PERSON: Susanna Sansone":
         text: "PERSON: Susanna Sansone"
         title: "PERSON: Susanna Sansone"
-      "Person:Alan Ruttenberg":
-        text: "Person:Alan Ruttenberg"
-        title: "Person:Alan Ruttenberg"
       "PERSON:Alan Ruttenberg":
         text: "PERSON:Alan Ruttenberg"
         title: "PERSON:Alan Ruttenberg"
       "person:Alan Ruttenberg":
         text: "person:Alan Ruttenberg"
         title: "person:Alan Ruttenberg"
+      "Person:Alan Ruttenberg":
+        text: "Person:Alan Ruttenberg"
+        title: "Person:Alan Ruttenberg"
       "person:Allyson":
         text: "person:Allyson"
         title: "person:Allyson"
@@ -19916,12 +19916,12 @@ enums:
       "PERSON:Bjoern Peters":
         text: "PERSON:Bjoern Peters"
         title: "PERSON:Bjoern Peters"
-      "person:Chris Stoeckert":
-        text: "person:Chris Stoeckert"
-        title: "person:Chris Stoeckert"
       "PERSON:Chris Stoeckert":
         text: "PERSON:Chris Stoeckert"
         title: "PERSON:Chris Stoeckert"
+      "person:Chris Stoeckert":
+        text: "person:Chris Stoeckert"
+        title: "person:Chris Stoeckert"
       "PERSON:Daniel Schober":
         text: "PERSON:Daniel Schober"
         title: "PERSON:Daniel Schober"
@@ -19934,12 +19934,12 @@ enums:
       "PERSON:James Malone":
         text: "PERSON:James Malone"
         title: "PERSON:James Malone"
-      "person:Jennifer Fostel":
-        text: "person:Jennifer Fostel"
-        title: "person:Jennifer Fostel"
       "Person:Jennifer Fostel":
         text: "Person:Jennifer Fostel"
         title: "Person:Jennifer Fostel"
+      "person:Jennifer Fostel":
+        text: "person:Jennifer Fostel"
+        title: "person:Jennifer Fostel"
       "PERSON:Jennifer Fostel":
         text: "PERSON:Jennifer Fostel"
         title: "PERSON:Jennifer Fostel"

@@ -32,6 +32,8 @@ enums:
     action: accept
   HasSpecifiedDataInputMenu_GeneExpressionDataset:
     action: accept
+  HasSpecifiedDataInputMenu_GeneList:
+    action: accept
   HasSpecifiedDataInputMenu_Ontology:
     action: accept
   HasSpecifiedDataInputMenu_TextDataSet:
@@ -48,9 +50,13 @@ enums:
     action: accept
   ImplementsMenu_QuantileNormalization:
     action: accept
+  ImplementsMenu_Rma:
+    action: accept
   IsEncodedInMenu:
     action: accept
   IsExecutedInMenu:
+    action: accept
+  IsExecutedInMenu_BackgroundCorrection:
     action: accept
   IsExecutedInMenu_DescriptiveStatisticalCalculation:
     action: accept
@@ -69,3 +75,17 @@ enums:
     action: accept
 idrange_end: SWO_0199999
 idrange_start: SWO_0100000
+ontologies:
+  ../../ontology/swo-edit.owl:
+    class: http://purl.obolibrary.org/obo/SWO_0000001
+    classes:
+    - Software
+    - DataFormatSpecification
+    - DataItem
+    - Algorithm
+    - SoftwareInterface
+    - OperatingSystem
+    - Licence
+    - DevelopmentStatus
+    output: swo_schema.yaml
+    scope: 1

@@ -3191,6 +3191,71 @@ def write_schema_json(
 
 
 # ---------------------------------------------------------------------------
+# Config helpers for ontologies section
+# ---------------------------------------------------------------------------
+
+def _config_ontology_entry(
+    config: dict, ontology_path: "str | None", config_dir: str
+) -> "tuple[dict, str]":
+    """Return *(entry_dict, rel_key)* for the matching entry in
+    ``config['ontologies']``.
+
+    Keys in the ontologies section are stored as paths relative to the config
+    file.  Matching is done by normalising both sides to absolute paths.
+    When *ontology_path* is ``None`` and there is exactly one entry, that
+    entry is returned (unambiguous default).  Returns ``({}, '')`` when no
+    match is found.
+    """
+    entries = config.get("ontologies")
+    if not entries:
+        return {}, ""
+    abs_target = (
+        os.path.normpath(os.path.abspath(ontology_path)) if ontology_path else None
+    )
+    for rel_key, entry in entries.items():
+        abs_key = os.path.normpath(os.path.join(config_dir, rel_key))
+        if abs_target is None or abs_key == abs_target:
+            return entry, rel_key
+    return {}, ""
+
+
+def _update_ontology_config(
+    config: dict,
+    config_path: str,
+    owl_path: str,
+    *,
+    root_class: "str | None" = None,
+    scope: int = 0,
+    output_path: "str | None" = None,
+    class_names: "list[str] | None" = None,
+) -> None:
+    """Persist ontology-level settings into ``config['ontologies']`` and save.
+
+    The key is the ontology path stored relative to the config file so the
+    config is portable across machines.  Only non-None / non-zero values
+    overwrite existing entries, so a partial call preserves previous data.
+    """
+    config_dir = os.path.dirname(os.path.abspath(config_path))
+    rel_key    = os.path.relpath(os.path.abspath(owl_path), config_dir)
+
+    config.setdefault("ontologies", {}).setdefault(rel_key, {})
+    entry = config["ontologies"][rel_key]
+
+    if root_class:
+        entry["class"] = root_class
+    if scope:
+        entry["scope"] = scope
+    if output_path:
+        entry["output"] = os.path.relpath(
+            os.path.abspath(output_path), config_dir
+        )
+    if class_names is not None:
+        entry["classes"] = class_names
+
+    save_schema_config(config_path, config)
+
+
+# ---------------------------------------------------------------------------
 # Main
 # ---------------------------------------------------------------------------
 
@@ -3255,12 +3320,14 @@ def main() -> None:
         ),
     )
     parser.add_argument(
-        "--robot", metavar="CLASS", dest="robot_classes", nargs="+",
+        "--robot", metavar="CLASS", dest="robot_classes", nargs="*",
         help=(
             "Instead of generating schema.yaml, generate a ROBOT template TSV "
-            "for each named schema class (e.g. --robot software).  Reads the "
-            "schema.yaml at --output to determine columns; writes <class>.tsv "
-            "in the same directory.  Requires --ontology and an existing "
+            "for each named schema class.  When class names are omitted the "
+            "list stored in the config's 'ontologies' entry is used "
+            "(e.g. --robot Software Algorithm).  Reads the schema.yaml at "
+            "--output to determine columns; writes <class>.tsv in the same "
+            "directory.  Requires --ontology (or config) and an existing "
             "schema.yaml."
         ),
     )
@@ -3276,11 +3343,15 @@ def main() -> None:
     args = parser.parse_args()
 
     # --- Validate mode ---
-    robot_mode = bool(getattr(args, "robot_classes", None))
-    if not args.spec and not args.root_class and not robot_mode:
+    # robot_classes is None  → --robot not given
+    # robot_classes is []    → --robot given with no names (use config)
+    # robot_classes is [..] → --robot given with explicit names
+    robot_mode = getattr(args, "robot_classes", None) is not None
+    if not args.spec and not args.root_class and not robot_mode and not args.config_path:
         parser.error(
             "Provide --spec (spec-driven mode), --class IRI (OWL-driven mode), "
-            "or --robot CLASS (TSV generation mode)."
+            "--robot [CLASS …] (TSV generation mode), or --config to read all "
+            "settings from a config file."
         )
     if args.spec and args.root_class:
         print(
@@ -3352,18 +3423,64 @@ def main() -> None:
     # -----------------------------------------------------------------------
     # OWL-driven mode
     # -----------------------------------------------------------------------
+
+    # -- Step 1: load config early when --config is explicitly given so that
+    #    --ontology, --class, --scope, and --output can be read from it. -----
+    _config_loaded_early = False
+    config: dict = {}
+    config_path = ""
+
+    if args.config_path:
+        config_path = os.path.abspath(args.config_path)
+        config      = load_schema_config(config_path)
+        _config_dir = os.path.dirname(config_path)
+        _config_loaded_early = True
+        if os.path.exists(config_path):
+            print(f"Config loaded from {config_path}")
+
+        # Fill in missing CLI args from the matching ontologies entry.
+        _ont_cfg, _ont_key = _config_ontology_entry(config, args.ontology, _config_dir)
+        if _ont_cfg:
+            if not args.ontology:
+                args.ontology = os.path.normpath(
+                    os.path.join(_config_dir, _ont_key)
+                )
+            if not args.root_class:
+                args.root_class = _ont_cfg.get("class")
+            # Only override scope when it was not explicitly set (still at default 0).
+            if args.scope == 0 and _ont_cfg.get("scope"):
+                args.scope = int(_ont_cfg["scope"])
+            if not args.output and _ont_cfg.get("output"):
+                args.output = os.path.normpath(
+                    os.path.join(_config_dir, _ont_cfg["output"])
+                )
+
     if not args.ontology:
-        parser.error("--ontology is required in OWL-driven mode.")
+        parser.error(
+            "--ontology is required (or store it under 'ontologies' in --config)."
+        )
+    if not args.root_class:
+        parser.error(
+            "--class IRI is required (or store it as 'class' under 'ontologies' "
+            "in --config)."
+        )
 
     owl_path = os.path.abspath(args.ontology)
     owl_dir  = os.path.dirname(owl_path)
 
-    # Load ontology (and any additional component files) first so we can build
-    # the prefix map, which is needed to derive the correct file prefix below.
+    # -- Step 2: load OWL.  All imports are resolved automatically via the
+    #    catalog file (catalog-v001.xml) beside the ontology, so --also-load
+    #    is no longer needed.  It is kept for backward compatibility. ---------
     print(f"Loading {owl_path} ...")
     g = Graph()
     loaded_paths = {owl_path}
     _load_owl_to_graph(g, owl_path)
+    if args.also_load:
+        print(
+            "  Note: --also-load is superseded by catalog auto-loading and is "
+            "no longer necessary; listed files will still be loaded.",
+            file=sys.stderr,
+        )
     for extra in args.also_load:
         extra_path = os.path.abspath(extra)
         loaded_paths.add(extra_path)
@@ -3388,7 +3505,6 @@ def main() -> None:
     # namespace of the root class), matching the value that build_schema_from_owl
     # stores as default_prefix in the schema.  Falls back to the filename-derived
     # prefix (uppercased per OBO convention) when the IRI can't be resolved.
-    # TODO: allow schema_config.yaml to supply a "file_prefix:" override.
     _fb = _derive_ontology_prefix(owl_path)   # filename fallback, e.g. "SWO"
     _root_curie = iri_to_curie(args.root_class, prefix_map) if args.root_class else ""
     file_prefix = (
@@ -3398,7 +3514,7 @@ def main() -> None:
             else _fb)
     )
 
-    # Resolve output and config paths using the ontology's default_prefix.
+    # -- Step 3: resolve output + config paths (if config not already loaded).
     # By default the schema is written beside this script (editor/) rather than
     # beside the ontology, so that the templates/ folder can be maintained
     # separately as the curator-managed copy.
@@ -3407,21 +3523,36 @@ def main() -> None:
         args.output if args.output
         else os.path.join(_script_dir, f"{file_prefix.lower()}_schema.yaml")
     )
-    config_path = os.path.abspath(
-        args.config_path if args.config_path
-        else os.path.join(
-            os.path.dirname(output_path),
-            f"{file_prefix.lower()}_schema_config.yaml",
+    if not _config_loaded_early:
+        config_path = os.path.abspath(
+            args.config_path if args.config_path
+            else os.path.join(
+                os.path.dirname(output_path),
+                f"{file_prefix.lower()}_schema_config.yaml",
+            )
         )
-    )
-
-    # Load existing enum decisions
-    config = load_schema_config(config_path)
-    if os.path.exists(config_path):
-        print(f"Config loaded from {config_path}")
+        config = load_schema_config(config_path)
+        if os.path.exists(config_path):
+            print(f"Config loaded from {config_path}")
 
     # --robot mode: generate TSV file(s) from an existing schema.yaml
-    if getattr(args, "robot_classes", None):
+    if getattr(args, "robot_classes", None) is not None:
+        # If --robot was given without class names, resolve them from config.
+        if not args.robot_classes:
+            _ont_cfg2, _ont_key2 = _config_ontology_entry(
+                config, owl_path, os.path.dirname(config_path)
+            )
+            stored_classes = _ont_cfg2.get("classes", [])
+            if not stored_classes:
+                print(
+                    "ERROR: --robot given with no class names and no 'classes' "
+                    "list found in config's ontologies entry.\n"
+                    "Run the schema generation first (without --robot) to "
+                    "populate the class list, or supply names explicitly.",
+                    file=sys.stderr,
+                )
+                sys.exit(1)
+            args.robot_classes = stored_classes
         if not os.path.exists(output_path):
             print(
                 f"ERROR: schema.yaml not found at {output_path}.\n"
@@ -3526,6 +3657,19 @@ def main() -> None:
             spec["schema"][_key] = config[_key]
 
     _report_menu_validation_issues(g, spec, enum_items, prefix_map)
+
+    # Persist settings + generated class list to the config's ontologies section
+    # so that subsequent runs only need --config (no --ontology/--class/--scope).
+    _update_ontology_config(
+        config, config_path, owl_path,
+        root_class=args.root_class,
+        scope=getattr(args, "scope", 0),
+        output_path=output_path,
+        class_names=[
+            c["name"] for c in spec["classes"]
+            if c.get("name") and c.get("name") != "Container"
+        ],
+    )
 
     # Write output
     print(f"\nWriting {output_path} ...")
