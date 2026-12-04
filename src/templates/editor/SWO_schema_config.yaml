@@ -28,15 +28,23 @@ enums:
       http://purl.obolibrary.org/obo/SWO_0000001: software
     root_iris:
     - http://purl.obolibrary.org/obo/SWO_0000001
+  HasSpecifiedDataInputMenu:
+    action: accept
+  HasSpecifiedDataInputMenu_BiologicalSequenceData:
+    action: accept
   HasSpecifiedDataInputMenu_DataItem:
     action: accept
   HasSpecifiedDataInputMenu_GeneExpressionDataset:
     action: accept
   HasSpecifiedDataInputMenu_GeneList:
     action: accept
+  HasSpecifiedDataInputMenu_OmicsData:
+    action: accept
   HasSpecifiedDataInputMenu_Ontology:
     action: accept
   HasSpecifiedDataInputMenu_TextDataSet:
+    action: accept
+  HasSpecifiedDataOutputMenu:
     action: accept
   HasSpecifiedDataOutputMenu_GraphPlot:
     action: accept
@@ -45,6 +53,8 @@ enums:
   HasSpecifiedDataOutputMenu_TextDataSet:
     action: accept
   ImplementsMenu:
+    action: accept
+  ImplementsMenu_MultivariateCorrelationEstimator:
     action: accept
   ImplementsMenu_PearsonCorrelationEstimator:
     action: accept
@@ -58,9 +68,17 @@ enums:
     action: accept
   IsExecutedInMenu_BackgroundCorrection:
     action: accept
+  IsExecutedInMenu_CrossValidation:
+    action: accept
+  IsExecutedInMenu_DataNormalization:
+    action: accept
+  IsExecutedInMenu_DataVisualization:
+    action: accept
   IsExecutedInMenu_DescriptiveStatisticalCalculation:
     action: accept
   IsSoftwareForMenu:
+    action: accept
+  OutputOfMenu:
     action: accept
   OutputOfMenu_SoftwareDevelopment:
     action: accept
@@ -80,12 +98,12 @@ ontologies:
     class: http://purl.obolibrary.org/obo/SWO_0000001
     classes:
     - Software
+    - Algorithm
     - DataFormatSpecification
     - DataItem
-    - Algorithm
-    - SoftwareInterface
-    - OperatingSystem
-    - Licence
     - DevelopmentStatus
+    - Licence
+    - OperatingSystem
+    - SoftwareInterface
     output: swo_schema.yaml
     scope: 1

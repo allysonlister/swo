@@ -350,16 +350,19 @@ def classes_to_lookup_rows(
 
         # Find the nearest named parent that is also in the enum but not a root.
         # (Direct children of a root get no is_a — they're at level 1.)
-        parent_curie = None
-        for parent in g.objects(cls, RDFS.subClassOf):
-            if (isinstance(parent, URIRef)
-                    and parent in cls_to_curie
-                    and parent not in root_iris):
-                parent_curie = cls_to_curie[parent]
-                break
+        # Collect all valid parents and pick the lexicographically smallest CURIE
+        # to ensure deterministic output when a class has multiple parents.
+        valid_parents = [
+            cls_to_curie[p]
+            for p in g.objects(cls, RDFS.subClassOf)
+            if isinstance(p, URIRef) and p in cls_to_curie and p not in root_iris
+        ]
+        parent_curie = min(valid_parents) if valid_parents else None
 
         items.append((curie, label, str(cls), parent_curie))
-    return sorted(items, key=lambda x: x[1].casefold())
+    # Sort by label (case-insensitive) with CURIE as a tie-breaker to ensure
+    # completely deterministic output when two classes share the same label.
+    return sorted(items, key=lambda x: (x[1].casefold(), x[0]))
 
 
 def individuals_in_namespace(g: Graph, namespace: str, prefix_map: dict) -> list:
@@ -379,7 +382,7 @@ def individuals_in_namespace(g: Graph, namespace: str, prefix_map: dict) -> list
         if curie.startswith("<"):
             continue
         items.append((curie, str(label), str(ind), None))
-    return sorted(items, key=lambda x: x[1].casefold())
+    return sorted(items, key=lambda x: (x[1].casefold(), x[0]))
 
 
 def classes_for_property(g: Graph, prop_iri: str, ns_fallbacks: list) -> set:
@@ -807,6 +810,36 @@ def _ce_fingerprint(ce: dict) -> str:
         ops = sorted(_ce_fingerprint(op) for op in ce.get("operands", []))
         return f"and:({'|'.join(ops)})"
     return str(ce)
+
+
+def _unsupported_filler_label(ce: dict, g, prefix_map: dict) -> str:
+    """Return a human-readable label for the filler of an unsupported CE,
+    for use in warning messages.  Returns an empty string when nothing
+    meaningful can be extracted."""
+    if ce is None:
+        return ""
+    t = ce.get("type")
+    if t != "some":
+        return ""
+    filler = ce.get("filler") or {}
+    ft = filler.get("type")
+    if ft == "class":
+        iri = filler.get("iri", "")
+        lbl = g.value(URIRef(iri), RDFS.label) if iri else None
+        return str(lbl) if lbl else iri_to_curie(iri, prefix_map)
+    if ft == "and":
+        named = [op for op in filler.get("operands", []) if op.get("type") == "class"]
+        parts = []
+        for op in named:
+            iri = op.get("iri", "")
+            lbl = g.value(URIRef(iri), RDFS.label) if iri else None
+            parts.append(str(lbl) if lbl else iri_to_curie(iri, prefix_map))
+        return " ∩ ".join(parts) if parts else ""
+    if ft == "some":
+        inner_prop = filler.get("property", "")
+        lbl = g.value(URIRef(inner_prop), RDFS.label) if inner_prop else None
+        return f"nested {str(lbl) if lbl else iri_to_curie(inner_prop, prefix_map)}"
+    return ""
 
 
 def _ce_to_robot(ce: dict, prefix_map: dict, g=None) -> str:
@@ -1509,6 +1542,8 @@ def discover_property_slots(
 
     # Build slot list
     slots = []
+    # Accumulate unsupported-pattern info; printed as a section after the loop.
+    _unsupported_section: list = []   # (prop_curie, prop_lbl, range_lbl, count, filler_labels)
 
     for prop_iri, fp_patterns in prop_patterns.items():
         if not fp_patterns:
@@ -1525,33 +1560,34 @@ def discover_property_slots(
         # hasValue URI   → SPLIT=| (named-individual range, can be multi-valued)
         # hasValue lit.  → no SPLIT=| (data/literal value, singular)
         robot_groups: dict = {}     # robot_code → {ce (representative), users}
-        unsupported_count = 0
+        unsupported_count  = 0
+        unsupported_labels: list = []
         for fp, info in fp_patterns.items():
             robot = _ce_to_robot(info["ce"], prefix_map, g)
             if robot is None:
                 unsupported_count += 1
+                lbl = _unsupported_filler_label(info["ce"], g, prefix_map)
+                if lbl:
+                    unsupported_labels.append(lbl)
                 continue
             if robot not in robot_groups:
                 robot_groups[robot] = {"ce": info["ce"], "users": set()}
             robot_groups[robot]["users"].update(info["users"])
 
-        if not robot_groups:
-            if unsupported_count:
-                print(
-                    f"WARNING: all {unsupported_count} restriction pattern(s) for "
-                    f"property {iri_to_curie(prop_iri, prefix_map)} are unsupported; "
-                    f"skipped.",
-                    file=sys.stderr,
-                )
-            continue
-
         if unsupported_count:
-            print(
-                f"WARNING: {unsupported_count} unsupported restriction pattern(s) "
-                f"for property {iri_to_curie(prop_iri, prefix_map)} were skipped; "
-                f"{len(robot_groups)} slot(s) generated from supported patterns.",
-                file=sys.stderr,
+            prop_curie = iri_to_curie(prop_iri, prefix_map)
+            prop_lbl   = str(g.value(URIRef(prop_iri), RDFS.label) or prop_curie)
+            ranges     = [str(o) for o in g.objects(URIRef(prop_iri), RDFS.range)
+                          if isinstance(o, URIRef)]
+            range_lbl  = (str(g.value(URIRef(ranges[0]), RDFS.label) or ranges[0])
+                          if ranges else "unknown range")
+            _unsupported_section.append(
+                (prop_curie, prop_lbl, range_lbl, unsupported_count,
+                 unsupported_labels, bool(robot_groups))
             )
+
+        if not robot_groups:
+            continue
 
         # --- Rarity check ---
         all_users: set = set()
@@ -1698,6 +1734,17 @@ def discover_property_slots(
                     "_prop_iri":   prop_iri,
                     "_ce":         ce,
                 })
+
+    # --- Deferred unsupported-pattern section ---
+    if _unsupported_section:
+        print("WARNING: property unsupported restriction pattern(s)", file=sys.stderr)
+        for prop_curie, prop_lbl, range_lbl, count, filler_labels, has_slots in _unsupported_section:
+            suffix = "" if has_slots else " (all skipped)"
+            filler_str = ", ".join(sorted(set(filler_labels)))
+            line = f"  {prop_curie} '{prop_lbl}': ({count}) are not {range_lbl}{suffix}"
+            if filler_str:
+                line += f" — {filler_str}"
+            print(line, file=sys.stderr)
 
     return slots
 
@@ -1879,19 +1926,23 @@ def build_schema_from_owl(
         query = _derive_enum_query(prop_iri, ce, g)
 
         if query:
-            enum_name = _make_enum_name(slot["name"], ce, g)
-            # Canonical key for deduplication (same query → same enum)
-            canon_key = (
-                f"{query['type']}:"
-                f"{query.get('property_iri', query.get('namespace', ''))}"
+            # Dedup key: use the OUTER property IRI so that all CE patterns on
+            # the same outer property share one enum with a stable, deterministic
+            # base name (no intersection-class suffix).
+            canon_key = prop_iri
+            base_name = (
+                "".join(
+                    w.capitalize()
+                    for w in re.sub(r'[^a-zA-Z0-9 ]', ' ', slot["name"]).split()
+                ) + "Menu"
             )
             if canon_key in canon_to_enum:
                 enum_name = canon_to_enum[canon_key]
             else:
-                base = enum_name
+                enum_name = base_name
                 i = 1
                 while enum_name in enum_queries:
-                    enum_name = f"{base}{i}"
+                    enum_name = f"{base_name}{i}"
                     i += 1
                 enum_queries[enum_name]  = query
                 canon_to_enum[canon_key] = enum_name
@@ -2063,17 +2114,20 @@ def _report_menu_validation_issues(
     # Build the set of all OWL classes that belong to any schema root.    #
     # ------------------------------------------------------------------ #
     root_subclasses: set = set()
+    cls_to_root_lbl: dict = {}
     for cls_def in spec.get("classes", []):
         root_iri_str = cls_def.get("root_iri")
         if not root_iri_str:
             continue
         root = URIRef(root_iri_str)
+        root_lbl = cls_def.get("name", iri_to_curie(root_iri_str, prefix_map))
         queue = [root]
         while queue:
             cls = queue.pop()
             for child in g.subjects(RDFS.subClassOf, cls):
                 if isinstance(child, URIRef) and child not in root_subclasses:
                     root_subclasses.add(child)
+                    cls_to_root_lbl[str(child)] = root_lbl
                     queue.append(child)
 
     # ------------------------------------------------------------------ #
@@ -2117,12 +2171,13 @@ def _report_menu_validation_issues(
                 continue
             cls_lbl  = _preferred_label(g, cls)    or iri_to_curie(str(cls),    prefix_map)
             fill_lbl = _preferred_label(g, filler) or iri_to_curie(str(filler), prefix_map)
-            key = (cls_lbl, slot_name, fill_lbl)
+            root_lbl = cls_to_root_lbl.get(str(cls), "?")
+            key = (root_lbl, cls_lbl, slot_name, fill_lbl)
             if key in seen:
                 continue
             seen.add(key)
             tag = " (self)" if cls == filler else ""
-            ref_issues.append((cls_lbl, slot_name, fill_lbl + tag, range_enum))
+            ref_issues.append((root_lbl, cls_lbl, slot_name, fill_lbl + tag, range_enum))
 
     # ------------------------------------------------------------------ #
     # 2. Non-unique label check                                           #
@@ -2146,10 +2201,19 @@ def _report_menu_validation_issues(
     print("\nWARNING: menu validation issues detected:")
 
     if ref_issues:
-        print(f"  {len(ref_issues)} out-of-range restriction(s) "
-              "(someValuesFrom filler not in declared range enum):")
-        for cls_lbl, slot_name, fill_lbl, range_enum in sorted(ref_issues):
-            print(f"    {cls_lbl!r}: {slot_name} → {fill_lbl!r}  [not in {range_enum}]")
+        # Group by (root_lbl, slot_name, range_enum) → {cls_lbl: [fill_lbl, ...]}
+        sections: dict = {}
+        for root_lbl, cls_lbl, slot_name, fill_lbl, range_enum in sorted(ref_issues):
+            sec_key = (root_lbl, slot_name, range_enum)
+            sections.setdefault(sec_key, {}).setdefault(cls_lbl, []).append(fill_lbl)
+        for (root_lbl, slot_name, range_enum), instances in sections.items():
+            print(f"  {root_lbl} - {slot_name} - {range_enum}")
+            for cls_lbl, fill_lbls in sorted(instances.items()):
+                quoted = [
+                    f'"{v}"' if " " in v else v
+                    for v in fill_lbls
+                ]
+                print(f"    {cls_lbl}: Invalid: {', '.join(quoted)}")
 
     if dup_labels:
         print(f"  {len(dup_labels)} non-unique label(s) "
@@ -2336,10 +2400,25 @@ def write_schema_yaml(
     """Write a robot-annotated LinkML schema.yaml from *spec* and *enum_items*."""
     L: list = []
     schema   = spec.get("schema", {})
-    classes  = spec.get("classes", [])
-    slots    = spec.get("slots", [])
     enums    = spec.get("enums", {})
     prefixes = spec.get("prefixes", {})
+
+    # Deterministic ordering: main class (index 0) first, rest alphabetically.
+    _all_classes = spec.get("classes", [])
+    classes = (
+        [_all_classes[0]] + sorted(_all_classes[1:], key=lambda c: c["name"])
+        if len(_all_classes) > 1 else list(_all_classes)
+    )
+
+    # Deterministic slot ordering: standard (Ontology Metadata) slots in their
+    # defined order, then Properties slots sorted alphabetically by snake name.
+    _all_slots = spec.get("slots", [])
+    _meta_slots = [s for s in _all_slots if s.get("slot_group") != "Properties"]
+    _prop_slots = sorted(
+        [s for s in _all_slots if s.get("slot_group") == "Properties"],
+        key=lambda s: to_snake(s["name"]),
+    )
+    slots = _meta_slots + _prop_slots
 
     # --- header ---
     _w(L, f"id: {schema.get('id', '')}")
@@ -2552,7 +2631,7 @@ def write_schema_yaml(
     # --- enums ---
     _w(L, "enums:")
     _w(L)
-    for enum_name, enum_def in enums.items():
+    for enum_name, enum_def in sorted(enums.items()):
         items = enum_items.get(enum_name, [])
         _w(L, f"  {enum_name}:")
         _w(L, f"    name: {enum_name}")
@@ -2684,7 +2763,7 @@ def _build_people_menus(
                 for _, o in g.subject_objects(prop)
                 if isinstance(o, Literal) and str(o).strip()
             },
-            key=str.casefold,
+            key=lambda s: (s.casefold(), s),
         )
 
         enum_defs[menu_name] = {
@@ -3011,6 +3090,32 @@ def write_class_tsv(
 # JSON data generation
 # ---------------------------------------------------------------------------
 
+def _compact_json(obj, indent: int = 2, _level: int = 0) -> str:
+    """JSON serialiser that indents dicts but keeps arrays of primitives
+    on a single line (e.g. ``["Alice", "Bob"]`` rather than a multi-line
+    block).  Arrays that contain nested dicts or arrays are still expanded."""
+    pad      = " " * indent
+    curr     = pad * _level
+    nxt      = pad * (_level + 1)
+    if isinstance(obj, dict):
+        if not obj:
+            return "{}"
+        parts = [
+            f"{nxt}{json.dumps(k, ensure_ascii=False)}: "
+            f"{_compact_json(v, indent, _level + 1)}"
+            for k, v in obj.items()
+        ]
+        return "{\n" + ",\n".join(parts) + "\n" + curr + "}"
+    if isinstance(obj, list):
+        if not obj:
+            return "[]"
+        if all(not isinstance(e, (dict, list)) for e in obj):
+            return "[" + ", ".join(json.dumps(e, ensure_ascii=False) for e in obj) + "]"
+        parts = [f"{nxt}{_compact_json(e, indent, _level + 1)}" for e in obj]
+        return "[\n" + ",\n".join(parts) + "\n" + curr + "]"
+    return json.dumps(obj, ensure_ascii=False)
+
+
 def write_schema_json(
     g: Graph,
     spec: dict,
@@ -3185,8 +3290,7 @@ def write_schema_json(
     if out_dir:
         os.makedirs(out_dir, exist_ok=True)
     with open(output_path, "w", encoding="utf-8") as fh:
-        json.dump(output, fh, indent=2, ensure_ascii=False)
-        fh.write("\n")
+        fh.write(_compact_json(output) + "\n")
     print(f"  {output_path}")
 
 
@@ -3665,10 +3769,10 @@ def main() -> None:
         root_class=args.root_class,
         scope=getattr(args, "scope", 0),
         output_path=output_path,
-        class_names=[
-            c["name"] for c in spec["classes"]
-            if c.get("name") and c.get("name") != "Container"
-        ],
+        class_names=(lambda ns: [ns[0]] + sorted(ns[1:]) if len(ns) > 1 else ns)(
+            [c["name"] for c in spec["classes"]
+             if c.get("name") and c.get("name") != "Container"]
+        ),
     )
 
     # Write output
