@@ -360,9 +360,27 @@ def classes_to_lookup_rows(
         parent_curie = min(valid_parents) if valid_parents else None
 
         items.append((curie, label, str(cls), parent_curie))
-    # Sort by label (case-insensitive) with CURIE as a tie-breaker to ensure
-    # completely deterministic output when two classes share the same label.
-    return sorted(items, key=lambda x: (x[1].casefold(), x[0]))
+
+    # DFS ordering: group siblings under their parent_curie, sort each sibling
+    # group alphabetically (label casefold, CURIE tiebreaker), then pre-order
+    # traverse.  This keeps each parent adjacent to its children, matching the
+    # hierarchical display order used in DataHarmonizer enum dropdowns and in
+    # the JSON data records (which are also DFS-ordered).
+    children_map: dict = {}
+    for item in items:
+        children_map.setdefault(item[3], []).append(item)  # key on parent_curie
+    for siblings in children_map.values():
+        siblings.sort(key=lambda x: (x[1].casefold(), x[0]))
+
+    result: list = []
+
+    def _visit(parent_curie):
+        for item in children_map.get(parent_curie, []):
+            result.append(item)
+            _visit(item[0])
+
+    _visit(None)   # start from top-level entries (no parent within the enum set)
+    return result
 
 
 def individuals_in_namespace(g: Graph, namespace: str, prefix_map: dict) -> list:
@@ -2403,12 +2421,11 @@ def write_schema_yaml(
     enums    = spec.get("enums", {})
     prefixes = spec.get("prefixes", {})
 
-    # Deterministic ordering: main class (index 0) first, rest alphabetically.
-    _all_classes = spec.get("classes", [])
-    classes = (
-        [_all_classes[0]] + sorted(_all_classes[1:], key=lambda c: c["name"])
-        if len(_all_classes) > 1 else list(_all_classes)
-    )
+    # spec["classes"] and spec["slots"] are pre-sorted by main() before this
+    # function is called (main class first, rest alphabetically; standard slots
+    # first then Properties alphabetically).  Read as-is so the YAML and JSON
+    # outputs share the same ordering, which DataHarmonizer requires.
+    classes = spec.get("classes", [])
 
     # spec["slots"] is pre-sorted by main() before this function is called:
     # standard (Ontology Metadata) slots in definition order, then Properties
@@ -3254,19 +3271,15 @@ def write_schema_json(
         return row
 
     def _dfs_subclasses(root):
-        def _walk(parent, seen):
-            children = sorted(
-                [c for c in g.subjects(RDFS.subClassOf, parent)
-                 if isinstance(c, URIRef) and not is_deprecated(g, c) and c not in seen],
-                key=lambda c: labels.get(str(c), str(c)).casefold(),
-            )
-            result = []
-            for child in children:
-                seen.add(child)
-                result.append(child)
-                result.extend(_walk(child, seen))
-            return result
-        return _walk(root, set())
+        """Return all non-deprecated subclasses of root in the same DFS order
+        used for enum permissible_values in the schema YAML.  Delegates to
+        classes_to_lookup_rows so that multi-parent classes are assigned to the
+        same canonical parent in both outputs, guaranteeing identical ordering."""
+        subs = all_subclasses(g, root)
+        rows = classes_to_lookup_rows(
+            g, subs, prefix_map, root_iris=frozenset([root])
+        )
+        return [URIRef(iri) for _, _, iri, _ in rows]
 
     container = {}
     for cls_def in classes:
@@ -3524,11 +3537,14 @@ def main() -> None:
         out_dir = os.path.dirname(output_path)
         if out_dir:
             os.makedirs(out_dir, exist_ok=True)
-        # Normalise slot order in place so both writers see the same sequence:
-        # standard (Ontology Metadata) slots in their definition order first,
-        # then Properties slots alphabetically by snake_case name.  JSON record
-        # keys must align with the class slot sequence in the schema so that
-        # DataHarmonizer renders columns in the correct order.
+        # Normalise class and slot order in place so both writers see identical
+        # sequences.  Classes: main class first, rest alphabetically.  Slots:
+        # standard (Ontology Metadata) slots in definition order first, then
+        # Properties alphabetically.  DataHarmonizer requires consistent ordering
+        # across the schema YAML, JSON data file, and Container attributes.
+        _cls = spec["classes"]
+        if len(_cls) > 1:
+            _cls[1:] = sorted(_cls[1:], key=lambda c: c["name"])
         _std_s  = [s for s in spec["slots"] if s.get("slot_group") != "Properties"]
         _prop_s = sorted(
             [s for s in spec["slots"] if s.get("slot_group") == "Properties"],
@@ -3795,11 +3811,14 @@ def main() -> None:
         ),
     )
 
-    # Normalise slot order in place so both writers see the same sequence:
-    # standard (Ontology Metadata) slots in their definition order first,
-    # then Properties slots alphabetically by snake_case name.  JSON record
-    # keys must align with the class slot sequence in the schema so that
-    # DataHarmonizer renders columns in the correct order.
+    # Normalise class and slot order in place so both writers see identical
+    # sequences.  Classes: main class first, rest alphabetically.  Slots:
+    # standard (Ontology Metadata) slots in definition order first, then
+    # Properties alphabetically.  DataHarmonizer requires consistent ordering
+    # across the schema YAML, JSON data file, and Container attributes.
+    _cls = spec["classes"]
+    if len(_cls) > 1:
+        _cls[1:] = sorted(_cls[1:], key=lambda c: c["name"])
     _std_s  = [s for s in spec["slots"] if s.get("slot_group") != "Properties"]
     _prop_s = sorted(
         [s for s in spec["slots"] if s.get("slot_group") == "Properties"],
