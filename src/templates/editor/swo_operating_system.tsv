@@ -1,0 +1,8 @@
+Ontology ID	label	exact synonym	parent	definition	definition source	comment	term creator
+ID	A rdfs:label	A IAO:0000118 SPLIT=|	SC %	A IAO:0000115	A IAO:0000119 SPLIT=|	A rdfs:comment	A dcterms:creator SPLIT=|
+SWO:0000022	Linux		operating system				
+SWO:0000149	Mac OS		operating system	Mac OS is software which is used as the operating system for the Macintosh personal computer created by Apple Inc.	http://en.wikipedia.org/wiki/History_of_Mac_OS, accessed 25 March 2015.		Allyson Lister
+SWO:0000151	OS X		Mac OS	OS X is a Mac OS operating system which succeeds the original Mac OS, which had been Apple's primary operating system since 1984. Unlike the earlier Macintosh operating system, OS X is a Unix-based operating system.	http://en.wikipedia.org/wiki/History_of_Mac_OS#OS_X, accessed 25 March 2015.		Allyson Lister
+SWO:9000072	Microsoft Windows		operating system			The Windows Operating System	
+SWO:9000073	Windows Vista		Microsoft Windows				
+SWO:9000074	Windows XP		Microsoft Windows				

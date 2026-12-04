@@ -1,0 +1,41 @@
+Ontology ID	label	exact synonym	parent	definition	definition source	comment	term creator	term editor	has format specification	is specified data input of	is specified data output of
+ID	A rdfs:label	A IAO:0000118 SPLIT=|	SC %	A IAO:0000115	A IAO:0000119 SPLIT=|	A rdfs:comment	A dcterms:creator SPLIT=|	A IAO:0000117 SPLIT=|	SC 'has format specification' some % SPLIT=|	SC 'is specified data input of' some % SPLIT=|	SC 'is specified data output of' some % SPLIT=|
+SWO:3000060	Affymetrix-compliant data		data item	Affymetrix-compliant data is data produced in a format compatible with Affymetrix software. This is a defined class where other data classes will be inferred to be members if they have a data format specification which has been published by Affymetrix.			Allyson Lister				
+SWO:1100008	ALL/AML data set		data item								
+SWO:0000469	Annotation data packages		data item								
+SWO:1100012	AP-MS data		data item								
+SWO:3000066	biological sequence data		data item	Data about primary biological sequence information, such as DNA neucleotide sequences.							
+SWO:3000067	amino acid protein sequence data		biological sequence data	Data which contains information about amino acid sequences of proteins.							
+SWO:3000065	DNA nucleotide sequence		biological sequence data	A nucleic acid sequence that indicate the order of nucleotides within some DNA.							
+SWO:0000484	Bitmap object		data item								
+SWO:0000408	Clustered data set		data item								
+SWO:1100081	CSV data set		data item								
+IAO:0000102	data about an ontology part		data item	Data about an ontology part is a data item about a part of an ontology, for example a term				Person:Alan Ruttenberg|Person:Alan Ruttenberg			
+IAO:0000078	curation status specification		data about an ontology part	The curation status of the term. The allowed values come from an enumerated list of predefined terms. See the specification of these instances for more detailed definitions of each enumerated value.	GROUP:OBI:<http://purl.obolibrary.org/obo/obi>|OBI_0000266|GROUP:OBI:<http://purl.obolibrary.org/obo/obi>|OBI_0000266			PERSON:Bill Bug|PERSON:Bill Bug			
+IAO:0000409	denotator type		data about an ontology part	A denotator type indicates how a term should be interpreted from an ontological perspective.	Barry Smith, Werner Ceusters|Barry Smith, Werner Ceusters			Alan Ruttenberg|Alan Ruttenberg			
+IAO:0000225	obsolescence reason specification		data about an ontology part	The reason for which a term has been deprecated. The allowed values come from an enumerated list of predefined terms. See the specification of these instances for more detailed definitions of each enumerated value.				PERSON: Alan Ruttenberg|PERSON: Melanie Courtot|PERSON: Alan Ruttenberg|PERSON: Melanie Courtot			
+IAO:0000100	data set		data item	A data item that is an aggregate of other data items of the same type that have something in common. Averages and distributions can be determined for data sets.	OBI_0000042|group:OBI|OBI_0000042|group:OBI			person:Allyson Lister|person:Chris Stoeckert|person:Allyson Lister|person:Chris Stoeckert			
+OBI:0000023	classified data set	data set with assigned class labels	data set	A data set that is produced as the output of a class prediction data transformation and consists of a data set with assigned class labels.				PERSON: James Malone|PERSON: Monnie McGee			
+OBI:0000648	clustered data set	data set with assigned discovered class labels	data set	A data set that is produced as the output of a class discovery data transformation and consists of a data set with assigned discovered class labels.				PERSON: James Malone|PERSON: Monnie McGee			
+SWO:1100092	Digital gene expression (DGE) datasets		data item								
+SWO:1100099	FACS data		data item	FACS data is data which describes flow cytometry data sets.	http://www.bioconductor.org/packages/2.12/bioc/vignettes/prada/inst/doc/fcs3.html, accessed 29 May 2013.		Allyson Lister				
+EDAM:data_2603	Gene expression data	Gene product profile|Gene product quantification data|Gene transcription profile|Gene transcription quantification data|Microarray data|Non-coding RNA profile|Non-coding RNA quantification data|RNA profile|RNA quantification data|RNA-seq data|Transcriptome profile|Transcriptome quantification data|mRNA profile|mRNA quantification data	data item	Image, hybridisation or some other data arising from a study of gene expression, typically profiling or quantification.							
+EDAM:data_3768	Clustered gene expression profiles		Gene expression data	Groupings of gene expression profiles according to a clustering algorithm.							
+EDAM:data_1636	Heat map		Image	A graphical 2D tabular representation of gene expression data, typically derived from a DNA microarray experiment.							
+SWO:0000554	Gene expression dataset		data item								
+SWO:0000406	Gene list		data item								
+SWO:1100110	GEO data type		data item								
+SWO:3000073	GMTK parameter data	Graphical Models Toolkit parameter data	data item	GMTK parameter data is a type of data which contains the various parameter files required by GMTK to define a dynamic Bayesian network.	Allyson Lister|http://noble.gs.washington.edu/proj/philius/README, accessed 3 December 2014.		Allyson Lister				
+SWO:0000661	Graph plot		data item								
+SWO:0000575	HTML report		data item						HTML|HTML		
+SWO:0000233	ILLUMINA data		data item								
+EDAM:data_2968	Image	Image data	data item	Biological or biomedical data has been rendered into an image, typically for display on screen.							
+SWO:3000052	Interaction data		data item	A type of data which defines interactions between items in the file. This can be simple pairwise interactions or more complex ones. Used to provide a class of data for software requiring specific types of interaction data as input.			Allyson Lister				
+SWO:0000253	LC-MS data		data item								
+SWO:0000270	MAQC data		data item								
+SWO:0000620	Meta data		data item								
+SWO:0000282	Mutual information matrix (MIM)		data item								
+SWO:0000640	OMICS data		data item								
+EDAM:data_0582	Ontology	Ontologies	data item	An ontology of biological or bioinformatics concepts and relations, a controlled vocabulary, structured glossary etc.							
+SWO:0000670	qPCR data		data item								
+SWO:1100080	Text data set		data item								

@@ -111,7 +111,7 @@
         "label": "affyContam",
         "parent": "software",
         "definition": "affyContam is software which provides the in silico creation of quality problems in CEL-level data to help evaluate performance of quality metrics. In essence, it creates structured corruption within CEL data to demonstrate QA effectiveness.",
-        "definition_source": ["http://bioconductor.org/packages/2.4/bioc/html/affyContam.html (access unknown); http://www.bioconductor.org/packages/2.12/bioc/vignettes/affyContam/inst/doc/affyContam.pdf, accessed 22 May 2013."],
+        "definition_source": ["http://bioconductor.org/packages/2.4/bioc/html/affyContam.html (access unknown)", "http://www.bioconductor.org/packages/2.12/bioc/vignettes/affyContam/inst/doc/affyContam.pdf, accessed 22 May 2013."],
         "term_creator": ["Allyson Lister", "Nandini Badarinarayan"],
         "is_encoded_in": ["R language"],
         "is_published_by": ["Bioconductor"]
@@ -6287,7 +6287,7 @@
         "label": "Statistical tests",
         "parent": "algorithm",
         "definition": "A statistical test is an algorithm for making quantitative decisions to determine which outcomes of a study would lead to a rejection of the null hypothesis for a pre-specified level of significance.",
-        "definition_source": ["Modified from http://en.wikipedia.org/wiki/Statistical_test, accessed 9 May 2013; http://www.itl.nist.gov/div898/handbook/prc/section1/prc13.htm, accessed 9 May 2013."]
+        "definition_source": ["Modified from http://en.wikipedia.org/wiki/Statistical_test, accessed 9 May 2013", "http://www.itl.nist.gov/div898/handbook/prc/section1/prc13.htm, accessed 9 May 2013."]
       },
       {
         "ontology_id": "SWO:0000391",
@@ -7381,7 +7381,7 @@
         "exact_synonym": ["AFL"],
         "parent": "licence",
         "definition": "The Academic Free License is a free software license under the definition of \"free\" by the GNU Project, is not copyleft, and is incompatible with the GNU GPL.",
-        "definition_source": ["http://directory.fsf.org/wiki/License:AFLv3, accessed 12 June 2013; http://www.gnu.org/licenses/license-list.html, accessed 12 June 2013"],
+        "definition_source": ["http://directory.fsf.org/wiki/License:AFLv3, accessed 12 June 2013", "http://www.gnu.org/licenses/license-list.html, accessed 12 June 2013"],
         "term_creator": ["Allyson Lister", "Andy Brown"]
       },
       {
@@ -7428,7 +7428,7 @@
         "exact_synonym": ["Creative Commons Attribution 2.0 Generic (CC BY 2.0)"],
         "parent": "Creative Commons",
         "definition": "CC BY 2.0 is a non-copyleft free (free by the definition of the GNU Project) license which lets others distribute, remix, tweak, and build upon your work, even commercially, as long as they credit you for the original creation. This is the most accommodating of Creative Commons licenses offered. Recommended for maximum dissemination and use of licensed materials. The GNU Project recommend it for art, entertainment works, and educational works. It is compatible with all versions of the GNU GPL; however, like all CC licenses, it should not be used on software.",
-        "definition_source": ["Modified from http://www.gnu.org/licenses/license-list.html, accessed 12 June 2013 and 28 June 2016; Modified from http://creativecommons.org/licenses/, accessed 12 June 2013."],
+        "definition_source": ["Modified from http://www.gnu.org/licenses/license-list.html, accessed 12 June 2013 and 28 June 2016", "Modified from http://creativecommons.org/licenses/, accessed 12 June 2013."],
         "term_creator": ["Allyson Lister"],
         "is_compatible_license_of": ["GNU GPL v3", "GNU GPL v2"]
       },
@@ -7498,7 +7498,7 @@
         "exact_synonym": ["Creative Commons Attribution 4.0 International (CC BY 4.0)"],
         "parent": "Creative Commons",
         "definition": "The CC BY 4.0 license is a Creative Commons license. This is a non-copyleft free license that is good for art and entertainment works, and educational works. It is compatible with all versions of the GNU GPL; however, like all CC licenses, it should not be used on software. People are free to: Share — copy and redistribute the material in any medium or format; Adapt — remix, transform, and build upon the material for any purpose, even commercially. The licensor cannot revoke these freedoms as long as you follow the license terms. But they must conform to the following terms: Attribution — You must give appropriate credit, provide a link to the license, and indicate if changes were made. You may do so in any reasonable manner, but not in any way that suggests the licensor endorses you or your use. No additional restrictions — You may not apply legal terms or technological measures that legally restrict others from doing anything the license permits.",
-        "definition_source": ["http://creativecommons.org/licenses/by/4.0/ accessed June 22, 2016; https://www.gnu.org/licenses/license-list.html, accessed on June 28, 2016."],
+        "definition_source": ["http://creativecommons.org/licenses/by/4.0/ accessed June 22, 2016", "https://www.gnu.org/licenses/license-list.html, accessed on June 28, 2016."],
         "comment": "Allyson Lister: The only restriction on derivatives is that of the attribution requirement.",
         "term_creator": ["Allyson Lister"],
         "is_compatible_license_of": ["GNU GPL v3", "GNU GPL v2"]
@@ -7608,7 +7608,7 @@
         "exact_synonym": ["Creative Commons Attribution-NoDerivs 3.0 Unported (CC BY-ND 3.0)"],
         "parent": "Creative Commons",
         "definition": "CC BY-ND 3.0 is a nonfree license, as there are restrictions on distributing modified versions. You must give appropriate credit, provide a link to the license, and indicate if changes were made. You may do so in any reasonable manner, but not in any way that suggests the licensor endorses you or your use. If you remix, transform, or build upon the material, you may not distribute the modified material. This license is generally used for documentation.",
-        "definition_source": ["https://www.gnu.org/licenses/license-list.html accessed 29 June 2016; https://creativecommons.org/licenses/by-nd/3.0/ accessed 29 June 2016."],
+        "definition_source": ["https://www.gnu.org/licenses/license-list.html accessed 29 June 2016", "https://creativecommons.org/licenses/by-nd/3.0/ accessed 29 June 2016."],
         "term_creator": ["Allyson Lister"]
       },
       {
@@ -7617,7 +7617,7 @@
         "exact_synonym": ["Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0)"],
         "parent": "Creative Commons",
         "definition": "CC BY-ND 4.0 is a nonfree license, as there are restrictions on distributing modified versions. You must give appropriate credit, provide a link to the license, and indicate if changes were made. You may do so in any reasonable manner, but not in any way that suggests the licensor endorses you or your use. If you remix, transform, or build upon the material, you may not distribute the modified material. This license is generally used for documentation.",
-        "definition_source": ["https://www.gnu.org/licenses/license-list.html accessed 29 June 2016; https://creativecommons.org/licenses/by-nd/3.0/ accessed 29 June 2016."],
+        "definition_source": ["https://www.gnu.org/licenses/license-list.html accessed 29 June 2016", "https://creativecommons.org/licenses/by-nd/3.0/ accessed 29 June 2016."],
         "term_creator": ["Allyson Lister"]
       },
       {
@@ -7626,7 +7626,7 @@
         "exact_synonym": ["Creative Commons Attribution-Sharealike 2.0 Generic"],
         "parent": "Creative Commons",
         "definition": "CC BY-SA 2.0 is a copyleft free (free by the definition of the GNU Project) license which lets others remix, tweak, and build upon your work even for commercial purposes, as long as they credit you and license their new creations under the identical terms. The GNU Project recommend this license for art, entertainment and educational works, but also recommend that it is not used for software or documentation, since it is tricky as to how exactly this license is compatible with the GNU GPL.",
-        "definition_source": ["Modified from http://www.gnu.org/licenses/license-list.html, accessed 12 June 2013; Modified from http://creativecommons.org/licenses/, accessed 12 June 2013."],
+        "definition_source": ["Modified from http://www.gnu.org/licenses/license-list.html, accessed 12 June 2013", "Modified from http://creativecommons.org/licenses/, accessed 12 June 2013."],
         "term_creator": ["Allyson Lister"]
       },
       {
@@ -7635,7 +7635,7 @@
         "exact_synonym": ["Creative Commons Attribution-Sharealike 2.1 Japan"],
         "parent": "Creative Commons",
         "definition": "CC BY-SA 2.1 JP is a copyleft free (free by the definition of the GNU Project) license which lets others remix, tweak, and build upon your work even for commercial purposes, as long as they credit you and license their new creations under the identical terms. The GNU Project recommend this license for art, entertainment and educational works, but also recommend that it is not used for software or documentation, since it is tricky as to how exactly this license is compatible with the GNU GPL.",
-        "definition_source": ["Modified from http://www.gnu.org/licenses/license-list.html, accessed 12 June 2013; Modified from http://creativecommons.org/licenses/, accessed 12 June 2013."],
+        "definition_source": ["Modified from http://www.gnu.org/licenses/license-list.html, accessed 12 June 2013", "Modified from http://creativecommons.org/licenses/, accessed 12 June 2013."],
         "term_creator": ["Allyson Lister"]
       },
       {
@@ -7644,7 +7644,7 @@
         "exact_synonym": ["Creative Commons Attribution-Sharealike 3.0 Unported"],
         "parent": "Creative Commons",
         "definition": "CC BY-SA 3.0 is a copyleft free (free by the definition of the GNU Project) license which lets others remix, tweak, and build upon your work even for commercial purposes, as long as they credit you and license their new creations under the identical terms. The GNU Project recommend this license for art, entertainment and educational works, but also recommend that it is not used for software or documentation, since it is tricky as to how exactly this license is compatible with the GNU GPL.",
-        "definition_source": ["Modified from http://www.gnu.org/licenses/license-list.html, accessed 12 June 2013; Modified from http://creativecommons.org/licenses/, accessed 12 June 2013."],
+        "definition_source": ["Modified from http://www.gnu.org/licenses/license-list.html, accessed 12 June 2013", "Modified from http://creativecommons.org/licenses/, accessed 12 June 2013."],
         "term_creator": ["Allyson Lister"]
       },
       {
@@ -7653,7 +7653,7 @@
         "exact_synonym": ["Creative Commons Attribution-Sharealike 3.0 United States"],
         "parent": "Creative Commons",
         "definition": "CC BY-SA 3.0 US is a copyleft free (free by the definition of the GNU Project) license which lets others remix, tweak, and build upon your work even for commercial purposes, as long as they credit you and license their new creations under the identical terms. The GNU Project recommend this license for art, entertainment and educational works, but also recommend that it is not used for software or documentation, since it is tricky as to how exactly this license is compatible with the GNU GPL.",
-        "definition_source": ["Modified from http://www.gnu.org/licenses/license-list.html, accessed 12 June 2013; Modified from http://creativecommons.org/licenses/, accessed 12 June 2013."],
+        "definition_source": ["Modified from http://www.gnu.org/licenses/license-list.html, accessed 12 June 2013", "Modified from http://creativecommons.org/licenses/, accessed 12 June 2013."],
         "term_creator": ["Allyson Lister"]
       },
       {
@@ -7662,7 +7662,7 @@
         "exact_synonym": ["Creative Commons Attribution-Sharealike 4.0 International"],
         "parent": "Creative Commons",
         "definition": "CC BY-SA 4.0 is a copyleft free (free by the definition of the GNU Project) license which lets others remix, tweak, and build upon your work even for commercial purposes, as long as they credit you and license their new creations under the identical terms. The GNU Project recommend this license for art, entertainment and educational works, but also recommend that it is not used for software or documentation, since it is tricky as to how exactly this license is compatible with the GNU GPL.",
-        "definition_source": ["Modified from http://www.gnu.org/licenses/license-list.html, accessed 12 June 2013; Modified from http://creativecommons.org/licenses/, accessed 12 June 2013."],
+        "definition_source": ["Modified from http://www.gnu.org/licenses/license-list.html, accessed 12 June 2013", "Modified from http://creativecommons.org/licenses/, accessed 12 June 2013."],
         "term_creator": ["Allyson Lister"]
       },
       {
@@ -7680,7 +7680,7 @@
         "label": "Design Science License",
         "parent": "licence",
         "definition": "The Design Science License is a license intended to be a general \"copyleft\" that can be applied to any kind of work that has protection under copyright. This license states those certain conditions under which a work published under its terms may be copied, distributed, and modified. Unlike other open source licenses, the DSL was intended to be used on any type of copyrightable work, including documentation and source code. It was the first \"generalized copyleft\" license. This is a free and copyleft license meant for general data. THe GNU Project does not recommend it for software or documentation, since it is incompatible with the GNU GPL and with the GNU FDL; however, they consider it appropriate for other kinds of data. The DSL was written by Michael Stutz. The DSL came out in the 1990s, before the formation of the Creative Commons. According to Wikipedia, once the Creative Commons arrived, Stutz considered the DSL experiment \"over\" and no longer recommended its use.",
-        "definition_source": ["https://www.gnu.org/licenses/dsl.html, accessed 13 July 2016; https://www.gnu.org/licenses/license-list.html, accessed 13 July 2016; https://en.wikipedia.org/wiki/Design_science_license, accessed 13 July 2016."],
+        "definition_source": ["https://www.gnu.org/licenses/dsl.html, accessed 13 July 2016", "https://www.gnu.org/licenses/license-list.html, accessed 13 July 2016", "https://en.wikipedia.org/wiki/Design_science_license, accessed 13 July 2016."],
         "term_creator": ["Allyson Lister"]
       },
       {
@@ -7814,7 +7814,7 @@
         "exact_synonym": ["Latex Project Public License v1.2"],
         "parent": "LPPL",
         "definition": "LPPL v1.2 is a free software license (by the defintion of the GNU Project), This license is an incomplete statement of the distribution terms for LaTeX. While it is a free software license, it is incompatible with the GPL because it has many requirements that are not in the GPL. Software projects other than LaTeX rarely use it.",
-        "definition_source": ["Modified from http://en.wikipedia.org/wiki/LaTeX_Project_Public_License, accessed 12 June 2013; modified from http://www.gnu.org/licenses/license-list.html, accessed 12 June 2013."]
+        "definition_source": ["Modified from http://en.wikipedia.org/wiki/LaTeX_Project_Public_License, accessed 12 June 2013", "modified from http://www.gnu.org/licenses/license-list.html, accessed 12 June 2013."]
       },
       {
         "ontology_id": "SWO:1000053",
@@ -7822,7 +7822,7 @@
         "exact_synonym": ["Latex Project Public License v1.3c"],
         "parent": "LPPL",
         "definition": "LPPL v1.3 is a free software license (by the defintion of the GNU Project), with less stringent requirements on distribution than LPPL 1.2. It is still incompatible with the GPL because some modified versions must include a copy of or pointer to an unmodified version.Software projects other than LaTeX rarely use it.",
-        "definition_source": ["Modified from http://en.wikipedia.org/wiki/LaTeX_Project_Public_License, accessed 12 June 2013; modified from http://www.gnu.org/licenses/license-list.html, accessed 12 June 2013."]
+        "definition_source": ["Modified from http://en.wikipedia.org/wiki/LaTeX_Project_Public_License, accessed 12 June 2013", "modified from http://www.gnu.org/licenses/license-list.html, accessed 12 June 2013."]
       },
       {
         "ontology_id": "SWO:0000788",
@@ -7860,7 +7860,7 @@
         "exact_synonym": ["Mozilla Public License Version 2.0"],
         "parent": "MPL",
         "definition": "MPL v2.0 a free software license as defined by the GNU Project. Section 3.3 provides indirect compatibility between this license and the GNU GPL version 2.0, the GNU LGPL version 2.1, the GNU AGPL version 3.0, and all later versions of those licenses. The MPL allows covered source code to be mixed with other files under a different, even proprietary license. However, code files licensed under the MPL must remain under the MPL and freely available in source form.",
-        "definition_source": ["http://www.gnu.org/licenses/license-list.html, accessed 12 June 2013; http://en.wikipedia.org/wiki/Mozilla_Public_License, accessed 12 June 2013."],
+        "definition_source": ["http://www.gnu.org/licenses/license-list.html, accessed 12 June 2013", "http://en.wikipedia.org/wiki/Mozilla_Public_License, accessed 12 June 2013."],
         "is_compatible_license_of": ["GNU GPL v3", "GNU GPL v2", "GNU LGPL v3", "GNU AGPL v3", "GNU LGPL v2.1"]
       },
       {
@@ -7883,7 +7883,7 @@
         "exact_synonym": ["ODC Database Contents License (DbCL) v1.0"],
         "parent": "Open Data Commons",
         "definition": "The DbCL v1.0 allows a user of the database contents to share, create and adapt the contents. You must attribute any public use of the contents, or works produced from them. For redistribution or derivative works, you must make the use of this license clear to others, and you must keep intact any notices on the original. If you publicly use any adapted version, or works produced from an adapted version, you must also offer it under the DbCL. If you redistribute the contents, or an adapted version of them, then you may use technological measures that restrict the work (such as DRM) as long as you also redistribute a version without such measures. Users of the DbCL must comply with the ODbL v1.0.",
-        "definition_source": ["http://opendatacommons.org/licenses/odbl/summary/, accessed 5 July 2016; http://opendatacommons.org/licenses/dbcl/1.0/, accessed 5 July 2016."],
+        "definition_source": ["http://opendatacommons.org/licenses/odbl/summary/, accessed 5 July 2016", "http://opendatacommons.org/licenses/dbcl/1.0/, accessed 5 July 2016."],
         "term_creator": ["Allyson Lister"]
       },
       {
@@ -8004,7 +8004,7 @@
         "exact_synonym": ["ELM Software License Agreement"],
         "parent": "Vendor-specific License",
         "definition": "The EMBLEM ELM Academic LIcense was developed as the license for the ELM (Eukaryotic Linear Motif) resource. Non-commerical use is allowed under this license, an additional commercial license is also available. This license makes the Licensed Software available free of charge for the licensee, which is a non-profit educational, academic and/or research institution. The software can only be used for academic research projects. This explicitly excludes projects which charge a fee, or projects that are done in collaboration with a third party that is funding the research in whole or in part in exchange for commercial rights on the results and/or possible delay in publication of any relevant results to the academic community. The user and any research assistants, co-workers or other workers who may use the Software agree to not grant licenses on any software that includes the Licensed Software, alone or integrated into other software, to third parties. Modification of the Licensed Software code is prohibited without the prior written consent of EMBLEM.",
-        "definition_source": ["http://elm.eu.org/media/Elm_academic_license.pdf, accessed 6 July 2017; http://elm.eu.org/infos/about.html accessed 6 July 2016."],
+        "definition_source": ["http://elm.eu.org/media/Elm_academic_license.pdf, accessed 6 July 2017", "http://elm.eu.org/infos/about.html accessed 6 July 2016."],
         "term_creator": ["Allyson Lister"]
       },
       {
@@ -8165,7 +8165,7 @@
         "label": "ORCID MIT-Style License (MIT)",
         "parent": "Vendor-specific License",
         "definition": "The ORCID MIT-style license is identical to the MIT License, except for the addition of the following two clauses: 1. \"The above license does not apply to the branding or the \"look and feel\" of the websites located at the orcid.org URL even if elements thereof are contained in the Software.\"; 2. \"Except to provide the copyright notice required above or as allowed under ORCID Inc.'s Trademark Use Policy (available at http://orcid.org, under \"Policies\"), you may not use the name of ORCID, Inc., ORCID, its marks and logo, to advertise, promote or suggest any affiliation with or endorsement by ORCID, Inc. in connection with your use of the Software.\". The MIT License is is a lax, permissive non-copyleft free software license, compatible with the GNU GPL.",
-        "definition_source": ["https://github.com/ORCID/ORCID-Source/blob/master/LICENSE.md, accessed 12 July 2016; https://www.gnu.org/licenses/license-list.html, accessed 28 June 2016."]
+        "definition_source": ["https://github.com/ORCID/ORCID-Source/blob/master/LICENSE.md, accessed 12 July 2016", "https://www.gnu.org/licenses/license-list.html, accessed 28 June 2016."]
       },
       {
         "ontology_id": "SWO:1000123",
@@ -8376,7 +8376,7 @@
         "exact_synonym": ["Web Service"],
         "parent": "software interface",
         "definition": "A web service is a software interface which works as a method of communication between two electronic devices over the World Wide Web and which is provided at a particular network address. There are two major classes of Web services: REST-compliant Web services, and arbitrary (or application-specific) Web services.",
-        "definition_source": ["Modified from http://www.w3.org/TR/ws-arch/, accessed 6 June 2013; Modified from http://en.wikipedia.org/wiki/Web_service, accessed 6 June 2013."],
+        "definition_source": ["Modified from http://www.w3.org/TR/ws-arch/, accessed 6 June 2013", "Modified from http://en.wikipedia.org/wiki/Web_service, accessed 6 June 2013."],
         "term_creator": ["Allyson Lister"]
       },
       {
@@ -8400,7 +8400,7 @@
         "exact_synonym": ["SOAP Service"],
         "parent": "web service",
         "definition": "A SOAP service is a Web service which provides a standard, extensible, composable framework for packaging and exchanging XML messages. The service may expose an arbitrary, application-specific set of operations.",
-        "definition_source": ["Modified from http://en.wikipedia.org/wiki/SOAP, accessed 6 June 2013; modified from http://www.w3.org/TR/ws-arch, accessed 6 June 2013."],
+        "definition_source": ["Modified from http://en.wikipedia.org/wiki/SOAP, accessed 6 June 2013", "modified from http://www.w3.org/TR/ws-arch, accessed 6 June 2013."],
         "term_creator": ["Allyson Lister"]
       }
     ]

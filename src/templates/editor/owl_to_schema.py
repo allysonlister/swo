@@ -3224,7 +3224,9 @@ def write_schema_json(
                 vals = list(dict.fromkeys(v.strip() for v in vals if v.strip()))
                 if vals:
                     if split:
-                        row[snake] = vals   # always a list for multivalued slots
+                        # Join with "|" to match schema list_delimiter annotation;
+                        # DataHarmonizer splits on "|" when reading this field.
+                        row[snake] = "|".join(vals)
                     else:
                         row[snake] = vals[0]
 
@@ -3264,7 +3266,9 @@ def write_schema_json(
                 vals = list(dict.fromkeys(v.strip() for v in vals if v.strip()))
                 if vals:
                     if split:
-                        row[snake] = vals   # always a list for multivalued slots
+                        # Join with "|" to match schema list_delimiter annotation;
+                        # DataHarmonizer splits on "|" when reading this field.
+                        row[snake] = "|".join(vals)
                     else:
                         row[snake] = vals[0]
 
