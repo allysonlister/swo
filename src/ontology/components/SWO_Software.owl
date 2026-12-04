@@ -1071,6 +1071,7 @@ Declaration(ObjectProperty(obo:SWO_0000741))
 Declaration(ObjectProperty(obo:SWO_0004000))
 Declaration(ObjectProperty(obo:SWO_0004001))
 Declaration(ObjectProperty(obo:SWO_0004002))
+Declaration(ObjectProperty(obo:SWO_0004004))
 Declaration(ObjectProperty(obo:SWO_0040005))
 Declaration(ObjectProperty(obo:SWO_1000048))
 Declaration(ObjectProperty(obo:SWO_3000054))
@@ -1084,9 +1085,16 @@ Declaration(DataProperty(obo:SWO_9000068))
 Declaration(NamedIndividual(obo:SWO_0000033))
 Declaration(NamedIndividual(obo:SWO_0000036))
 Declaration(NamedIndividual(obo:SWO_0000204))
+Declaration(NamedIndividual(obo:SWO_0000244))
 Declaration(NamedIndividual(obo:SWO_0000303))
 Declaration(NamedIndividual(obo:SWO_0000325))
 Declaration(NamedIndividual(obo:SWO_0000357))
+Declaration(NamedIndividual(obo:SWO_0000366))
+Declaration(NamedIndividual(obo:SWO_0000376))
+Declaration(NamedIndividual(obo:SWO_0000431))
+Declaration(NamedIndividual(obo:SWO_0000433))
+Declaration(NamedIndividual(obo:SWO_0000440))
+Declaration(NamedIndividual(obo:SWO_0000443))
 Declaration(NamedIndividual(obo:SWO_0000743))
 Declaration(NamedIndividual(obo:SWO_0000758))
 Declaration(NamedIndividual(obo:SWO_0000760))
@@ -1099,21 +1107,37 @@ Declaration(NamedIndividual(obo:SWO_0000789))
 Declaration(NamedIndividual(obo:SWO_1200000))
 Declaration(NamedIndividual(obo:SWO_1200001))
 Declaration(NamedIndividual(obo:SWO_1200003))
+Declaration(NamedIndividual(obo:SWO_1200004))
+Declaration(NamedIndividual(obo:SWO_1200006))
+Declaration(NamedIndividual(obo:SWO_1200008))
 Declaration(NamedIndividual(obo:SWO_1200013))
 Declaration(NamedIndividual(obo:SWO_2000004))
 Declaration(NamedIndividual(obo:SWO_2000005))
 Declaration(NamedIndividual(obo:SWO_2000007))
+Declaration(NamedIndividual(obo:SWO_2000008))
 Declaration(NamedIndividual(obo:SWO_2000011))
 Declaration(NamedIndividual(obo:SWO_2000012))
 Declaration(NamedIndividual(obo:SWO_2000013))
+Declaration(NamedIndividual(obo:SWO_2000014))
 Declaration(NamedIndividual(obo:SWO_2000015))
 Declaration(NamedIndividual(obo:SWO_2000016))
+Declaration(NamedIndividual(obo:SWO_2000017))
+Declaration(NamedIndividual(obo:SWO_2000018))
+Declaration(NamedIndividual(obo:SWO_2000019))
+Declaration(NamedIndividual(obo:SWO_2000020))
+Declaration(NamedIndividual(obo:SWO_2000021))
+Declaration(NamedIndividual(obo:SWO_2000022))
+Declaration(NamedIndividual(obo:SWO_2000023))
+Declaration(NamedIndividual(obo:SWO_2000024))
+Declaration(NamedIndividual(obo:SWO_2000025))
 Declaration(NamedIndividual(obo:SWO_2000027))
 Declaration(NamedIndividual(obo:SWO_2000028))
 Declaration(NamedIndividual(obo:SWO_2000029))
 Declaration(NamedIndividual(obo:SWO_2000030))
 Declaration(NamedIndividual(obo:SWO_2000031))
 Declaration(NamedIndividual(obo:SWO_2000032))
+Declaration(NamedIndividual(obo:SWO_2000036))
+Declaration(NamedIndividual(obo:SWO_2000037))
 Declaration(NamedIndividual(obo:SWO_9000001))
 Declaration(NamedIndividual(obo:SWO_9000002))
 Declaration(NamedIndividual(obo:SWO_9000003))
@@ -1627,6 +1651,7 @@ SubClassOf(obo:SWO_0000031 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000031 ObjectSomeValuesFrom(obo:SWO_0000086 <http://edamontology.org/format_2330>))
 SubClassOf(obo:SWO_0000031 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_4000011))
 SubClassOf(obo:SWO_0000031 ObjectSomeValuesFrom(obo:SWO_9000067 obo:SWO_0000786))
+SubClassOf(obo:SWO_0000031 ObjectHasValue(obo:SWO_0004000 obo:SWO_2000017))
 SubClassOf(obo:SWO_0000031 DataHasValue(obo:SWO_0004006 "http://www.peterborgapps.com/smultron/"))
 
 # Class: obo:SWO_0000032 (Agilent Scan Control)
@@ -1734,6 +1759,7 @@ SubClassOf(obo:SWO_0000048 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000048 ObjectSomeValuesFrom(obo:SWO_0000086 obo:SWO_0000409))
 SubClassOf(obo:SWO_0000048 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_1100041))
 SubClassOf(obo:SWO_0000048 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
+SubClassOf(obo:SWO_0000048 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000049 (Binning clustering method)
 
@@ -2050,6 +2076,7 @@ SubClassOf(obo:SWO_0000137 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_0000750)
 SubClassOf(obo:SWO_0000137 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000136))
 SubClassOf(obo:SWO_0000137 ObjectSomeValuesFrom(obo:SWO_0004001 obo:SWO_9000053))
 SubClassOf(obo:SWO_0000137 ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/swo/has_license> obo:SWO_1000002))
+SubClassOf(obo:SWO_0000137 ObjectHasValue(obo:SWO_0004000 obo:SWO_2000036))
 
 # Class: obo:SWO_0000138 (Entrez)
 
@@ -2099,6 +2126,7 @@ SubClassOf(obo:SWO_0000145 ObjectSomeValuesFrom(obo:SWO_0000087 <http://edamonto
 SubClassOf(obo:SWO_0000145 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_0000751))
 SubClassOf(obo:SWO_0000145 ObjectSomeValuesFrom(obo:SWO_0040005 <http://edamontology.org/operation_0362>))
 SubClassOf(obo:SWO_0000145 ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/swo/has_license> obo:SWO_1000047))
+SubClassOf(obo:SWO_0000145 ObjectHasValue(obo:SWO_0004000 obo:SWO_2000037))
 
 # Class: obo:SWO_0000148 (Firth’s bias reduction procedure)
 
@@ -2540,6 +2568,7 @@ SubClassOf(obo:SWO_0000201 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000201 ObjectSomeValuesFrom(obo:SWO_0000086 <http://edamontology.org/format_2330>))
 SubClassOf(obo:SWO_0000201 ObjectSomeValuesFrom(obo:SWO_0000087 <http://edamontology.org/format_2330>))
 SubClassOf(obo:SWO_0000201 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
+SubClassOf(obo:SWO_0000201 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000202 (GeneticsDesign)
 
@@ -2562,6 +2591,7 @@ SubClassOf(obo:SWO_0000203 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000203 ObjectSomeValuesFrom(obo:SWO_0000087 obo:SWO_0000409))
 SubClassOf(obo:SWO_0000203 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_0000298))
 SubClassOf(obo:SWO_0000203 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
+SubClassOf(obo:SWO_0000203 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000205 (GenomeGraphs)
 
@@ -3563,6 +3593,7 @@ SubClassOf(obo:SWO_0000338 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000338 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_0000287))
 SubClassOf(obo:SWO_0000338 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
 SubClassOf(obo:SWO_0000338 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000015))
+SubClassOf(obo:SWO_0000338 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000339 (Regression model)
 
@@ -3593,6 +3624,7 @@ AnnotationAssertion(rdfs:label obo:SWO_0000343 "RMAExpress")
 SubClassOf(obo:SWO_0000343 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000343 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000011))
 SubClassOf(obo:SWO_0000343 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000015))
+SubClassOf(obo:SWO_0000343 ObjectHasValue(obo:SWO_0000394 obo:SWO_0000440))
 
 # Class: obo:SWO_0000344 (RMAExpress 2.0)
 
@@ -3614,6 +3646,7 @@ AnnotationAssertion(terms:creator obo:SWO_0000346 "Nandini Badarinarayan")
 AnnotationAssertion(rdfs:label obo:SWO_0000346 "RMAGEML")
 SubClassOf(obo:SWO_0000346 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000346 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
+SubClassOf(obo:SWO_0000346 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000347 (RNAither)
 
@@ -3635,6 +3668,7 @@ AnnotationAssertion(terms:creator obo:SWO_0000348 "Nandini Badarinarayan")
 AnnotationAssertion(rdfs:label obo:SWO_0000348 "ROC")
 SubClassOf(obo:SWO_0000348 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000348 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
+SubClassOf(obo:SWO_0000348 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000349 (RWebServices)
 
@@ -3644,6 +3678,7 @@ AnnotationAssertion(terms:creator obo:SWO_0000349 "Nandini Badarinarayan")
 AnnotationAssertion(rdfs:label obo:SWO_0000349 "RWebServices")
 SubClassOf(obo:SWO_0000349 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000349 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
+SubClassOf(obo:SWO_0000349 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000350 (RankProd)
 
@@ -3655,6 +3690,7 @@ SubClassOf(obo:SWO_0000350 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000350 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_0000681))
 SubClassOf(obo:SWO_0000350 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
 SubClassOf(obo:SWO_0000350 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000018))
+SubClassOf(obo:SWO_0000350 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000352 (RbcBook1)
 
@@ -3673,6 +3709,7 @@ AnnotationAssertion(terms:creator obo:SWO_0000353 "Nandini Badarinarayan")
 AnnotationAssertion(rdfs:label obo:SWO_0000353 "Rdbi")
 SubClassOf(obo:SWO_0000353 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000353 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
+SubClassOf(obo:SWO_0000353 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000354 (RdbiPgSQL)
 
@@ -3682,6 +3719,7 @@ AnnotationAssertion(terms:creator obo:SWO_0000354 "Nandini Badarinarayan")
 AnnotationAssertion(rdfs:label obo:SWO_0000354 "RdbiPgSQL")
 SubClassOf(obo:SWO_0000354 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000354 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
+SubClassOf(obo:SWO_0000354 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000355 (Rdisop)
 
@@ -3691,6 +3729,7 @@ AnnotationAssertion(terms:creator obo:SWO_0000355 "Nandini Badarinarayan")
 AnnotationAssertion(rdfs:label obo:SWO_0000355 "Rdisop")
 SubClassOf(obo:SWO_0000355 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000355 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
+SubClassOf(obo:SWO_0000355 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000356 (RefPlus)
 
@@ -3721,6 +3760,7 @@ AnnotationAssertion(terms:creator obo:SWO_0000359 "Nandini Badarinarayan")
 AnnotationAssertion(rdfs:label obo:SWO_0000359 "Rgraphviz")
 SubClassOf(obo:SWO_0000359 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000359 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
+SubClassOf(obo:SWO_0000359 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000360 (Ringo)
 
@@ -3732,6 +3772,7 @@ SubClassOf(obo:SWO_0000360 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000360 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
 SubClassOf(obo:SWO_0000360 ObjectSomeValuesFrom(obo:SWO_0040005 obo:OBI_0200111))
 SubClassOf(obo:SWO_0000360 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000015))
+SubClassOf(obo:SWO_0000360 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000361 (Rintact)
 
@@ -3742,6 +3783,7 @@ AnnotationAssertion(rdfs:label obo:SWO_0000361 "Rintact")
 SubClassOf(obo:SWO_0000361 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000361 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
 SubClassOf(obo:SWO_0000361 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_0000648))
+SubClassOf(obo:SWO_0000361 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000362 (Rmagpie)
 
@@ -3771,6 +3813,7 @@ AnnotationAssertion(obo:IAO_0000119 obo:SWO_0000365 "http://www.rosettabio.com/p
 AnnotationAssertion(terms:creator obo:SWO_0000365 "Nandini Badarinarayan")
 AnnotationAssertion(rdfs:label obo:SWO_0000365 "Rosetta Resolver")
 SubClassOf(obo:SWO_0000365 obo:SWO_0000001)
+SubClassOf(obo:SWO_0000365 ObjectHasValue(obo:SWO_0000394 obo:SWO_0000366))
 
 # Class: obo:SWO_0000367 (RpsiXML)
 
@@ -3781,6 +3824,7 @@ AnnotationAssertion(rdfs:label obo:SWO_0000367 "RpsiXML")
 SubClassOf(obo:SWO_0000367 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000367 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
 SubClassOf(obo:SWO_0000367 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_0000648))
+SubClassOf(obo:SWO_0000367 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000368 (Rredland)
 
@@ -3790,6 +3834,7 @@ AnnotationAssertion(terms:creator obo:SWO_0000368 "Nandini Badarinarayan")
 AnnotationAssertion(rdfs:label obo:SWO_0000368 "Rredland")
 SubClassOf(obo:SWO_0000368 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000368 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
+SubClassOf(obo:SWO_0000368 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000369 (Rtreemix)
 
@@ -3800,6 +3845,7 @@ AnnotationAssertion(rdfs:label obo:SWO_0000369 "Rtreemix")
 SubClassOf(obo:SWO_0000369 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000369 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
 SubClassOf(obo:SWO_0000369 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000016))
+SubClassOf(obo:SWO_0000369 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000370 (Ruuid)
 
@@ -3810,6 +3856,7 @@ AnnotationAssertion(rdfs:label obo:SWO_0000370 "Ruuid")
 SubClassOf(obo:SWO_0000370 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000370 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_0000437))
 SubClassOf(obo:SWO_0000370 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
+SubClassOf(obo:SWO_0000370 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000371 (S-Score algorithm)
 
@@ -3831,6 +3878,7 @@ SubClassOf(obo:SWO_0000373 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000373 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_0000595))
 SubClassOf(obo:SWO_0000373 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_0000715))
 SubClassOf(obo:SWO_0000373 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
+SubClassOf(obo:SWO_0000373 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000374 (SAM)
 
@@ -3845,6 +3893,7 @@ AnnotationAssertion(obo:IAO_0000119 obo:SWO_0000375 "http://en.wikipedia.org/wik
 AnnotationAssertion(terms:creator obo:SWO_0000375 "Nandini Badarinarayan")
 AnnotationAssertion(rdfs:label obo:SWO_0000375 "SAS/STAT Software, Version 8")
 SubClassOf(obo:SWO_0000375 obo:SWO_0000001)
+SubClassOf(obo:SWO_0000375 ObjectHasValue(obo:SWO_0000394 obo:SWO_0000376))
 
 # Class: obo:SWO_0000377 (SBMLR)
 
@@ -3854,6 +3903,7 @@ AnnotationAssertion(terms:creator obo:SWO_0000377 "Nandini Badarinarayan")
 AnnotationAssertion(rdfs:label obo:SWO_0000377 "SBMLR")
 SubClassOf(obo:SWO_0000377 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000377 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
+SubClassOf(obo:SWO_0000377 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000378 (SBMLR format)
 
@@ -3883,6 +3933,7 @@ AnnotationAssertion(terms:creator obo:SWO_0000383 "Nandini Badarinarayan")
 AnnotationAssertion(rdfs:label obo:SWO_0000383 "SLGI")
 SubClassOf(obo:SWO_0000383 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000383 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
+SubClassOf(obo:SWO_0000383 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000384 (SLqPCR)
 
@@ -3894,6 +3945,7 @@ SubClassOf(obo:SWO_0000384 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000384 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
 SubClassOf(obo:SWO_0000384 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000015))
 SubClassOf(obo:SWO_0000384 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000017))
+SubClassOf(obo:SWO_0000384 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000385 (SMAP)
 
@@ -3906,6 +3958,7 @@ SubClassOf(obo:SWO_0000385 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_0000217)
 SubClassOf(obo:SWO_0000385 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
 SubClassOf(obo:SWO_0000385 ObjectSomeValuesFrom(obo:SWO_0040005 obo:OBI_0200111))
 SubClassOf(obo:SWO_0000385 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000017))
+SubClassOf(obo:SWO_0000385 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000386 (SNPRMA algorithm)
 
@@ -3921,6 +3974,7 @@ AnnotationAssertion(rdfs:label obo:SWO_0000387 "SNPchip")
 SubClassOf(obo:SWO_0000387 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000387 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_0000217))
 SubClassOf(obo:SWO_0000387 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
+SubClassOf(obo:SWO_0000387 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000388 (SPIA)
 
@@ -3933,6 +3987,7 @@ SubClassOf(obo:SWO_0000388 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_0000423)
 SubClassOf(obo:SWO_0000388 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
 SubClassOf(obo:SWO_0000388 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000017))
 SubClassOf(obo:SWO_0000388 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000018))
+SubClassOf(obo:SWO_0000388 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000389 (Semantic Similarity Measures)
 
@@ -3948,6 +4003,7 @@ AnnotationAssertion(terms:creator obo:SWO_0000390 "Nandini Badarinarayan")
 AnnotationAssertion(rdfs:label obo:SWO_0000390 "SSPA")
 SubClassOf(obo:SWO_0000390 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000390 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
+SubClassOf(obo:SWO_0000390 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000391 (SVDimpute algorithm)
 
@@ -3998,6 +4054,7 @@ SubClassOf(obo:SWO_0000416 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000416 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
 SubClassOf(obo:SWO_0000416 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_0000467))
 SubClassOf(obo:SWO_0000416 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000017))
+SubClassOf(obo:SWO_0000416 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000417 (ScanAlyze)
 
@@ -4006,6 +4063,7 @@ AnnotationAssertion(obo:IAO_0000119 obo:SWO_0000417 "http://smd.stanford.edu/res
 AnnotationAssertion(terms:creator obo:SWO_0000417 "Nandini Badarinarayan")
 AnnotationAssertion(rdfs:label obo:SWO_0000417 "ScanAlyze")
 SubClassOf(obo:SWO_0000417 obo:SWO_0000001)
+SubClassOf(obo:SWO_0000417 ObjectHasValue(obo:SWO_0000394 obo:SWO_0000431))
 
 # Class: obo:SWO_0000418 (ScanArray)
 
@@ -4016,6 +4074,7 @@ AnnotationAssertion(obo:IAO_0000119 obo:SWO_0000418 "http://las.perkinelmer.com/
 AnnotationAssertion(terms:creator obo:SWO_0000418 "Nandini Badarinarayan")
 AnnotationAssertion(rdfs:label obo:SWO_0000418 "ScanArray")
 SubClassOf(obo:SWO_0000418 obo:SWO_0000001)
+SubClassOf(obo:SWO_0000418 ObjectHasValue(obo:SWO_0000394 obo:SWO_0000325))
 
 # Class: obo:SWO_0000419 (ScanArray v3.1 software)
 
@@ -4047,6 +4106,7 @@ AnnotationAssertion(terms:creator obo:SWO_0000422 "Nandini Badarinarayan")
 AnnotationAssertion(rdfs:label obo:SWO_0000422 "ShortRead")
 SubClassOf(obo:SWO_0000422 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000422 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
+SubClassOf(obo:SWO_0000422 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000423 (Signaling Pathway Impact Analysis (SPIA) algorithm)
 
@@ -4061,6 +4121,7 @@ AnnotationAssertion(obo:IAO_0000119 obo:SWO_0000424 "http://www.silicongenetics.
 AnnotationAssertion(terms:creator obo:SWO_0000424 "Nandini Badarinarayan")
 AnnotationAssertion(rdfs:label obo:SWO_0000424 "Silicon Genetics Genespring")
 SubClassOf(obo:SWO_0000424 obo:SWO_0000001)
+SubClassOf(obo:SWO_0000424 ObjectHasValue(obo:SWO_0000394 obo:SWO_0000033))
 
 # Class: obo:SWO_0000425 (Similarity score)
 
@@ -4085,6 +4146,8 @@ AnnotationAssertion(obo:IAO_0000119 obo:SWO_0000429 "http://www.tm4.org/contribu
 AnnotationAssertion(terms:creator obo:SWO_0000429 "Nandini Badarinarayan")
 AnnotationAssertion(rdfs:label obo:SWO_0000429 "Spotfinder [TIGR]")
 SubClassOf(obo:SWO_0000429 obo:SWO_0000001)
+SubClassOf(obo:SWO_0000429 ObjectHasValue(obo:SWO_0000394 obo:SWO_0000244))
+SubClassOf(obo:SWO_0000429 ObjectHasValue(obo:SWO_0000394 obo:SWO_1200008))
 
 # Class: obo:SWO_0000430 (Spotfire)
 
@@ -4093,6 +4156,7 @@ AnnotationAssertion(obo:IAO_0000119 obo:SWO_0000430 "http://spotfire.tibco.com/P
 AnnotationAssertion(terms:creator obo:SWO_0000430 "Nandini Badarinarayan")
 AnnotationAssertion(rdfs:label obo:SWO_0000430 "Spotfire")
 SubClassOf(obo:SWO_0000430 obo:SWO_0000001)
+SubClassOf(obo:SWO_0000430 ObjectHasValue(obo:SWO_0000394 obo:SWO_0000433))
 
 # Class: obo:SWO_0000432 (TAS Software)
 
@@ -4101,6 +4165,7 @@ AnnotationAssertion(obo:IAO_0000119 obo:SWO_0000432 "http://dmaf.biochem.uci.edu
 AnnotationAssertion(terms:creator obo:SWO_0000432 "Nandini Badarinarayan")
 AnnotationAssertion(rdfs:label obo:SWO_0000432 "TAS Software")
 SubClassOf(obo:SWO_0000432 obo:SWO_0000001)
+SubClassOf(obo:SWO_0000432 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200000))
 
 # Class: obo:SWO_0000435 (TargetSearch)
 
@@ -4112,6 +4177,7 @@ SubClassOf(obo:SWO_0000435 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000435 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_0000263))
 SubClassOf(obo:SWO_0000435 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_0000321))
 SubClassOf(obo:SWO_0000435 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
+SubClassOf(obo:SWO_0000435 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000437 (Theodore Ts’o’s)
 
@@ -4126,6 +4192,7 @@ AnnotationAssertion(terms:creator obo:SWO_0000438 "Nandini Badarinarayan")
 AnnotationAssertion(rdfs:label obo:SWO_0000438 "TypeInfo")
 SubClassOf(obo:SWO_0000438 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000438 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
+SubClassOf(obo:SWO_0000438 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000441 (Variance-stabilizing transformation (VST) algorithm)
 
@@ -4141,6 +4208,7 @@ AnnotationAssertion(rdfs:label obo:SWO_0000442 "VanillaICE")
 SubClassOf(obo:SWO_0000442 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000442 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_0000217))
 SubClassOf(obo:SWO_0000442 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
+SubClassOf(obo:SWO_0000442 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000444 (WilcEbam)
 
@@ -4164,6 +4232,7 @@ SubClassOf(obo:SWO_0000446 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_1100041)
 SubClassOf(obo:SWO_0000446 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
 SubClassOf(obo:SWO_0000446 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000013))
 SubClassOf(obo:SWO_0000446 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000018))
+SubClassOf(obo:SWO_0000446 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000447 (XDotsReader)
 
@@ -4172,6 +4241,7 @@ AnnotationAssertion(obo:IAO_0000119 obo:SWO_0000447 "http://www.cose.fr/us_dots.
 AnnotationAssertion(terms:creator obo:SWO_0000447 "Nandini Badarinarayan")
 AnnotationAssertion(rdfs:label obo:SWO_0000447 "XDotsReader")
 SubClassOf(obo:SWO_0000447 obo:SWO_0000001)
+SubClassOf(obo:SWO_0000447 ObjectHasValue(obo:SWO_0000394 obo:SWO_1200006))
 
 # Class: obo:SWO_0000449 (Xba.CQV and Xba.regions)
 
@@ -4210,6 +4280,7 @@ AnnotationAssertion(rdfs:label obo:SWO_0000452 "affxparser")
 SubClassOf(obo:SWO_0000452 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000452 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
 SubClassOf(obo:SWO_0000452 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_0000648))
+SubClassOf(obo:SWO_0000452 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000453 (affyContam)
 
@@ -4220,6 +4291,7 @@ AnnotationAssertion(terms:creator obo:SWO_0000453 "Nandini Badarinarayan")
 AnnotationAssertion(rdfs:label obo:SWO_0000453 "affyContam")
 SubClassOf(obo:SWO_0000453 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000453 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
+SubClassOf(obo:SWO_0000453 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000454 (affyImGUI)
 
@@ -4230,6 +4302,7 @@ AnnotationAssertion(rdfs:comment obo:SWO_0000454 "Removed the links to specified
 AnnotationAssertion(rdfs:label obo:SWO_0000454 "affyImGUI")
 SubClassOf(obo:SWO_0000454 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000454 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
+SubClassOf(obo:SWO_0000454 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000455 (affyPLM)
 
@@ -4252,6 +4325,7 @@ SubClassOf(obo:SWO_0000456 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415)
 SubClassOf(obo:SWO_0000456 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000005))
 SubClassOf(obo:SWO_0000456 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000010))
 SubClassOf(obo:SWO_0000456 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000015))
+SubClassOf(obo:SWO_0000456 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000457 (affyQCReport)
 
@@ -4263,6 +4337,7 @@ SubClassOf(obo:SWO_0000457 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000457 ObjectSomeValuesFrom(obo:SWO_0000087 obo:SWO_3000015))
 SubClassOf(obo:SWO_0000457 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
 SubClassOf(obo:SWO_0000457 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000018))
+SubClassOf(obo:SWO_0000457 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000458 (affyTiling)
 
@@ -4275,6 +4350,7 @@ SubClassOf(obo:SWO_0000458 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_0000340)
 SubClassOf(obo:SWO_0000458 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
 SubClassOf(obo:SWO_0000458 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000010))
 SubClassOf(obo:SWO_0000458 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000015))
+SubClassOf(obo:SWO_0000458 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000459 (affycoretools)
 
@@ -4297,6 +4373,7 @@ AnnotationAssertion(rdfs:label obo:SWO_0000460 "affyio")
 SubClassOf(obo:SWO_0000460 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000460 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
 SubClassOf(obo:SWO_0000460 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_0000648))
+SubClassOf(obo:SWO_0000460 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000461 (affypdnn)
 
@@ -4307,6 +4384,7 @@ AnnotationAssertion(rdfs:label obo:SWO_0000461 "affypdnn")
 SubClassOf(obo:SWO_0000461 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000461 ObjectSomeValuesFrom(obo:SWO_0000086 obo:SWO_0000409))
 SubClassOf(obo:SWO_0000461 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
+SubClassOf(obo:SWO_0000461 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000463 (altcdfenvs)
 
@@ -4317,6 +4395,7 @@ AnnotationAssertion(terms:creator obo:SWO_0000463 "Nandini Badarinarayan")
 AnnotationAssertion(rdfs:label obo:SWO_0000463 "altcdfenvs")
 SubClassOf(obo:SWO_0000463 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000463 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
+SubClassOf(obo:SWO_0000463 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000465 (annaffy)
 
@@ -4326,6 +4405,7 @@ AnnotationAssertion(terms:creator obo:SWO_0000465 "Nandini Badarinarayan")
 AnnotationAssertion(rdfs:label obo:SWO_0000465 "annaffy")
 SubClassOf(obo:SWO_0000465 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000465 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
+SubClassOf(obo:SWO_0000465 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000466 (annotate)
 
@@ -4346,6 +4426,7 @@ SubClassOf(obo:SWO_0000468 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000468 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
 SubClassOf(obo:SWO_0000468 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_0000467))
 SubClassOf(obo:SWO_0000468 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_0000553))
+SubClassOf(obo:SWO_0000468 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000469 (Annotation data packages)
 
@@ -4373,6 +4454,7 @@ SubClassOf(obo:SWO_0000471 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415)
 SubClassOf(obo:SWO_0000471 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000005))
 SubClassOf(obo:SWO_0000471 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000010))
 SubClassOf(obo:SWO_0000471 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000015))
+SubClassOf(obo:SWO_0000471 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000472 (arrayMvout)
 
@@ -4382,6 +4464,7 @@ AnnotationAssertion(terms:creator obo:SWO_0000472 "Nandini Badarinarayan")
 AnnotationAssertion(rdfs:label obo:SWO_0000472 "arrayMvout")
 SubClassOf(obo:SWO_0000472 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000472 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
+SubClassOf(obo:SWO_0000472 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000473 (arrayQuality)
 
@@ -4400,6 +4483,7 @@ AnnotationAssertion(terms:creator obo:SWO_0000474 "Nandini Badarinarayan")
 AnnotationAssertion(rdfs:label obo:SWO_0000474 "arrayQualityMetrics")
 SubClassOf(obo:SWO_0000474 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000474 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
+SubClassOf(obo:SWO_0000474 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000475 (arrayWoRx 2.0)
 
@@ -4455,6 +4539,7 @@ SubClassOf(obo:SWO_0000481 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000481 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_1100041))
 SubClassOf(obo:SWO_0000481 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
 SubClassOf(obo:SWO_0000481 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000018))
+SubClassOf(obo:SWO_0000481 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000482 (bgafun)
 
@@ -4464,6 +4549,7 @@ AnnotationAssertion(terms:creator obo:SWO_0000482 "Nandini Badarinarayan")
 AnnotationAssertion(rdfs:label obo:SWO_0000482 "bgafun")
 SubClassOf(obo:SWO_0000482 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000482 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
+SubClassOf(obo:SWO_0000482 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000483 (bgx)
 
@@ -4473,6 +4559,7 @@ AnnotationAssertion(terms:creator obo:SWO_0000483 "Nandini Badarinarayan")
 AnnotationAssertion(rdfs:label obo:SWO_0000483 "bgx")
 SubClassOf(obo:SWO_0000483 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000483 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
+SubClassOf(obo:SWO_0000483 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000484 (Bitmap object)
 
@@ -4490,6 +4577,7 @@ SubClassOf(obo:SWO_0000485 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_0000250)
 SubClassOf(obo:SWO_0000485 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_0000281))
 SubClassOf(obo:SWO_0000485 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
 SubClassOf(obo:SWO_0000485 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_1100074))
+SubClassOf(obo:SWO_0000485 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000486 (biocDatasets)
 
@@ -4526,6 +4614,7 @@ AnnotationAssertion(terms:creator obo:SWO_0000489 "Nandini Badarinarayan")
 AnnotationAssertion(rdfs:label obo:SWO_0000489 "biomaRT")
 SubClassOf(obo:SWO_0000489 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000489 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
+SubClassOf(obo:SWO_0000489 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000490 (Bootstrap)
 
@@ -4581,6 +4670,7 @@ SubClassOf(obo:SWO_0000496 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000496 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_0000278))
 SubClassOf(obo:SWO_0000496 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
 SubClassOf(obo:SWO_0000496 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000015))
+SubClassOf(obo:SWO_0000496 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000497 (chamber slide format)
 
@@ -4632,6 +4722,7 @@ AnnotationAssertion(terms:creator obo:SWO_0000504 "Nandini Badarinarayan")
 AnnotationAssertion(rdfs:label obo:SWO_0000504 "convert")
 SubClassOf(obo:SWO_0000504 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000504 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
+SubClassOf(obo:SWO_0000504 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000505 (copa)
 
@@ -4645,6 +4736,7 @@ SubClassOf(obo:SWO_0000505 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_1100102)
 SubClassOf(obo:SWO_0000505 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
 SubClassOf(obo:SWO_0000505 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000017))
 SubClassOf(obo:SWO_0000505 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000018))
+SubClassOf(obo:SWO_0000505 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000506 (cosmo)
 
@@ -4656,6 +4748,7 @@ SubClassOf(obo:SWO_0000506 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000506 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_1100077))
 SubClassOf(obo:SWO_0000506 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
 SubClassOf(obo:SWO_0000506 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_0000553))
+SubClassOf(obo:SWO_0000506 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000507 (cosmoGUI)
 
@@ -4667,6 +4760,7 @@ SubClassOf(obo:SWO_0000507 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000507 ObjectSomeValuesFrom(obo:BFO_0000051 obo:SWO_0000506))
 SubClassOf(obo:SWO_0000507 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
 SubClassOf(obo:SWO_0000507 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_0000553))
+SubClassOf(obo:SWO_0000507 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000508 (covdesc file)
 
@@ -4683,6 +4777,7 @@ SubClassOf(obo:SWO_0000510 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000510 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_1100058))
 SubClassOf(obo:SWO_0000510 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
 SubClassOf(obo:SWO_0000510 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000015))
+SubClassOf(obo:SWO_0000510 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000512 (ctc)
 
@@ -4693,6 +4788,7 @@ AnnotationAssertion(rdfs:label obo:SWO_0000512 "ctc")
 SubClassOf(obo:SWO_0000512 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000512 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_0000573))
 SubClassOf(obo:SWO_0000512 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
+SubClassOf(obo:SWO_0000512 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000513 (dChip)
 
@@ -4713,6 +4809,7 @@ SubClassOf(obo:SWO_0000514 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_0000531)
 SubClassOf(obo:SWO_0000514 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_1100102))
 SubClassOf(obo:SWO_0000514 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
 SubClassOf(obo:SWO_0000514 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000018))
+SubClassOf(obo:SWO_0000514 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000516 (.data)
 
@@ -4776,6 +4873,7 @@ SubClassOf(obo:SWO_0000523 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415)
 SubClassOf(obo:SWO_0000523 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000005))
 SubClassOf(obo:SWO_0000523 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000010))
 SubClassOf(obo:SWO_0000523 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000015))
+SubClassOf(obo:SWO_0000523 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000524 (Dynamic programming algorithm)
 
@@ -4791,6 +4889,7 @@ AnnotationAssertion(rdfs:label obo:SWO_0000525 "ecolitk")
 SubClassOf(obo:SWO_0000525 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000525 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
 SubClassOf(obo:SWO_0000525 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000017))
+SubClassOf(obo:SWO_0000525 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000526 (edd)
 
@@ -4802,6 +4901,7 @@ SubClassOf(obo:SWO_0000526 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000526 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
 SubClassOf(obo:SWO_0000526 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000017))
 SubClassOf(obo:SWO_0000526 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000018))
+SubClassOf(obo:SWO_0000526 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000527 (edgeR)
 
@@ -4826,6 +4926,7 @@ SubClassOf(obo:SWO_0000528 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_0000340)
 SubClassOf(obo:SWO_0000528 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_1100102))
 SubClassOf(obo:SWO_0000528 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
 SubClassOf(obo:SWO_0000528 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000018))
+SubClassOf(obo:SWO_0000528 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000529 (explorase)
 
@@ -4863,6 +4964,7 @@ SubClassOf(obo:SWO_0000532 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_0000595)
 SubClassOf(obo:SWO_0000532 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_1100011))
 SubClassOf(obo:SWO_0000532 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_1100102))
 SubClassOf(obo:SWO_0000532 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
+SubClassOf(obo:SWO_0000532 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000533 (fbat)
 
@@ -4874,6 +4976,7 @@ SubClassOf(obo:SWO_0000533 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000533 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_0000221))
 SubClassOf(obo:SWO_0000533 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_0000277))
 SubClassOf(obo:SWO_0000533 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
+SubClassOf(obo:SWO_0000533 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000534 (fdrame)
 
@@ -4886,6 +4989,7 @@ SubClassOf(obo:SWO_0000534 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_1100011)
 SubClassOf(obo:SWO_0000534 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_1100102))
 SubClassOf(obo:SWO_0000534 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
 SubClassOf(obo:SWO_0000534 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_0000553))
+SubClassOf(obo:SWO_0000534 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000536 (flagme)
 
@@ -4898,6 +5002,7 @@ SubClassOf(obo:SWO_0000536 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_0000524)
 SubClassOf(obo:SWO_0000536 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_1100009))
 SubClassOf(obo:SWO_0000536 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
 SubClassOf(obo:SWO_0000536 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000015))
+SubClassOf(obo:SWO_0000536 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000537 (flowClust)
 
@@ -4910,6 +5015,7 @@ SubClassOf(obo:SWO_0000537 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_0000629)
 SubClassOf(obo:SWO_0000537 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_1100041))
 SubClassOf(obo:SWO_0000537 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_1100096))
 SubClassOf(obo:SWO_0000537 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
+SubClassOf(obo:SWO_0000537 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000538 (flowCore)
 
@@ -4919,6 +5025,7 @@ AnnotationAssertion(terms:creator obo:SWO_0000538 "Nandini Badarinarayan")
 AnnotationAssertion(rdfs:label obo:SWO_0000538 "flowCore")
 SubClassOf(obo:SWO_0000538 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000538 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
+SubClassOf(obo:SWO_0000538 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000539 (flowFlowJo)
 
@@ -4930,6 +5037,7 @@ SubClassOf(obo:SWO_0000539 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000539 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
 SubClassOf(obo:SWO_0000539 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_0000648))
 SubClassOf(obo:SWO_0000539 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000017))
+SubClassOf(obo:SWO_0000539 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000540 (flowQ)
 
@@ -4939,6 +5047,7 @@ AnnotationAssertion(terms:creator obo:SWO_0000540 "Nandini Badarinarayan")
 AnnotationAssertion(rdfs:label obo:SWO_0000540 "flowQ")
 SubClassOf(obo:SWO_0000540 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000540 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
+SubClassOf(obo:SWO_0000540 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000541 (flowStats)
 
@@ -4949,6 +5058,7 @@ AnnotationAssertion(rdfs:label obo:SWO_0000541 "flowStats")
 SubClassOf(obo:SWO_0000541 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000541 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
 SubClassOf(obo:SWO_0000541 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000015))
+SubClassOf(obo:SWO_0000541 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000542 (flowUtils)
 
@@ -4959,6 +5069,7 @@ AnnotationAssertion(rdfs:label obo:SWO_0000542 "flowUtils")
 SubClassOf(obo:SWO_0000542 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000542 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
 SubClassOf(obo:SWO_0000542 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_0000648))
+SubClassOf(obo:SWO_0000542 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000543 (flowViz)
 
@@ -4968,6 +5079,7 @@ AnnotationAssertion(terms:creator obo:SWO_0000543 "Nandini Badarinarayan")
 AnnotationAssertion(rdfs:label obo:SWO_0000543 "flowViz")
 SubClassOf(obo:SWO_0000543 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000543 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
+SubClassOf(obo:SWO_0000543 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000544 (gaga)
 
@@ -4981,6 +5093,7 @@ SubClassOf(obo:SWO_0000544 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_1100102)
 SubClassOf(obo:SWO_0000544 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
 SubClassOf(obo:SWO_0000544 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000017))
 SubClassOf(obo:SWO_0000544 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000018))
+SubClassOf(obo:SWO_0000544 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000545 (gaggle)
 
@@ -5010,6 +5123,7 @@ SubClassOf(obo:SWO_0000547 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_0000340)
 SubClassOf(obo:SWO_0000547 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
 SubClassOf(obo:SWO_0000547 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000010))
 SubClassOf(obo:SWO_0000547 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000015))
+SubClassOf(obo:SWO_0000547 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000548 (gct)
 
@@ -5039,6 +5153,7 @@ AnnotationAssertion(rdfs:label obo:SWO_0000550 "gene2pathway")
 SubClassOf(obo:SWO_0000550 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000550 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_0000573))
 SubClassOf(obo:SWO_0000550 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
+SubClassOf(obo:SWO_0000550 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000551 (geneRecommender)
 
@@ -5051,6 +5166,7 @@ SubClassOf(obo:SWO_0000551 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_0000169)
 SubClassOf(obo:SWO_0000551 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
 SubClassOf(obo:SWO_0000551 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000015))
 SubClassOf(obo:SWO_0000551 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000018))
+SubClassOf(obo:SWO_0000551 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000552 (Gene array analysis algorithm)
 
@@ -5072,6 +5188,7 @@ SubClassOf(obo:SWO_0000555 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000555 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_0000589))
 SubClassOf(obo:SWO_0000555 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
 SubClassOf(obo:SWO_0000555 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000018))
+SubClassOf(obo:SWO_0000555 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000556 (genemeta)
 
@@ -5102,6 +5219,7 @@ AnnotationAssertion(rdfs:label obo:SWO_0000558 "genomeIntervals")
 SubClassOf(obo:SWO_0000558 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000558 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
 SubClassOf(obo:SWO_0000558 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000017))
+SubClassOf(obo:SWO_0000558 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000560 (Global test)
 
@@ -5119,6 +5237,7 @@ SubClassOf(obo:SWO_0000561 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000561 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_0000560))
 SubClassOf(obo:SWO_0000561 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
 SubClassOf(obo:SWO_0000561 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000017))
+SubClassOf(obo:SWO_0000561 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000562 (gmt format)
 
@@ -5147,6 +5266,7 @@ AnnotationAssertion(rdfs:label obo:SWO_0000564 "goTools")
 SubClassOf(obo:SWO_0000564 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000564 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
 SubClassOf(obo:SWO_0000564 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_0000502))
+SubClassOf(obo:SWO_0000564 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000565 (gpls)
 
@@ -5157,6 +5277,7 @@ AnnotationAssertion(rdfs:label obo:SWO_0000565 "gpls")
 SubClassOf(obo:SWO_0000565 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000565 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_0000229))
 SubClassOf(obo:SWO_0000565 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
+SubClassOf(obo:SWO_0000565 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000566 (gpr format)
 
@@ -5175,6 +5296,7 @@ SubClassOf(obo:SWO_0000567 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_0000334)
 SubClassOf(obo:SWO_0000567 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
 SubClassOf(obo:SWO_0000567 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_1100074))
 SubClassOf(obo:SWO_0000567 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000017))
+SubClassOf(obo:SWO_0000567 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000569 (gtr)
 
@@ -5197,6 +5319,7 @@ SubClassOf(obo:SWO_0000572 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_0000212)
 SubClassOf(obo:SWO_0000572 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
 SubClassOf(obo:SWO_0000572 ObjectSomeValuesFrom(obo:SWO_0040005 obo:OBI_0200111))
 SubClassOf(obo:SWO_0000572 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000015))
+SubClassOf(obo:SWO_0000572 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000573 (Hierarchical clustering)
 
@@ -5238,6 +5361,7 @@ AnnotationAssertion(rdfs:label obo:SWO_0000577 "hypergraph")
 SubClassOf(obo:SWO_0000577 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000577 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_0000587))
 SubClassOf(obo:SWO_0000577 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
+SubClassOf(obo:SWO_0000577 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000578 (Icens)
 
@@ -5258,6 +5382,7 @@ AnnotationAssertion(terms:creator obo:SWO_0000579 "Nandini Badarinarayan")
 AnnotationAssertion(rdfs:label obo:SWO_0000579 "idiogram")
 SubClassOf(obo:SWO_0000579 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000579 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
+SubClassOf(obo:SWO_0000579 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000581 (impute)
 
@@ -5288,6 +5413,7 @@ AnnotationAssertion(rdfs:label obo:SWO_0000583 "iterativeBMAsurv")
 SubClassOf(obo:SWO_0000583 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000583 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_1100033))
 SubClassOf(obo:SWO_0000583 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
+SubClassOf(obo:SWO_0000583 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000584 (Iterative local regression and model selection)
 
@@ -5317,6 +5443,7 @@ AnnotationAssertion(terms:creator obo:SWO_0000590 "Nandini Badarinarayan")
 AnnotationAssertion(rdfs:label obo:SWO_0000590 "keggorth")
 SubClassOf(obo:SWO_0000590 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000590 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
+SubClassOf(obo:SWO_0000590 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000591 (lapmix)
 
@@ -5329,6 +5456,7 @@ SubClassOf(obo:SWO_0000591 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000591 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_0000262))
 SubClassOf(obo:SWO_0000591 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
 SubClassOf(obo:SWO_0000591 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000018))
+SubClassOf(obo:SWO_0000591 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000592 (Likelihood method)
 
@@ -5344,6 +5472,8 @@ AnnotationAssertion(rdfs:label obo:SWO_0000593 "limma")
 SubClassOf(obo:SWO_0000593 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000593 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_0000595))
 SubClassOf(obo:SWO_0000593 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
+SubClassOf(obo:SWO_0000593 ObjectHasValue(obo:SWO_0000394 obo:SWO_0000443))
+SubClassOf(obo:SWO_0000593 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000594 (limmaGUI)
 
@@ -5354,6 +5484,7 @@ AnnotationAssertion(rdfs:label obo:SWO_0000594 "limmaGUI")
 SubClassOf(obo:SWO_0000594 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000594 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_0000595))
 SubClassOf(obo:SWO_0000594 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
+SubClassOf(obo:SWO_0000594 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000595 (Linear modelling)
 
@@ -5384,6 +5515,7 @@ AnnotationAssertion(rdfs:label obo:SWO_0000599 "logicFS")
 SubClassOf(obo:SWO_0000599 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000599 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_0000265))
 SubClassOf(obo:SWO_0000599 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
+SubClassOf(obo:SWO_0000599 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000600 (logicFS dataset)
 
@@ -5401,6 +5533,7 @@ SubClassOf(obo:SWO_0000601 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_0000602)
 SubClassOf(obo:SWO_0000601 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_0000715))
 SubClassOf(obo:SWO_0000601 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
 SubClassOf(obo:SWO_0000601 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000018))
+SubClassOf(obo:SWO_0000601 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000602 (Logit-t algorithm)
 
@@ -5416,6 +5549,7 @@ AnnotationAssertion(rdfs:label obo:SWO_0000603 "lumi")
 SubClassOf(obo:SWO_0000603 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000603 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_0000441))
 SubClassOf(obo:SWO_0000603 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
+SubClassOf(obo:SWO_0000603 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000604 (maCorrPlot)
 
@@ -5428,6 +5562,7 @@ SubClassOf(obo:SWO_0000604 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415)
 SubClassOf(obo:SWO_0000604 ObjectSomeValuesFrom(obo:SWO_0040005 obo:OBI_0200111))
 SubClassOf(obo:SWO_0000604 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000011))
 SubClassOf(obo:SWO_0000604 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000015))
+SubClassOf(obo:SWO_0000604 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000605 (maDB)
 
@@ -5439,6 +5574,7 @@ SubClassOf(obo:SWO_0000605 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000605 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
 SubClassOf(obo:SWO_0000605 ObjectSomeValuesFrom(obo:SWO_0040005 obo:OBI_0200111))
 SubClassOf(obo:SWO_0000605 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000018))
+SubClassOf(obo:SWO_0000605 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000606 (maSigPro)
 
@@ -5514,6 +5650,7 @@ AnnotationAssertion(terms:creator obo:SWO_0000611 "Nandini Badarinarayan")
 AnnotationAssertion(rdfs:label obo:SWO_0000611 "makePlatformDesign")
 SubClassOf(obo:SWO_0000611 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000611 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
+SubClassOf(obo:SWO_0000611 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000612 (makecdfenv)
 
@@ -5523,6 +5660,7 @@ AnnotationAssertion(terms:creator obo:SWO_0000612 "Nandini Badarinarayan")
 AnnotationAssertion(rdfs:label obo:SWO_0000612 "makecdfenv")
 SubClassOf(obo:SWO_0000612 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000612 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
+SubClassOf(obo:SWO_0000612 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000613 (marray)
 
@@ -5534,6 +5672,7 @@ SubClassOf(obo:SWO_0000613 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000613 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_0000595))
 SubClassOf(obo:SWO_0000613 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
 SubClassOf(obo:SWO_0000613 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000015))
+SubClassOf(obo:SWO_0000613 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000614 (MAS5)
 
@@ -5553,6 +5692,7 @@ AnnotationAssertion(terms:creator obo:SWO_0000616 "Nandini Badarinarayan")
 AnnotationAssertion(rdfs:label obo:SWO_0000616 "matchprobes")
 SubClassOf(obo:SWO_0000616 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000616 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
+SubClassOf(obo:SWO_0000616 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000617 (mdqc)
 
@@ -5579,6 +5719,7 @@ AnnotationAssertion(rdfs:label obo:SWO_0000619 "metaArray")
 SubClassOf(obo:SWO_0000619 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000619 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_0000277))
 SubClassOf(obo:SWO_0000619 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
+SubClassOf(obo:SWO_0000619 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000620 (Meta data)
 
@@ -5594,6 +5735,7 @@ AnnotationAssertion(rdfs:label obo:SWO_0000621 "metahdep")
 SubClassOf(obo:SWO_0000621 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000621 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_1100041))
 SubClassOf(obo:SWO_0000621 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
+SubClassOf(obo:SWO_0000621 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000622 (miRNApath)
 
@@ -5605,6 +5747,7 @@ SubClassOf(obo:SWO_0000622 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000622 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_0000576))
 SubClassOf(obo:SWO_0000622 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
 SubClassOf(obo:SWO_0000622 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_0000553))
+SubClassOf(obo:SWO_0000622 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000623 (microRNA)
 
@@ -5615,6 +5758,7 @@ AnnotationAssertion(terms:creator obo:SWO_0000623 "Nandini Badarinarayan")
 AnnotationAssertion(rdfs:label obo:SWO_0000623 "microRNA")
 SubClassOf(obo:SWO_0000623 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000623 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
+SubClassOf(obo:SWO_0000623 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000625 (minet)
 
@@ -5660,6 +5804,7 @@ SubClassOf(obo:SWO_0000630 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000630 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_0000628))
 SubClassOf(obo:SWO_0000630 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
 SubClassOf(obo:SWO_0000630 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000018))
+SubClassOf(obo:SWO_0000630 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000631 (Negative binomial distribution)
 
@@ -5694,6 +5839,7 @@ SubClassOf(obo:SWO_0000635 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000635 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_0000633))
 SubClassOf(obo:SWO_0000635 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
 SubClassOf(obo:SWO_0000635 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000015))
+SubClassOf(obo:SWO_0000635 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000636 (nudge)
 
@@ -5705,6 +5851,7 @@ SubClassOf(obo:SWO_0000636 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000636 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_1100096))
 SubClassOf(obo:SWO_0000636 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
 SubClassOf(obo:SWO_0000636 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000018))
+SubClassOf(obo:SWO_0000636 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000637 (occugene)
 
@@ -5715,6 +5862,7 @@ AnnotationAssertion(rdfs:label obo:SWO_0000637 "occugene")
 SubClassOf(obo:SWO_0000637 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000637 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_0000277))
 SubClassOf(obo:SWO_0000637 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
+SubClassOf(obo:SWO_0000637 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000638 (oligo)
 
@@ -5726,6 +5874,7 @@ SubClassOf(obo:SWO_0000638 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000638 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_0000386))
 SubClassOf(obo:SWO_0000638 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_1100058))
 SubClassOf(obo:SWO_0000638 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
+SubClassOf(obo:SWO_0000638 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000639 (oligoClasses)
 
@@ -5759,6 +5908,7 @@ SubClassOf(obo:SWO_0000641 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000015)
 SubClassOf(obo:SWO_0000641 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000016))
 SubClassOf(obo:SWO_0000641 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000017))
 SubClassOf(obo:SWO_0000641 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000018))
+SubClassOf(obo:SWO_0000641 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000642 (ontoTools)
 
@@ -5768,6 +5918,7 @@ AnnotationAssertion(terms:creator obo:SWO_0000642 "Nandini Badarinarayan")
 AnnotationAssertion(rdfs:label obo:SWO_0000642 "ontoTools")
 SubClassOf(obo:SWO_0000642 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000642 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
+SubClassOf(obo:SWO_0000642 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000644 (pair file)
 
@@ -5784,6 +5935,7 @@ SubClassOf(obo:SWO_0000645 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000645 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_1100011))
 SubClassOf(obo:SWO_0000645 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
 SubClassOf(obo:SWO_0000645 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000017))
+SubClassOf(obo:SWO_0000645 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000646 (panp)
 
@@ -5796,6 +5948,7 @@ SubClassOf(obo:SWO_0000646 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_0000313)
 SubClassOf(obo:SWO_0000646 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
 SubClassOf(obo:SWO_0000646 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_0000553))
 SubClassOf(obo:SWO_0000646 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000017))
+SubClassOf(obo:SWO_0000646 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000647 (parody)
 
@@ -5805,6 +5958,7 @@ AnnotationAssertion(terms:creator obo:SWO_0000647 "Nandini Badarinarayan")
 AnnotationAssertion(rdfs:label obo:SWO_0000647 "parody")
 SubClassOf(obo:SWO_0000647 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000647 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
+SubClassOf(obo:SWO_0000647 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000649 (pathRender)
 
@@ -5831,6 +5985,7 @@ SubClassOf(obo:SWO_0000650 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_1100096)
 SubClassOf(obo:SWO_0000650 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
 SubClassOf(obo:SWO_0000650 ObjectSomeValuesFrom(obo:SWO_0040005 obo:OBI_0200111))
 SubClassOf(obo:SWO_0000650 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000013))
+SubClassOf(obo:SWO_0000650 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000651 (pcot2)
 
@@ -5841,6 +5996,7 @@ AnnotationAssertion(rdfs:label obo:SWO_0000651 "pcot2")
 SubClassOf(obo:SWO_0000651 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000651 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_1100102))
 SubClassOf(obo:SWO_0000651 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
+SubClassOf(obo:SWO_0000651 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000653 (pdInfoBuilder)
 
@@ -5851,6 +6007,7 @@ AnnotationAssertion(rdfs:label obo:SWO_0000653 "pdInfoBuilder")
 SubClassOf(obo:SWO_0000653 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000653 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
 SubClassOf(obo:SWO_0000653 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_0000467))
+SubClassOf(obo:SWO_0000653 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000654 (pdmclass)
 
@@ -5862,6 +6019,7 @@ SubClassOf(obo:SWO_0000654 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000654 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_0000339))
 SubClassOf(obo:SWO_0000654 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
 SubClassOf(obo:SWO_0000654 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000017))
+SubClassOf(obo:SWO_0000654 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000655 (pedigree data file)
 
@@ -5877,6 +6035,7 @@ AnnotationAssertion(rdfs:label obo:SWO_0000656 "pgUtils")
 SubClassOf(obo:SWO_0000656 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000656 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
 SubClassOf(obo:SWO_0000656 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_0000509))
+SubClassOf(obo:SWO_0000656 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000657 (pickgene)
 
@@ -5891,6 +6050,7 @@ SubClassOf(obo:SWO_0000657 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415)
 SubClassOf(obo:SWO_0000657 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000011))
 SubClassOf(obo:SWO_0000657 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000017))
 SubClassOf(obo:SWO_0000657 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000018))
+SubClassOf(obo:SWO_0000657 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000658 (pkgDepTools)
 
@@ -5900,6 +6060,7 @@ AnnotationAssertion(terms:creator obo:SWO_0000658 "Nandini Badarinarayan")
 AnnotationAssertion(rdfs:label obo:SWO_0000658 "pkgDepTools")
 SubClassOf(obo:SWO_0000658 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000658 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
+SubClassOf(obo:SWO_0000658 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000659 (plgem)
 
@@ -5912,6 +6073,7 @@ SubClassOf(obo:SWO_0000659 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_0000326)
 SubClassOf(obo:SWO_0000659 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
 SubClassOf(obo:SWO_0000659 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000017))
 SubClassOf(obo:SWO_0000659 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000018))
+SubClassOf(obo:SWO_0000659 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000660 (plier)
 
@@ -5941,6 +6103,7 @@ SubClassOf(obo:SWO_0000662 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415)
 SubClassOf(obo:SWO_0000662 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000011))
 SubClassOf(obo:SWO_0000662 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000015))
 SubClassOf(obo:SWO_0000662 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000018))
+SubClassOf(obo:SWO_0000662 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000664 (Position weight matrix (PWM ))
 
@@ -5955,6 +6118,7 @@ AnnotationAssertion(terms:creator obo:SWO_0000665 "Nandini Badarinarayan")
 AnnotationAssertion(rdfs:label obo:SWO_0000665 "ppiStats")
 SubClassOf(obo:SWO_0000665 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000665 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
+SubClassOf(obo:SWO_0000665 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000666 (prada)
 
@@ -5965,6 +6129,7 @@ AnnotationAssertion(rdfs:label obo:SWO_0000666 "prada")
 SubClassOf(obo:SWO_0000666 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000666 ObjectSomeValuesFrom(obo:SWO_0000086 obo:SWO_3000062))
 SubClassOf(obo:SWO_0000666 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
+SubClassOf(obo:SWO_0000666 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000667 (preprocessCore)
 
@@ -5975,6 +6140,7 @@ AnnotationAssertion(rdfs:label obo:SWO_0000667 "preprocessCore")
 SubClassOf(obo:SWO_0000667 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000667 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_0000318))
 SubClassOf(obo:SWO_0000667 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
+SubClassOf(obo:SWO_0000667 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000669 (puma)
 
@@ -5988,6 +6154,7 @@ SubClassOf(obo:SWO_0000669 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_0000340)
 SubClassOf(obo:SWO_0000669 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
 SubClassOf(obo:SWO_0000669 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000015))
 SubClassOf(obo:SWO_0000669 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000018))
+SubClassOf(obo:SWO_0000669 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000670 (qPCR data)
 
@@ -6017,6 +6184,7 @@ SubClassOf(obo:SWO_0000672 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_0000315)
 SubClassOf(obo:SWO_0000672 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_0000478))
 SubClassOf(obo:SWO_0000672 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
 SubClassOf(obo:SWO_0000672 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000017))
+SubClassOf(obo:SWO_0000672 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000673 (Quantile normalization)
 
@@ -6070,6 +6238,7 @@ SubClassOf(obo:SWO_0000678 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415)
 SubClassOf(obo:SWO_0000678 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_0000553))
 SubClassOf(obo:SWO_0000678 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_0000648))
 SubClassOf(obo:SWO_0000678 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000015))
+SubClassOf(obo:SWO_0000678 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000679 (rama)
 
@@ -6083,6 +6252,7 @@ SubClassOf(obo:SWO_0000679 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_1100041)
 SubClassOf(obo:SWO_0000679 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
 SubClassOf(obo:SWO_0000679 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000017))
 SubClassOf(obo:SWO_0000679 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000018))
+SubClassOf(obo:SWO_0000679 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000680 (Rank-invariant set normalization)
 
@@ -6108,6 +6278,7 @@ AnnotationAssertion(rdfs:label obo:SWO_0000683 "rbsurv")
 SubClassOf(obo:SWO_0000683 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000683 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_0000364))
 SubClassOf(obo:SWO_0000683 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
+SubClassOf(obo:SWO_0000683 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000684 (rda)
 
@@ -6131,6 +6302,7 @@ AnnotationAssertion(terms:creator obo:SWO_0000686 "Nandini Badarinarayan")
 AnnotationAssertion(rdfs:label obo:SWO_0000686 "rflowcyt")
 SubClassOf(obo:SWO_0000686 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000686 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
+SubClassOf(obo:SWO_0000686 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000687 (.rma format)
 
@@ -6147,6 +6319,7 @@ SubClassOf(obo:SWO_0000688 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000688 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
 SubClassOf(obo:SWO_0000688 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_0000648))
 SubClassOf(obo:SWO_0000688 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000013))
+SubClassOf(obo:SWO_0000688 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000689 (rtracklayer)
 
@@ -6157,6 +6330,7 @@ AnnotationAssertion(rdfs:label obo:SWO_0000689 "rtracklayer")
 SubClassOf(obo:SWO_0000689 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000689 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
 SubClassOf(obo:SWO_0000689 ObjectSomeValuesFrom(obo:SWO_0040005 obo:OBI_0200111))
+SubClassOf(obo:SWO_0000689 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000690 (safe)
 
@@ -6170,6 +6344,7 @@ SubClassOf(obo:SWO_0000690 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_0000560)
 SubClassOf(obo:SWO_0000690 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_0000715))
 SubClassOf(obo:SWO_0000690 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_1100011))
 SubClassOf(obo:SWO_0000690 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
+SubClassOf(obo:SWO_0000690 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000691 (sagenhaft)
 
@@ -6182,6 +6357,7 @@ SubClassOf(obo:SWO_0000691 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_0000372)
 SubClassOf(obo:SWO_0000691 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
 SubClassOf(obo:SWO_0000691 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000017))
 SubClassOf(obo:SWO_0000691 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000018))
+SubClassOf(obo:SWO_0000691 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000692 (seqLogo)
 
@@ -6192,6 +6368,7 @@ AnnotationAssertion(rdfs:label obo:SWO_0000692 "seqLogo")
 SubClassOf(obo:SWO_0000692 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000692 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_0000664))
 SubClassOf(obo:SWO_0000692 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
+SubClassOf(obo:SWO_0000692 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000693 (sigPathway)
 
@@ -6233,6 +6410,7 @@ SubClassOf(obo:SWO_0000696 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415)
 SubClassOf(obo:SWO_0000696 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000011))
 SubClassOf(obo:SWO_0000696 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000015))
 SubClassOf(obo:SWO_0000696 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000017))
+SubClassOf(obo:SWO_0000696 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000697 (simulatorAPMS)
 
@@ -6256,6 +6434,7 @@ SubClassOf(obo:SWO_0000698 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415)
 SubClassOf(obo:SWO_0000698 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000011))
 SubClassOf(obo:SWO_0000698 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000015))
 SubClassOf(obo:SWO_0000698 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000018))
+SubClassOf(obo:SWO_0000698 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000699 (xmapbridge)
 
@@ -6265,6 +6444,7 @@ AnnotationAssertion(terms:creator obo:SWO_0000699 "Nandini Badarinarayan")
 AnnotationAssertion(rdfs:label obo:SWO_0000699 "xmapbridge")
 SubClassOf(obo:SWO_0000699 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000699 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
+SubClassOf(obo:SWO_0000699 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000700 (snapCGH)
 
@@ -6277,6 +6457,7 @@ SubClassOf(obo:SWO_0000700 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_0000217)
 SubClassOf(obo:SWO_0000700 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
 SubClassOf(obo:SWO_0000700 ObjectSomeValuesFrom(obo:SWO_0040005 obo:OBI_0200111))
 SubClassOf(obo:SWO_0000700 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000010))
+SubClassOf(obo:SWO_0000700 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000701 (snpMatrix)
 
@@ -6289,6 +6470,7 @@ SubClassOf(obo:SWO_0000701 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_1100072)
 SubClassOf(obo:SWO_0000701 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
 SubClassOf(obo:SWO_0000701 ObjectSomeValuesFrom(obo:SWO_0040005 obo:OBI_0200111))
 SubClassOf(obo:SWO_0000701 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000017))
+SubClassOf(obo:SWO_0000701 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000703 (spikeLI)
 
@@ -6321,6 +6503,7 @@ AnnotationAssertion(terms:creator obo:SWO_0000705 "Nandini Badarinarayan")
 AnnotationAssertion(rdfs:label obo:SWO_0000705 "splicegear")
 SubClassOf(obo:SWO_0000705 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000705 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
+SubClassOf(obo:SWO_0000705 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000706 (splots)
 
@@ -6331,6 +6514,7 @@ AnnotationAssertion(rdfs:label obo:SWO_0000706 "splots")
 SubClassOf(obo:SWO_0000706 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000706 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
 SubClassOf(obo:SWO_0000706 ObjectSomeValuesFrom(obo:SWO_0040005 obo:OBI_0200111))
+SubClassOf(obo:SWO_0000706 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000707 (spotSegmentation)
 
@@ -6342,6 +6526,7 @@ SubClassOf(obo:SWO_0000707 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000707 ObjectSomeValuesFrom(obo:SWO_0000740 <http://www.ontodm.com/OntoDM-core/OntoDM_000072>))
 SubClassOf(obo:SWO_0000707 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
 SubClassOf(obo:SWO_0000707 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000011))
+SubClassOf(obo:SWO_0000707 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000708 (sproc)
 
@@ -6362,6 +6547,7 @@ AnnotationAssertion(rdfs:label obo:SWO_0000710 "sscore")
 SubClassOf(obo:SWO_0000710 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000710 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_0000371))
 SubClassOf(obo:SWO_0000710 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
+SubClassOf(obo:SWO_0000710 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000711 (ssize)
 
@@ -6373,6 +6559,7 @@ SubClassOf(obo:SWO_0000711 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000711 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_0000340))
 SubClassOf(obo:SWO_0000711 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
 SubClassOf(obo:SWO_0000711 ObjectSomeValuesFrom(obo:SWO_0040005 obo:OBI_0200111))
+SubClassOf(obo:SWO_0000711 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000712 (stam)
 
@@ -6418,6 +6605,7 @@ SubClassOf(obo:SWO_0000716 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415)
 SubClassOf(obo:SWO_0000716 ObjectSomeValuesFrom(obo:SWO_0040005 obo:OBI_0200111))
 SubClassOf(obo:SWO_0000716 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000011))
 SubClassOf(obo:SWO_0000716 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000015))
+SubClassOf(obo:SWO_0000716 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000717 (timecourse)
 
@@ -6428,6 +6616,7 @@ AnnotationAssertion(rdfs:label obo:SWO_0000717 "timecourse")
 SubClassOf(obo:SWO_0000717 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000717 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_0000340))
 SubClassOf(obo:SWO_0000717 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
+SubClassOf(obo:SWO_0000717 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000718 (tkWidgets)
 
@@ -6448,6 +6637,7 @@ SubClassOf(obo:SWO_0000719 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000719 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_0000251))
 SubClassOf(obo:SWO_0000719 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
 SubClassOf(obo:SWO_0000719 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000018))
+SubClassOf(obo:SWO_0000719 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000720 (tspair)
 
@@ -6459,6 +6649,7 @@ SubClassOf(obo:SWO_0000720 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000720 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
 SubClassOf(obo:SWO_0000720 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000013))
 SubClassOf(obo:SWO_0000720 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000017))
+SubClassOf(obo:SWO_0000720 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000721 (twilight)
 
@@ -6471,6 +6662,7 @@ SubClassOf(obo:SWO_0000721 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_0000315)
 SubClassOf(obo:SWO_0000721 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_0000715))
 SubClassOf(obo:SWO_0000721 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
 SubClassOf(obo:SWO_0000721 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000017))
+SubClassOf(obo:SWO_0000721 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000722 (Two-stage measurement error model)
 
@@ -6487,6 +6679,7 @@ SubClassOf(obo:SWO_0000723 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000723 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_0000627))
 SubClassOf(obo:SWO_0000723 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
 SubClassOf(obo:SWO_0000723 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000013))
+SubClassOf(obo:SWO_0000723 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000725 (vsn)
 
@@ -6508,6 +6701,7 @@ AnnotationAssertion(terms:creator obo:SWO_0000726 "Nandini Badarinarayan")
 AnnotationAssertion(rdfs:label obo:SWO_0000726 "weaver")
 SubClassOf(obo:SWO_0000726 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000726 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
+SubClassOf(obo:SWO_0000726 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000727 (webbioc)
 
@@ -6518,6 +6712,7 @@ AnnotationAssertion(rdfs:label obo:SWO_0000727 "webbioc")
 SubClassOf(obo:SWO_0000727 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000727 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_0000628))
 SubClassOf(obo:SWO_0000727 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
+SubClassOf(obo:SWO_0000727 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000728 (widgetTools)
 
@@ -6536,6 +6731,7 @@ AnnotationAssertion(terms:creator obo:SWO_0000729 "Nandini Badarinarayan")
 AnnotationAssertion(rdfs:label obo:SWO_0000729 "xcms")
 SubClassOf(obo:SWO_0000729 obo:SWO_0000001)
 SubClassOf(obo:SWO_0000729 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
+SubClassOf(obo:SWO_0000729 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000730 (xps)
 
@@ -6549,6 +6745,7 @@ SubClassOf(obo:SWO_0000730 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_0000614)
 SubClassOf(obo:SWO_0000730 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_1100091))
 SubClassOf(obo:SWO_0000730 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_1100100))
 SubClassOf(obo:SWO_0000730 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
+SubClassOf(obo:SWO_0000730 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_0000731 (yaqcaffy)
 
@@ -8078,6 +8275,7 @@ SubClassOf(obo:SWO_1100062 ObjectSomeValuesFrom(obo:SWO_0000087 obo:SWO_3000008)
 SubClassOf(obo:SWO_1100062 ObjectSomeValuesFrom(obo:SWO_0000740 obo:SWO_1100061))
 SubClassOf(obo:SWO_1100062 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415))
 SubClassOf(obo:SWO_1100062 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000018))
+SubClassOf(obo:SWO_1100062 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_1100063 (ChemmineR)
 
@@ -8142,6 +8340,7 @@ SubClassOf(obo:SWO_1100068 ObjectSomeValuesFrom(obo:SWO_0000741 obo:SWO_0000415)
 SubClassOf(obo:SWO_1100068 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000011))
 SubClassOf(obo:SWO_1100068 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000015))
 SubClassOf(obo:SWO_1100068 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_7000018))
+SubClassOf(obo:SWO_1100068 ObjectHasValue(obo:SWO_0004004 obo:SWO_1200004))
 
 # Class: obo:SWO_1100069 (affycomp)
 
@@ -9440,6 +9639,7 @@ AnnotationAssertion(rdfs:label obo:SWO_9000071 "Microsoft Excel for Windows 2010
 SubClassOf(obo:SWO_9000071 obo:SWO_9000070)
 SubClassOf(obo:SWO_9000071 ObjectSomeValuesFrom(obo:SWO_9000067 obo:SWO_0000783))
 SubClassOf(obo:SWO_9000071 ObjectSomeValuesFrom(obo:SWO_9000067 obo:SWO_0000786))
+SubClassOf(obo:SWO_9000071 ObjectHasValue(obo:SWO_0004000 obo:SWO_2000008))
 SubClassOf(obo:SWO_9000071 ObjectHasValue(obo:SWO_0004000 obo:SWO_2000015))
 SubClassOf(obo:SWO_9000071 DataHasValue(obo:SWO_9000068 "2010-06-15T0:00:00"))
 
@@ -9465,6 +9665,7 @@ SubClassOf(obo:SWO_9000073 DataHasValue(obo:SWO_9000068 "2006-11-08T0:00:00"))
 AnnotationAssertion(rdfs:label obo:SWO_9000074 "Windows XP")
 SubClassOf(obo:SWO_9000074 obo:SWO_9000072)
 SubClassOf(obo:SWO_9000074 ObjectSomeValuesFrom(obo:SWO_9000067 obo:SWO_9000069))
+SubClassOf(obo:SWO_9000074 ObjectHasValue(obo:SWO_0004000 obo:SWO_2000014))
 SubClassOf(obo:SWO_9000074 ObjectHasValue(obo:SWO_0004000 obo:SWO_2000016))
 SubClassOf(obo:SWO_9000074 DataHasValue(obo:SWO_9000068 "2001-10-25T0:00:00"))
 
@@ -9490,6 +9691,7 @@ SubClassOf(obo:SWO_9000077 ObjectSomeValuesFrom(obo:SWO_0004001 obo:SWO_9000052)
 SubClassOf(obo:SWO_9000077 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_4000012))
 SubClassOf(obo:SWO_9000077 ObjectSomeValuesFrom(obo:SWO_9000067 obo:SWO_0000787))
 SubClassOf(obo:SWO_9000077 ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/swo/has_license> obo:SWO_1000002))
+SubClassOf(obo:SWO_9000077 ObjectHasValue(obo:SWO_0004000 obo:SWO_2000018))
 SubClassOf(obo:SWO_9000077 DataHasValue(obo:SWO_0004006 "http://get.adobe.com/reader/"))
 
 # Class: obo:SWO_9000078 (Annotare)
@@ -9504,6 +9706,7 @@ SubClassOf(obo:SWO_9000078 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_4000013)
 SubClassOf(obo:SWO_9000078 ObjectSomeValuesFrom(obo:SWO_9000067 obo:SWO_0000786))
 SubClassOf(obo:SWO_9000078 ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/swo/has_license> obo:SWO_0000788))
 SubClassOf(obo:SWO_9000078 ObjectHasValue(obo:SWO_0000394 obo:SWO_9000003))
+SubClassOf(obo:SWO_9000078 ObjectHasValue(obo:SWO_0004000 obo:SWO_2000019))
 SubClassOf(obo:SWO_9000078 DataHasValue(obo:SWO_0004006 "http://code.google.com/p/annotare/"))
 
 # Class: obo:SWO_9000079 (BioJava)
@@ -9515,6 +9718,7 @@ SubClassOf(obo:SWO_9000079 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_4000014)
 SubClassOf(obo:SWO_9000079 ObjectSomeValuesFrom(obo:SWO_9000067 obo:SWO_0000783))
 SubClassOf(obo:SWO_9000079 ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/swo/has_license> obo:SWO_9000080))
 SubClassOf(obo:SWO_9000079 ObjectHasValue(obo:SWO_0000394 obo:SWO_0000761))
+SubClassOf(obo:SWO_9000079 ObjectHasValue(obo:SWO_0004000 obo:SWO_2000020))
 SubClassOf(obo:SWO_9000079 DataHasValue(obo:SWO_0004006 "http://biojava.org"))
 
 # Class: obo:SWO_9000080 (GNU LGPL)
@@ -9535,6 +9739,7 @@ SubClassOf(obo:SWO_9000081 ObjectSomeValuesFrom(obo:SWO_0004001 obo:SWO_9000054)
 SubClassOf(obo:SWO_9000081 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_4000014))
 SubClassOf(obo:SWO_9000081 ObjectSomeValuesFrom(obo:SWO_9000067 obo:SWO_0000783))
 SubClassOf(obo:SWO_9000081 ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/swo/has_license> obo:SWO_9000082))
+SubClassOf(obo:SWO_9000081 ObjectHasValue(obo:SWO_0004000 obo:SWO_2000021))
 SubClassOf(obo:SWO_9000081 DataHasValue(obo:SWO_0004006 "http://www.bioperl.org"))
 
 # Class: obo:SWO_9000082 (Artistic License 1.0)
@@ -9607,6 +9812,7 @@ SubClassOf(obo:SWO_9000089 obo:SWO_0000001)
 SubClassOf(obo:SWO_9000089 ObjectSomeValuesFrom(obo:SWO_0004001 obo:SWO_9000052))
 SubClassOf(obo:SWO_9000089 ObjectSomeValuesFrom(obo:SWO_0004001 obo:SWO_9000053))
 SubClassOf(obo:SWO_9000089 ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/swo/has_license> obo:SWO_1000007))
+SubClassOf(obo:SWO_9000089 ObjectHasValue(obo:SWO_0004000 obo:SWO_2000022))
 SubClassOf(obo:SWO_9000089 DataHasValue(obo:SWO_0004006 "http://sourceforge.net/projects/droid/"))
 
 # Class: obo:SWO_9000090 (Dropbox)
@@ -9630,6 +9836,7 @@ SubClassOf(obo:SWO_9000091 ObjectSomeValuesFrom(obo:SWO_0004001 obo:SWO_9000052)
 SubClassOf(obo:SWO_9000091 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_9000056))
 SubClassOf(obo:SWO_9000091 ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/swo/has_license> obo:SWO_9000084))
 SubClassOf(obo:SWO_9000091 ObjectHasValue(obo:SWO_0000394 obo:SWO_0000764))
+SubClassOf(obo:SWO_9000091 ObjectHasValue(obo:SWO_0004000 obo:SWO_2000023))
 SubClassOf(obo:SWO_9000091 DataHasValue(obo:SWO_0004006 "http://www.eclipse.org"))
 
 # Class: obo:SWO_9000092 (EMBOSS package)
@@ -9641,6 +9848,7 @@ SubClassOf(obo:SWO_9000092 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_4000014)
 SubClassOf(obo:SWO_9000092 ObjectSomeValuesFrom(obo:SWO_0040005 obo:SWO_4000016))
 SubClassOf(obo:SWO_9000092 ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/swo/has_license> obo:SWO_1000004))
 SubClassOf(obo:SWO_9000092 ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/swo/has_license> obo:SWO_9000080))
+SubClassOf(obo:SWO_9000092 ObjectHasValue(obo:SWO_0004000 obo:SWO_2000024))
 
 # Class: obo:SWO_9000093 (Endnote)
 
@@ -9665,6 +9873,7 @@ SubClassOf(obo:SWO_9000094 ObjectSomeValuesFrom(obo:SWO_0004001 obo:SWO_9000053)
 SubClassOf(obo:SWO_9000094 ObjectSomeValuesFrom(obo:SWO_0004001 obo:SWO_9000054))
 SubClassOf(obo:SWO_9000094 ObjectSomeValuesFrom(obo:SWO_9000067 obo:SWO_0000786))
 SubClassOf(obo:SWO_9000094 ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/swo/has_license> obo:SWO_9000085))
+SubClassOf(obo:SWO_9000094 ObjectHasValue(obo:SWO_0004000 obo:SWO_2000025))
 SubClassOf(obo:SWO_9000094 DataHasValue(obo:SWO_0004006 "http://sf.net/projects/grimoires"))
 
 # Class: <http://www.ontodm.com/OntoDM-core/OntoDM_000038> (data mining algorithm)
