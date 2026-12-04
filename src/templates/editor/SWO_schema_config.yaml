@@ -105,5 +105,5 @@ ontologies:
     - Licence
     - OperatingSystem
     - SoftwareInterface
-    output: swo_schema.yaml
+    output: SWO_schema.yaml
     scope: 1

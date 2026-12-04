@@ -2410,15 +2410,11 @@ def write_schema_yaml(
         if len(_all_classes) > 1 else list(_all_classes)
     )
 
-    # Deterministic slot ordering: standard (Ontology Metadata) slots in their
-    # defined order, then Properties slots sorted alphabetically by snake name.
-    _all_slots = spec.get("slots", [])
-    _meta_slots = [s for s in _all_slots if s.get("slot_group") != "Properties"]
-    _prop_slots = sorted(
-        [s for s in _all_slots if s.get("slot_group") == "Properties"],
-        key=lambda s: to_snake(s["name"]),
-    )
-    slots = _meta_slots + _prop_slots
+    # spec["slots"] is pre-sorted by main() before this function is called:
+    # standard (Ontology Metadata) slots in definition order, then Properties
+    # slots alphabetically.  Read as-is so the YAML and JSON outputs share the
+    # same column sequence, which DataHarmonizer requires.
+    slots = spec.get("slots", [])
 
     # --- header ---
     _w(L, f"id: {schema.get('id', '')}")
@@ -3143,12 +3139,18 @@ def write_schema_json(
     slots_by_snake = {to_snake(sl["name"]): sl for sl in all_slots}
 
     def _slot_descs(cls_def):
-        """Return [(snake_name, parsed_robot)] in rank order for cls_def.
+        """Return [(snake_name, parsed_robot)] in slot order for cls_def.
 
         In-memory spec dicts use ``slot_names`` (a filtered list of snake names)
         for scope classes, or no such key for the main class (all slots apply).
-        ``slot_usage`` is not stored in the in-memory spec so all ranks are 9999
-        and slots come out in their declaration order, which is fine for JSON.
+        ``slot_usage`` is not stored in the in-memory spec so all ranks are 9999.
+
+        ``all_slots`` (= spec["slots"]) is pre-sorted by main() before either
+        write function is called: standard Ontology Metadata slots first in
+        their definition order, then Properties slots alphabetically.  Iterating
+        it here therefore produces JSON record keys in the same sequence as the
+        class slots block in the schema YAML, which is required for
+        DataHarmonizer to render columns in the correct order.
         """
         slot_name_filter = cls_def.get("slot_names")  # None → all slots
         applicable = [
@@ -3199,7 +3201,10 @@ def write_schema_json(
                             vals.append(" ".join(str(obj).splitlines()))
                     elif isinstance(obj, URIRef):
                         vals.append(str(obj))
-                vals = [v.strip() for v in vals if v.strip()]
+                # dict.fromkeys deduplicates while preserving order; guards
+                # against the same axiom source being loaded more than once
+                # (e.g. via owl:imports AND --also-load).
+                vals = list(dict.fromkeys(v.strip() for v in vals if v.strip()))
                 if vals:
                     if split:
                         row[snake] = vals   # always a list for multivalued slots
@@ -3236,7 +3241,10 @@ def write_schema_json(
                             )
                         elif isinstance(val, Literal):
                             vals.append(str(val))
-                vals = [v.strip() for v in vals if v.strip()]
+                # dict.fromkeys deduplicates while preserving order; guards
+                # against the same axiom source being loaded more than once
+                # (e.g. via owl:imports AND --also-load).
+                vals = list(dict.fromkeys(v.strip() for v in vals if v.strip()))
                 if vals:
                     if split:
                         row[snake] = vals   # always a list for multivalued slots
@@ -3516,6 +3524,18 @@ def main() -> None:
         out_dir = os.path.dirname(output_path)
         if out_dir:
             os.makedirs(out_dir, exist_ok=True)
+        # Normalise slot order in place so both writers see the same sequence:
+        # standard (Ontology Metadata) slots in their definition order first,
+        # then Properties slots alphabetically by snake_case name.  JSON record
+        # keys must align with the class slot sequence in the schema so that
+        # DataHarmonizer renders columns in the correct order.
+        _std_s  = [s for s in spec["slots"] if s.get("slot_group") != "Properties"]
+        _prop_s = sorted(
+            [s for s in spec["slots"] if s.get("slot_group") == "Properties"],
+            key=lambda s: to_snake(s["name"]),
+        )
+        spec["slots"][:] = _std_s + _prop_s
+
         print(f"\nWriting {output_path} ...")
         write_schema_yaml(spec, enum_items, output_path, prefix_map=prefix_map)
         json_path = os.path.splitext(output_path)[0] + "_data.json"
@@ -3774,6 +3794,18 @@ def main() -> None:
              if c.get("name") and c.get("name") != "Container"]
         ),
     )
+
+    # Normalise slot order in place so both writers see the same sequence:
+    # standard (Ontology Metadata) slots in their definition order first,
+    # then Properties slots alphabetically by snake_case name.  JSON record
+    # keys must align with the class slot sequence in the schema so that
+    # DataHarmonizer renders columns in the correct order.
+    _std_s  = [s for s in spec["slots"] if s.get("slot_group") != "Properties"]
+    _prop_s = sorted(
+        [s for s in spec["slots"] if s.get("slot_group") == "Properties"],
+        key=lambda s: to_snake(s["name"]),
+    )
+    spec["slots"][:] = _std_s + _prop_s
 
     # Write output
     print(f"\nWriting {output_path} ...")
