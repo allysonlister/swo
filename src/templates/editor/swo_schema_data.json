@@ -5438,746 +5438,243 @@
         "is_encoded_in": ["R language"]
       }
     ],
-    "DataFormatSpecifications": [
+    "DataItems": [
       {
-        "ontology_id": "SWO:3000081",
-        "label": ".bw",
-        "exact_synonym": ["BigWig format"],
-        "parent": "data format specification"
-      },
-      {
-        "ontology_id": "SWO:0000516",
-        "label": ".data",
-        "parent": "data format specification"
-      },
-      {
-        "ontology_id": "SWO:3000077",
-        "label": ".gz",
-        "exact_synonym": ["GZipped format"],
-        "parent": "data format specification"
-      },
-      {
-        "ontology_id": "SWO:3000078",
-        "label": ".zip",
-        "exact_synonym": ["Zipped format"],
-        "parent": "data format specification"
-      },
-      {
-        "ontology_id": "SWO:3000079",
-        "label": "audio format",
-        "parent": "data format specification"
-      },
-      {
-        "ontology_id": "SWO:0000687",
-        "label": ".rma format",
-        "parent": "audio format"
-      },
-      {
-        "ontology_id": "EDAM:format_2333",
-        "label": "binary format",
-        "parent": "data format specification"
-      },
-      {
-        "ontology_id": "SWO:3000058",
-        "label": "BAR",
-        "parent": "binary format",
-        "definition": "BAR is a binary data format specification created by Affymetrix where the data is stored in big-endian format. The format of the file is a header section followed by sequences sections (one section per sequence defined). The BAR file contains one and two sample analysis results (signal and p-values) from the tiling array software.",
-        "definition_source": ["http://www.affymetrix.com/support/developer/powertools/changelog/gcos-agcc/bar.html, accessed 22 May 2013."],
+        "ontology_id": "SWO:3000060",
+        "label": "Affymetrix-compliant data",
+        "parent": "data item",
+        "definition": "Affymetrix-compliant data is data produced in a format compatible with Affymetrix software. This is a defined class where other data classes will be inferred to be members if they have a data format specification which has been published by Affymetrix.",
         "term_creator": ["Allyson Lister"]
       },
       {
-        "ontology_id": "SWO:1100035",
-        "label": "BPMAP",
-        "parent": "binary format",
-        "definition": "BPMAP is a binary data format specification created by Affymetrix where the data is stored in big-endian format. The BPMAP format contains information relating to the design of the Affymetrix tiling arrays.",
-        "definition_source": ["http://www.affymetrix.com/support/developer/powertools/changelog/gcos-agcc/bpmap.html, accessed 22 May 2013."],
+        "ontology_id": "SWO:1100008",
+        "label": "ALL/AML data set",
+        "parent": "data item"
+      },
+      {
+        "ontology_id": "SWO:0000469",
+        "label": "Annotation data packages",
+        "parent": "data item"
+      },
+      {
+        "ontology_id": "SWO:1100012",
+        "label": "AP-MS data",
+        "parent": "data item"
+      },
+      {
+        "ontology_id": "SWO:3000066",
+        "label": "biological sequence data",
+        "parent": "data item",
+        "definition": "Data about primary biological sequence information, such as DNA neucleotide sequences."
+      },
+      {
+        "ontology_id": "SWO:3000067",
+        "label": "amino acid protein sequence data",
+        "parent": "biological sequence data",
+        "definition": "Data which contains information about amino acid sequences of proteins."
+      },
+      {
+        "ontology_id": "SWO:3000065",
+        "label": "DNA nucleotide sequence",
+        "parent": "biological sequence data",
+        "definition": "A nucleic acid sequence that indicate the order of nucleotides within some DNA."
+      },
+      {
+        "ontology_id": "SWO:0000484",
+        "label": "Bitmap object",
+        "parent": "data item"
+      },
+      {
+        "ontology_id": "SWO:0000408",
+        "label": "Clustered data set",
+        "parent": "data item"
+      },
+      {
+        "ontology_id": "SWO:1100081",
+        "label": "CSV data set",
+        "parent": "data item"
+      },
+      {
+        "ontology_id": "IAO:0000102",
+        "label": "data about an ontology part",
+        "parent": "data item",
+        "definition": "Data about an ontology part is a data item about a part of an ontology, for example a term",
+        "term_editor": ["Person:Alan Ruttenberg"]
+      },
+      {
+        "ontology_id": "IAO:0000078",
+        "label": "curation status specification",
+        "parent": "data about an ontology part",
+        "definition": "The curation status of the term. The allowed values come from an enumerated list of predefined terms. See the specification of these instances for more detailed definitions of each enumerated value.",
+        "definition_source": ["GROUP:OBI:<http://purl.obolibrary.org/obo/obi>", "OBI_0000266"],
+        "term_editor": ["PERSON:Bill Bug"]
+      },
+      {
+        "ontology_id": "IAO:0000409",
+        "label": "denotator type",
+        "parent": "data about an ontology part",
+        "definition": "A denotator type indicates how a term should be interpreted from an ontological perspective.",
+        "definition_source": ["Barry Smith, Werner Ceusters"],
+        "term_editor": ["Alan Ruttenberg"]
+      },
+      {
+        "ontology_id": "IAO:0000225",
+        "label": "obsolescence reason specification",
+        "parent": "data about an ontology part",
+        "definition": "The reason for which a term has been deprecated. The allowed values come from an enumerated list of predefined terms. See the specification of these instances for more detailed definitions of each enumerated value.",
+        "term_editor": ["PERSON: Alan Ruttenberg", "PERSON: Melanie Courtot"]
+      },
+      {
+        "ontology_id": "IAO:0000100",
+        "label": "data set",
+        "parent": "data item",
+        "definition": "A data item that is an aggregate of other data items of the same type that have something in common. Averages and distributions can be determined for data sets.",
+        "definition_source": ["OBI_0000042", "group:OBI"],
+        "term_editor": ["person:Allyson Lister", "person:Chris Stoeckert"]
+      },
+      {
+        "ontology_id": "OBI:0000023",
+        "label": "classified data set",
+        "exact_synonym": ["data set with assigned class labels"],
+        "parent": "data set",
+        "definition": "A data set that is produced as the output of a class prediction data transformation and consists of a data set with assigned class labels.",
+        "term_editor": ["PERSON: James Malone", "PERSON: Monnie McGee"]
+      },
+      {
+        "ontology_id": "OBI:0000648",
+        "label": "clustered data set",
+        "exact_synonym": ["data set with assigned discovered class labels"],
+        "parent": "data set",
+        "definition": "A data set that is produced as the output of a class discovery data transformation and consists of a data set with assigned discovered class labels.",
+        "term_editor": ["PERSON: James Malone", "PERSON: Monnie McGee"]
+      },
+      {
+        "ontology_id": "SWO:1100092",
+        "label": "Digital gene expression (DGE) datasets",
+        "parent": "data item"
+      },
+      {
+        "ontology_id": "SWO:1100099",
+        "label": "FACS data",
+        "parent": "data item",
+        "definition": "FACS data is data which describes flow cytometry data sets.",
+        "definition_source": ["http://www.bioconductor.org/packages/2.12/bioc/vignettes/prada/inst/doc/fcs3.html, accessed 29 May 2013."],
         "term_creator": ["Allyson Lister"]
       },
       {
-        "ontology_id": "SWO:1100054",
-        "label": "CDF binary format",
-        "parent": "binary format",
-        "definition": "The CDF binary format is a binary data format specification created by Affymetrix was created for faster access and smaller file size in comparison to the CDF ASCII format. The values in the file are stored in little-endian format. CDF binary format describes the layout for an Affymetrix GeneChip array. An array may contain Expression, Genotyping, CustomSeq, Copy Number and/or Tag probe sets. All probe set names within an array are unique. Multiple copies of a probe set may exist on a single array as long as each copy has a unique name.",
-        "definition_source": ["http://www.affymetrix.com/support/developer/powertools/changelog/gcos-agcc/cdf.html, accessed 22 May 2013."],
-        "comment": "It is unclear whether, originally, this format was intended to be the ASCII or binary version of the CDF format. As such, this class has been renamed as the binary format, and a new class created (CDF ASCII format) to make both options available."
+        "ontology_id": "EDAM:data_2603",
+        "label": "Gene expression data",
+        "exact_synonym": ["Gene product profile", "Gene product quantification data", "Gene transcription profile", "Gene transcription quantification data", "Microarray data", "Non-coding RNA profile", "Non-coding RNA quantification data", "RNA profile", "RNA quantification data", "RNA-seq data", "Transcriptome profile", "Transcriptome quantification data", "mRNA profile", "mRNA quantification data"],
+        "parent": "data item",
+        "definition": "Image, hybridisation or some other data arising from a study of gene expression, typically profiling or quantification."
       },
       {
-        "ontology_id": "SWO:0000084",
-        "label": "CEL binary format",
-        "parent": "binary format",
-        "definition": "CEL binary format is a binary data format specification created by Affymetrix where values are stored in little-endian format. The CEL format stores the results of the intensity calculations on the pixel values of the DAT file. This includes an intensity value, standard deviation of the intensity, the number of pixels used to calculate the intensity value, a flag to indicate an outlier as calculated by the algorithm and a user defined flag indicating the feature should be excluded from future analysis. The file stores the previously stated data for each feature on the probe array.",
-        "definition_source": ["http://www.affymetrix.com/support/developer/powertools/changelog/gcos-agcc/cel.html, accessed 22 May 2013."],
-        "comment": "It is unclear whether, originally, this format was intended to be the ASCII or binary version of the CEL format. As such, this class has been renamed as the binary format, and a new class created (CEL ASCII format) to make both options available. (22/05/2013)",
+        "ontology_id": "EDAM:data_3768",
+        "label": "Clustered gene expression profiles",
+        "parent": "Gene expression data",
+        "definition": "Groupings of gene expression profiles according to a clustering algorithm."
+      },
+      {
+        "ontology_id": "EDAM:data_1636",
+        "label": "Heat map",
+        "parent": "Image",
+        "definition": "A graphical 2D tabular representation of gene expression data, typically derived from a DNA microarray experiment."
+      },
+      {
+        "ontology_id": "SWO:0000554",
+        "label": "Gene expression dataset",
+        "parent": "data item"
+      },
+      {
+        "ontology_id": "SWO:0000406",
+        "label": "Gene list",
+        "parent": "data item"
+      },
+      {
+        "ontology_id": "SWO:1100110",
+        "label": "GEO data type",
+        "parent": "data item"
+      },
+      {
+        "ontology_id": "SWO:3000073",
+        "label": "GMTK parameter data",
+        "exact_synonym": ["Graphical Models Toolkit parameter data"],
+        "parent": "data item",
+        "definition": "GMTK parameter data is a type of data which contains the various parameter files required by GMTK to define a dynamic Bayesian network.",
+        "definition_source": ["Allyson Lister", "http://noble.gs.washington.edu/proj/philius/README, accessed 3 December 2014."],
         "term_creator": ["Allyson Lister"]
       },
       {
-        "ontology_id": "SWO:1100122",
-        "label": "CHP binary format",
-        "parent": "binary format",
-        "definition": "CHP binary format is a binary data format specification created by Affymetrix, stored in little-endian format and used to store expression, resequencing and genotyping results from algorithms implemented in the GCOS 1.2, 1.3 and 1.4 and BRLMM Analysis Tool software applications.",
-        "definition_source": ["http://www.affymetrix.com/support/developer/powertools/changelog/gcos-agcc/chp.html, http://www.affymetrix.com/support/developer/powertools/changelog/gcos-agcc/chp-xda.html, accessed 22 May 2013."],
-        "comment": "As this is a child of Binary format, it is assumed that this class is intended to represent the binary form of this format. As described in the definition sources, there are other formats for CHP available.",
+        "ontology_id": "SWO:0000661",
+        "label": "Graph plot",
+        "parent": "data item"
+      },
+      {
+        "ontology_id": "SWO:0000575",
+        "label": "HTML report",
+        "parent": "data item",
+        "has_format_specification": ["HTML"]
+      },
+      {
+        "ontology_id": "SWO:0000233",
+        "label": "ILLUMINA data",
+        "parent": "data item"
+      },
+      {
+        "ontology_id": "EDAM:data_2968",
+        "label": "Image",
+        "exact_synonym": ["Image data"],
+        "parent": "data item",
+        "definition": "Biological or biomedical data has been rendered into an image, typically for display on screen."
+      },
+      {
+        "ontology_id": "SWO:3000052",
+        "label": "Interaction data",
+        "parent": "data item",
+        "definition": "A type of data which defines interactions between items in the file. This can be simple pairwise interactions or more complex ones. Used to provide a class of data for software requiring specific types of interaction data as input.",
         "term_creator": ["Allyson Lister"]
       },
       {
-        "ontology_id": "SWO:0000596",
-        "label": "lma",
-        "parent": "binary format"
+        "ontology_id": "SWO:0000253",
+        "label": "LC-MS data",
+        "parent": "data item"
       },
       {
-        "ontology_id": "SWO:0000497",
-        "label": "chamber slide format",
-        "parent": "data format specification"
+        "ontology_id": "SWO:0000270",
+        "label": "MAQC data",
+        "parent": "data item"
       },
       {
-        "ontology_id": "EDAM:format_3239",
-        "label": "CopasiML",
-        "parent": "data format specification",
-        "definition": "CopasiML, the native format of COPASI."
+        "ontology_id": "SWO:0000620",
+        "label": "Meta data",
+        "parent": "data item"
       },
       {
-        "ontology_id": "SWO:0000508",
-        "label": "covdesc file",
-        "parent": "data format specification"
+        "ontology_id": "SWO:0000282",
+        "label": "Mutual information matrix (MIM)",
+        "parent": "data item"
       },
       {
-        "ontology_id": "SWO:0000519",
-        "label": "design file",
-        "parent": "data format specification"
+        "ontology_id": "SWO:0000640",
+        "label": "OMICS data",
+        "parent": "data item"
       },
       {
-        "ontology_id": "SWO:3000014",
-        "label": "document exchange format",
-        "parent": "data format specification"
+        "ontology_id": "EDAM:data_0582",
+        "label": "Ontology",
+        "exact_synonym": ["Ontologies"],
+        "parent": "data item",
+        "definition": "An ontology of biological or bioinformatics concepts and relations, a controlled vocabulary, structured glossary etc."
       },
       {
-        "ontology_id": "SWO:3000015",
-        "label": "pdf",
-        "exact_synonym": ["Portable Document Format"],
-        "parent": "document exchange format",
-        "definition": "PDF is an open standard for document exchange."
+        "ontology_id": "SWO:0000670",
+        "label": "qPCR data",
+        "parent": "data item"
       },
       {
-        "ontology_id": "SWO:3000024",
-        "label": "PostScript",
-        "parent": "document exchange format",
-        "definition": "PostScript is a format used for describing documents."
-      },
-      {
-        "ontology_id": "SWO:3000025",
-        "label": "tex",
-        "exact_synonym": ["LaTeX format"],
-        "parent": "document exchange format",
-        "definition": "tex is a format for documents written in the document markup language and document preparation system LaTeX."
-      },
-      {
-        "ontology_id": "EDAM:format_1936",
-        "label": "GenBank format",
-        "exact_synonym": ["GenBank"],
-        "parent": "data format specification",
-        "definition": "Genbank entry format."
-      },
-      {
-        "ontology_id": "SWO:3000071",
-        "label": "genomedata format",
-        "parent": "data format specification",
-        "definition": "Genomedata provides a way to store and access large-scale functional genomics data in a format which is both space-efficient and allows efficient random-access. Genomedata archives are implemented as one or more HDF5 files, either as single files or as directory archives. HDF5 archives are self describing, like XML, but may also contain more complex structures such contain binary data.",
-        "definition_source": ["http://pmgenomics.ca/hoffmanlab/proj/genomedata/doc/1.3.5/genomedata.html and http://www.hdfgroup.org/why_hdf/, accessed 27 November 2014."],
-        "term_creator": ["Allyson Lister"]
-      },
-      {
-        "ontology_id": "SWO:0000562",
-        "label": "gmt format",
-        "parent": "data format specification"
-      },
-      {
-        "ontology_id": "SWO:3000008",
-        "label": "image format",
-        "parent": "data format specification"
-      },
-      {
-        "ontology_id": "SWO:3000009",
-        "label": "DWG",
-        "parent": "image format",
-        "definition": "DWG (\"drawing\") is a binary file format used for storing two and three dimensional design data and metadata",
-        "definition_source": ["http://en.wikipedia.org/wiki/.dwg"],
-        "term_creator": ["James Malone"]
-      },
-      {
-        "ontology_id": "SWO:3000010",
-        "label": "DXF",
-        "parent": "image format",
-        "definition": "DXF (Drawing Interchange Format, or Drawing Exchange Format) is a CAD data file format developed by Autodesk for enabling data interoperability between AutoCAD and other programs.",
-        "definition_source": ["http://en.wikipedia.org/wiki/AutoCAD_DXF"],
-        "term_creator": ["James Malone"]
-      },
-      {
-        "ontology_id": "SWO:3000020",
-        "label": "raster image format",
-        "parent": "image format",
-        "definition": "A raster image is a format for representing a rectangular grid of dots (pixels) which contains information on the specific colour of each pixel."
-      },
-      {
-        "ontology_id": "SWO:3000011",
-        "label": "BMP",
-        "parent": "raster image format",
-        "definition": "The BMP File Format is a Raster graphics image file format used to store bitmap digital images, independently of the display device (such as a graphics adapter).",
-        "definition_source": ["http://www.fileformat.info/format/bmp/egff.htm"],
-        "term_creator": ["James Malone"]
-      },
-      {
-        "ontology_id": "SWO:3000012",
-        "label": "CGM",
-        "parent": "raster image format",
-        "definition": "Computer Graphics Metafile (CGM) is a free and open international standard file format for 2D vector graphics, raster graphics, and text, and is defined by ISO/IEC 8632.",
-        "definition_source": ["http://en.wikipedia.org/wiki/Computer_Graphics_Metafile"],
-        "term_creator": ["James Malone"]
-      },
-      {
-        "ontology_id": "SWO:3000019",
-        "label": "GIF",
-        "exact_synonym": ["Graphics Interchange Format"],
-        "parent": "raster image format",
-        "definition": "The Graphics Interchange Format (GIF) is a bitmap image format. The format supports up to 8 bits per pixel thus allowing a single image to reference a palette of up to 256 distinct colors. The colors are chosen from the 24-bit RGB color space. It also supports animations and allows a separate palette of 256 colors for each frame. The color limitation makes the GIF format unsuitable for reproducing color photographs and other images with continuous color, but it is well-suited for simpler images such as graphics or logos with solid areas of color. [wikipedia]"
-      },
-      {
-        "ontology_id": "SWO:3000017",
-        "label": "JPEG",
-        "exact_synonym": ["JPG"],
-        "parent": "raster image format",
-        "definition": "JPEG is a lossy file format for storing images"
-      },
-      {
-        "ontology_id": "SWO:3000029",
-        "label": "JPEG 2000",
-        "parent": "raster image format",
-        "definition": "JPEG 2000 is a compression standard enabling both lossless and lossy storage. The compression methods used are different from the ones in standard JFIF/JPEG; they improve quality and compression ratios, but also require more computational power to process. [wikipedia]"
-      },
-      {
-        "ontology_id": "SWO:3000018",
-        "label": "PNG",
-        "exact_synonym": ["Portable Network Graphics"],
-        "parent": "raster image format",
-        "definition": "PNG is a bitmapped image format and video codec that employs lossless data compression."
-      },
-      {
-        "ontology_id": "SWO:3000016",
-        "label": "TIFF",
-        "exact_synonym": ["Tagged Image File Format"],
-        "parent": "raster image format",
-        "definition": "TIFF is a flexible, adaptable file format for handling images and data within a single file, by including the header tags (size, definition, image-data arrangement, applied image compression) defining the image's geometry."
-      },
-      {
-        "ontology_id": "SWO:3000021",
-        "label": "vector image format",
-        "parent": "image format",
-        "definition": "A vector image is a collection of connected lines and curves that produce objects. This geometric description enables the image to be displayed without loss at any size rendering."
-      },
-      {
-        "ontology_id": "SWO:3000023",
-        "label": "AI",
-        "exact_synonym": ["Adobe Illustrator format"],
-        "parent": "vector image format"
-      },
-      {
-        "ontology_id": "SWO:3000022",
-        "label": "SVG",
-        "exact_synonym": ["Scalable Vector Graphics"],
-        "parent": "vector image format"
-      },
-      {
-        "ontology_id": "SWO:0000598",
-        "label": "log file",
-        "parent": "data format specification"
-      },
-      {
-        "ontology_id": "SWO:0000600",
-        "label": "logicFS dataset",
-        "parent": "data format specification"
-      },
-      {
-        "ontology_id": "SWO:3000064",
-        "label": "NONMEM data format",
-        "parent": "data format specification"
-      },
-      {
-        "ontology_id": "SWO:3000026",
-        "label": "outline document format",
-        "parent": "data format specification",
-        "definition": "A format specification for data used or produced by outliner software"
-      },
-      {
-        "ontology_id": "SWO:3000027",
-        "label": "OmniOutline format",
-        "parent": "outline document format",
-        "definition": "A proprietary format for documents created and edited using OmniOutliner outliner software,"
-      },
-      {
-        "ontology_id": "SWO:3000028",
-        "label": "OPML",
-        "exact_synonym": ["Outline Processor Markup Language"],
-        "parent": "outline document format",
-        "definition": "OPML (Outline Processor Markup Language) is an XML format for outlines"
-      },
-      {
-        "ontology_id": "SWO:0000644",
-        "label": "pair file",
-        "parent": "data format specification"
-      },
-      {
-        "ontology_id": "SWO:0000655",
-        "label": "pedigree data file",
-        "parent": "data format specification"
-      },
-      {
-        "ontology_id": "SWO:3000033",
-        "label": "programming language format",
-        "parent": "data format specification"
-      },
-      {
-        "ontology_id": "SWO:3000035",
-        "label": ".class file",
-        "parent": "programming language format",
-        "definition": "A format in which a .java file has been compiled into bytecode using a Java compiler and which is specified to be executed using the Java virtual machine.",
-        "definition_source": ["James Malone"]
-      },
-      {
-        "ontology_id": "SWO:3000034",
-        "label": ".java file",
-        "parent": "programming language format",
-        "definition": "A source code file format which is specified to be used with the Java programming language.",
-        "definition_source": ["James Malone"]
-      },
-      {
-        "ontology_id": "SWO:3000004",
-        "label": "Matlab .m file",
-        "parent": "programming language format",
-        "term_creator": ["James Malone"]
-      },
-      {
-        "ontology_id": "SWO:3000006",
-        "label": "RDF",
-        "parent": "data format specification",
-        "definition": "The Resource Description Framework (RDF) is a general-purpose language for representing information in the Web.",
-        "definition_source": ["http://www.w3.org/TR/REC-rdf-syntax/"],
-        "comment": "Data in RDF format can be serialised into XML, textual, or binary format.",
-        "term_creator": ["James Malone", "Jon Ison"]
-      },
-      {
-        "ontology_id": "SWO:3000007",
-        "label": "RDF-XML",
-        "parent": "XML",
-        "definition": "A serialisation of RDF into an XML format.",
-        "term_creator": ["James Malone"]
-      },
-      {
-        "ontology_id": "SWO:3000055",
-        "label": "BioPAX RDF/XML format",
-        "parent": "RDF-XML",
-        "comment": "AL 6.9.22: I would prefer to use the updated RO label 'has characteristic', but for some reason Protege only allows the use of the label RO deems older, 'bearer of'"
-      },
-      {
-        "ontology_id": "SWO:3000080",
-        "label": "RIFF",
-        "exact_synonym": ["Resource Interchange File Format"],
-        "parent": "data format specification"
-      },
-      {
-        "ontology_id": "SWO:3000069",
-        "label": "sequence feature format",
-        "parent": "data format specification"
-      },
-      {
-        "ontology_id": "SWO:3000070",
-        "label": "tabix file format",
-        "parent": "sequence feature format",
-        "definition": "Tabix indexes a TAB-delimited genome position file and creates an index file when region is absent from the command-line. The input data file must be position sorted and compressed by bgzip which has a gzip like interface. After indexing, tabix is able to quickly retrieve data lines overlapping regions specified in the format \"chr:beginPos-endPos\". Fast data retrieval also works over network if URI is given as a file name and in this case the index file will be downloaded if it is not present locally.",
-        "definition_source": ["http://samtools.sourceforge.net/tabix.shtml"]
-      },
-      {
-        "ontology_id": "SWO:3000001",
-        "label": "spreadsheet format",
-        "parent": "data format specification",
-        "definition": "A spreadsheet data format is one in which data is organised into a matrix (or matrices) of columns and rows to form cells in which values are entered.",
-        "term_creator": ["James Malone"]
-      },
-      {
-        "ontology_id": "SWO:3000076",
-        "label": "WKn",
-        "parent": "spreadsheet format",
-        "definition": "WKn is a collective name for a spreadsheet format created for Lotus 1-2-3.",
-        "definition_source": ["http://support.sas.com/documentation/cdl/en/acpcref/63184/HTML/default/viewer.htm#a003103772.htm and http://en.wikipedia.org/wiki/Lotus_1-2-3, accessed 3 December 2014."],
-        "comment": "Please note that this is a collective class for all versions of the WKn format, and the specific version required should be created as necessary and placed as a child of this class.",
-        "term_creator": ["Allyson Lister"]
-      },
-      {
-        "ontology_id": "SWO:3000002",
-        "label": "XLS spreadsheet",
-        "parent": "spreadsheet format",
-        "definition": "A spreadsheet data format designed for Microsoft Excel.",
-        "term_creator": ["James Malone"]
-      },
-      {
-        "ontology_id": "SWO:3000003",
-        "label": "XML spreadsheet",
-        "parent": "spreadsheet format",
-        "definition": "A spreadsheet data format in which the structure of the data is described using XML, such as column and row headers and cell identity.",
-        "term_creator": ["James Malone"]
-      },
-      {
-        "ontology_id": "SWO:0000708",
-        "label": "sproc",
-        "parent": "data format specification"
-      },
-      {
-        "ontology_id": "SWO:0000709",
-        "label": "sqlite",
-        "parent": "data format specification"
-      },
-      {
-        "ontology_id": "EDAM:format_2330",
-        "label": "Textual format",
-        "parent": "data format specification"
-      },
-      {
-        "ontology_id": "SWO:3000082",
-        "label": ".csv",
-        "exact_synonym": ["Comma-separated value format"],
-        "parent": "Textual format"
-      },
-      {
-        "ontology_id": "SWO:3000083",
-        "label": ".mgf",
-        "exact_synonym": ["MASCOT generic format"],
-        "parent": "Textual format"
-      },
-      {
-        "ontology_id": "SWO:3000084",
-        "label": ".mysql",
-        "exact_synonym": ["MySQL format"],
-        "parent": "Textual format"
-      },
-      {
-        "ontology_id": "SWO:3000085",
-        "label": ".sql",
-        "exact_synonym": ["SQL format"],
-        "parent": "Textual format"
-      },
-      {
-        "ontology_id": "EDAM:format_3003",
-        "label": "BED format",
-        "parent": "Textual format"
-      },
-      {
-        "ontology_id": "SWO:3000072",
-        "label": "BedGraph",
-        "parent": "Textual format",
-        "definition": "The bedGraph format is a line-oriented text file format. Bedgraph data are preceeded by a track definition line, which adds a number of options for controlling the default display of this track. Following the track definition line are the track data in four column BED format. The bedGraph format allows display of continuous-valued data in track format. This display type is useful for probability scores and transcriptome data. This track type is similar to the wiggle (WIG) format, but unlike the wiggle format, data exported in the bedGraph format are preserved in their original state.",
-        "definition_source": ["http://genome.ucsc.edu/goldenpath/help/bedgraph.html, accessed December 3, 2014."],
-        "term_creator": ["Allyson Lister"]
-      },
-      {
-        "ontology_id": "SWO:3000056",
-        "label": "BioPAX Manchester OWL Syntax format",
-        "parent": "Textual format",
-        "is_alternative_format_of": ["BioPAX RDF/XML format"]
-      },
-      {
-        "ontology_id": "SWO:0000498",
-        "label": "cls",
-        "parent": "Textual format",
-        "definition": "Categorical (e.g tumor vs normal) class file format",
-        "definition_source": ["http://www.broadinstitute.org/cancer/software/gsea/wiki/index.php/Data_formats#CLS:_Categorical_.28e.g_tumor_vs_normal.29_class_file_format_.28.2A.cls.29"]
-      },
-      {
-        "ontology_id": "SWO:0000518",
-        "label": "dcf",
-        "exact_synonym": ["debian control file format"],
-        "parent": "Textual format"
-      },
-      {
-        "ontology_id": "EDAM:format_1929",
-        "label": "FASTA format",
-        "parent": "Textual format"
-      },
-      {
-        "ontology_id": "SWO:1100126",
-        "label": "GEO Matrix Series format",
-        "parent": "Textual format"
-      },
-      {
-        "ontology_id": "EDAM:format_2305",
-        "label": "GFF",
-        "parent": "Textual format"
-      },
-      {
-        "ontology_id": "SWO:0000615",
-        "label": "mas5 format",
-        "parent": "Textual format"
-      },
-      {
-        "ontology_id": "EDAM:format_1910",
-        "label": "newick",
-        "parent": "Textual format"
-      },
-      {
-        "ontology_id": "EDAM:format_2549",
-        "label": "OBO Flat File Format",
-        "exact_synonym": ["OBO flat file format"],
-        "parent": "Textual format",
-        "definition": "OBO format is the text file format used by OBO-Edit, the open source, platform-independent application for viewing and editing ontologies."
-      },
-      {
-        "ontology_id": "SWO:3000043",
-        "label": "plain text file format",
-        "parent": "Textual format"
-      },
-      {
-        "ontology_id": "SWO:3000042",
-        "label": "ASCII format",
-        "parent": "plain text file format"
-      },
-      {
-        "ontology_id": "SWO:0000682",
-        "label": ".raw files",
-        "parent": "ASCII format"
-      },
-      {
-        "ontology_id": "SWO:3000057",
-        "label": "CDF ASCII format",
-        "parent": "ASCII format",
-        "definition": "The CDF ASCII format is an ASCII data format specification created by Affymetrix similar to the Windows INI format. This format describes the layout for an Affymetrix GeneChip array. An array may contain Expression, Genotyping, CustomSeq, Copy Number and/or Tag probe sets. All probe set names within an array are unique. Multiple copies of a probe set may exist on a single array as long as each copy has a unique name.",
-        "definition_source": ["http://www.affymetrix.com/support/developer/powertools/changelog/gcos-agcc/cdf.html, accessed 22 May 2013"],
-        "term_creator": ["Allyson Lister"]
-      },
-      {
-        "ontology_id": "SWO:3000059",
-        "label": "CEL ASCII format",
-        "parent": "ASCII format",
-        "definition": "CEL ASCII format is ASCII data format specification created by Affymetrix similar to the Windows INI format. The CEL format stores the results of the intensity calculations on the pixel values of the DAT file. This includes an intensity value, standard deviation of the intensity, the number of pixels used to calculate the intensity value, a flag to indicate an outlier as calculated by the algorithm and a user defined flag indicating the feature should be excluded from future analysis. The file stores the previously stated data for each feature on the probe array.",
-        "definition_source": ["http://www.affymetrix.com/support/developer/powertools/changelog/gcos-agcc/cel.html, accessed 22 May 2013."],
-        "term_creator": ["Allyson Lister"]
-      },
-      {
-        "ontology_id": "SWO:3000061",
-        "label": "Data File Standard for Flow Cytometry",
-        "exact_synonym": ["FCS"],
-        "parent": "ASCII format",
-        "definition": "The flow cytometry data file standard provides the specifications needed to completely describe flow cytometry data sets within the confines of the file containing the experimental data. The principal goal of the Standard is to provide a uniform file format allowing files created by one type of acquisition hardware and software to be analyzed by another type.",
-        "definition_source": ["http://www.bioconductor.org/packages/2.12/bioc/vignettes/prada/inst/doc/fcs3.html, accessed May 29. 2013."],
-        "term_creator": ["Allyson Lister"]
-      },
-      {
-        "ontology_id": "SWO:3000062",
-        "label": "FCS3.0",
-        "parent": "Data File Standard for Flow Cytometry",
-        "definition": "FCS3.0 is version 3.0 of the Data File Standard for Flow Cytometry. It contains a mechanism for handling data sets of 100 megabytes and larger, support for UNICODE text for keyword values, support for cyclic redundancy check (CRC) validation for each data set, a requirement for the inclusion of information describing the method of signal amplification and increased support for the inclusion of time as a measurement parameter.",
-        "definition_source": ["http://www.bioconductor.org/packages/2.12/bioc/vignettes/prada/inst/doc/fcs3.html, accessed May 29. 2013."],
-        "term_creator": ["Allyson Lister"]
-      },
-      {
-        "ontology_id": "SWO:3000046",
-        "label": "tab delimited file format",
-        "parent": "plain text file format",
-        "definition": "Tab delimited file format is a plain text file format where each field value of a record is separated from the next by a tab stop character.",
-        "definition_source": ["http://en.wikipedia.org/wiki/Tab-separated_values, accessed 6 June 2013."],
-        "term_creator": ["Allyson Lister"]
-      },
-      {
-        "ontology_id": "SWO:0000493",
-        "label": "cdt",
-        "parent": "tab delimited file format"
-      },
-      {
-        "ontology_id": "SWO:0000548",
-        "label": "gct",
-        "parent": "tab delimited file format",
-        "definition": "Gene Cluster Text file format",
-        "definition_source": ["http://www.broadinstitute.org/cancer/software/gsea/wiki/index.php/Data_formats#GCT:_Gene_Cluster_Text_file_format_.28.2A.gct.29"]
-      },
-      {
-        "ontology_id": "SWO:0000566",
-        "label": "gpr format",
-        "exact_synonym": ["GenePix Pro Results file format"],
-        "parent": "tab delimited file format"
-      },
-      {
-        "ontology_id": "SWO:0000569",
-        "label": "gtr",
-        "parent": "tab delimited file format"
-      },
-      {
-        "ontology_id": "EDAM:format_3162",
-        "label": "MAGE-TAB",
-        "parent": "tab delimited file format",
-        "definition": "MAGE-TAB is a tab delimited data format comprimising of ADF file for array design, IDFfor experimental design, SDRF for sample data relationships and associated data files.",
-        "definition_source": ["http://www.mged.org/mage-tab/"],
-        "comment": "A simple spreadsheet-based, MIAME-supportive format for microarray data: MAGE-TAB."
-      },
-      {
-        "ontology_id": "SWO:0000409",
-        "label": "R data frame",
-        "parent": "Textual format"
-      },
-      {
-        "ontology_id": "SWO:0000684",
-        "label": "rda",
-        "parent": "Textual format"
-      },
-      {
-        "ontology_id": "SWO:0000363",
-        "label": "Rnw",
-        "parent": "Textual format"
-      },
-      {
-        "ontology_id": "SWO:0000378",
-        "label": "SBMLR format",
-        "parent": "Textual format"
-      },
-      {
-        "ontology_id": "SWO:0000381",
-        "label": "SDF format",
-        "parent": "Textual format"
-      },
-      {
-        "ontology_id": "SWO:3000049",
-        "label": "SIF",
-        "parent": "Textual format",
-        "definition": "SIF stands for Simple Interaction Format, and is a text format invented for Cytoscape. If the file contains any tab characters, then tabs are used to delimit the fields and spaces are considered part of the name. If the file contains no tabs, then any spaces are delimiters that separate names (and names cannot contain spaces).",
-        "definition_source": ["http://wiki.cytoscape.org/GettingStarted and http://wiki.cytoscape.org/Cytoscape_User_Manual/Network_Formats, accessed 20 June 2012"],
-        "term_creator": ["Allyson Lister"]
-      },
-      {
-        "ontology_id": "SWO:3000013",
-        "label": "web page specification",
-        "parent": "data format specification"
-      },
-      {
-        "ontology_id": "EDAM:format_2331",
-        "label": "HTML",
-        "parent": "web page specification",
-        "definition": "html, or HyperText Markup Language in full, is a data format specification is a markup language for web pages and is the publishing language of the World Wide Web.",
-        "definition_source": ["http://www.w3.org/TR/html401/"],
-        "term_creator": ["James Malone"]
-      },
-      {
-        "ontology_id": "SWO:3000030",
-        "label": "word processing document format",
-        "parent": "data format specification"
-      },
-      {
-        "ontology_id": "SWO:3000032",
-        "label": "Microsoft Word doc",
-        "parent": "word processing document format",
-        "definition": "A file format for word processing documents for Microsoft Word."
-      },
-      {
-        "ontology_id": "SWO:3000031",
-        "label": "WordStar format",
-        "parent": "word processing document format"
-      },
-      {
-        "ontology_id": "SWO:0000449",
-        "label": "Xba.CQV and Xba.regions",
-        "parent": "data format specification"
-      },
-      {
-        "ontology_id": "EDAM:format_2332",
-        "label": "XML",
-        "parent": "data format specification",
-        "definition": "Extensible Markup Language (XML) is a standard set of rules for encoding documents in a machine-readable form defined by the W3C.",
-        "term_creator": ["James Malone"]
-      },
-      {
-        "ontology_id": "SWO:1100014",
-        "label": "ARR",
-        "parent": "XML"
-      },
-      {
-        "ontology_id": "SWO:3000075",
-        "label": "FieldML",
-        "parent": "XML",
-        "definition": "FieldML is an XML-based language for describing time-varying and spatially-varying fields. The aims of the language design process are to keep the language concise, consistent, intuitive and flexible.",
-        "definition_source": ["http://www.physiomeproject.org/xml_languages/fieldml"],
-        "term_creator": ["James Malone"]
-      },
-      {
-        "ontology_id": "SWO:3000050",
-        "label": "GML",
-        "parent": "XML",
-        "definition": "GML stands for Graph Markup Language, and is a standard network file format; supported by multiple generic network software packages",
-        "definition_source": ["http://wiki.cytoscape.org/GettingStarted, accessed 20 June 2012"]
-      },
-      {
-        "ontology_id": "SWO:0000570",
-        "label": "gxl format",
-        "parent": "XML"
-      },
-      {
-        "ontology_id": "SWO:0000249",
-        "label": "KGML",
-        "parent": "XML"
-      },
-      {
-        "ontology_id": "EDAM:format_3161",
-        "label": "MAGE-ML",
-        "parent": "XML"
-      },
-      {
-        "ontology_id": "SWO:3000074",
-        "label": "MathML 2.0",
-        "parent": "XML",
-        "definition": "MathML 2.0 is an XML format which is a low-level specification for describing mathematics as a basis for machine to machine communication. It is a W3C Recommendation and was released on 21 Feb 2001. A product of the W3C Math working group, it provides a much needed foundation for the inclusion of mathematical expressions in Web pages.",
-        "definition_source": ["http://www.w3.org/Math/"],
-        "term_creator": ["Allyson Lister", "James Malone"]
-      },
-      {
-        "ontology_id": "SWO:3000038",
-        "label": "OWL-XML",
-        "parent": "XML",
-        "definition": "The Web Ontology Language (OWL) in XML serialization"
-      },
-      {
-        "ontology_id": "SWO:3000039",
-        "label": "OWL2-XML",
-        "parent": "XML",
-        "definition": "Web Ontology Language version 2 in XML Serialization"
-      },
-      {
-        "ontology_id": "EDAM:format_1478",
-        "label": "PDBML",
-        "parent": "XML"
-      },
-      {
-        "ontology_id": "EDAM:format_3158",
-        "label": "PSI MI XML (MIF)",
-        "exact_synonym": ["PSI-MI format"],
-        "parent": "XML",
-        "definition": "The PSI-MI format is an acronym for the Proteomics Standards Initiative - Molecular Interaction format. It provides an XML standard for molecular interactions and is supported by many molecular interaction databases and tools.",
-        "definition_source": ["Modified from http://wiki.cytoscape.org/GettingStarted, accessed 20 June 2012."],
-        "comment": "Note that EDAM term now is labeled \"PSI MI XML (MIF)\"",
-        "term_creator": ["Allyson Lister"]
-      },
-      {
-        "ontology_id": "EDAM:format_2585",
-        "label": "SBML",
-        "exact_synonym": ["Systems Biology Markup Language"],
-        "parent": "XML",
-        "definition": "Systems Biology Markup Language (SBML) is a machine-readable format for representing models. It's oriented towards describing systems where biological entities are involved in, and modified by, processes that occur over time.",
-        "definition_source": ["http://sbml.org"]
-      },
-      {
-        "ontology_id": "EDAM:format_1665",
-        "label": "Taverna workflow format",
-        "parent": "XML",
-        "definition": "Format of Taverna workflows."
-      },
-      {
-        "ontology_id": "SWO:3000051",
-        "label": "XGMML",
-        "parent": "XML",
-        "definition": "XGMML stands for eXtensible Graph Markup and Modelling Language, and it is a XML standard; similar to but preferred over GML.",
-        "definition_source": ["http://wiki.cytoscape.org/GettingStarted, accessed 20 June 2012"]
+        "ontology_id": "SWO:1100080",
+        "label": "Text data set",
+        "parent": "data item"
       }
     ],
     "Algorithms": [
@@ -7065,6 +6562,748 @@
         "ontology_id": "SWO:0000445",
         "label": "Wilcoxon",
         "parent": "algorithm"
+      }
+    ],
+    "DataFormatSpecifications": [
+      {
+        "ontology_id": "SWO:3000081",
+        "label": ".bw",
+        "exact_synonym": ["BigWig format"],
+        "parent": "data format specification"
+      },
+      {
+        "ontology_id": "SWO:0000516",
+        "label": ".data",
+        "parent": "data format specification"
+      },
+      {
+        "ontology_id": "SWO:3000077",
+        "label": ".gz",
+        "exact_synonym": ["GZipped format"],
+        "parent": "data format specification"
+      },
+      {
+        "ontology_id": "SWO:3000078",
+        "label": ".zip",
+        "exact_synonym": ["Zipped format"],
+        "parent": "data format specification"
+      },
+      {
+        "ontology_id": "SWO:3000079",
+        "label": "audio format",
+        "parent": "data format specification"
+      },
+      {
+        "ontology_id": "SWO:0000687",
+        "label": ".rma format",
+        "parent": "audio format"
+      },
+      {
+        "ontology_id": "EDAM:format_2333",
+        "label": "binary format",
+        "parent": "data format specification"
+      },
+      {
+        "ontology_id": "SWO:3000058",
+        "label": "BAR",
+        "parent": "binary format",
+        "definition": "BAR is a binary data format specification created by Affymetrix where the data is stored in big-endian format. The format of the file is a header section followed by sequences sections (one section per sequence defined). The BAR file contains one and two sample analysis results (signal and p-values) from the tiling array software.",
+        "definition_source": ["http://www.affymetrix.com/support/developer/powertools/changelog/gcos-agcc/bar.html, accessed 22 May 2013."],
+        "term_creator": ["Allyson Lister"]
+      },
+      {
+        "ontology_id": "SWO:1100035",
+        "label": "BPMAP",
+        "parent": "binary format",
+        "definition": "BPMAP is a binary data format specification created by Affymetrix where the data is stored in big-endian format. The BPMAP format contains information relating to the design of the Affymetrix tiling arrays.",
+        "definition_source": ["http://www.affymetrix.com/support/developer/powertools/changelog/gcos-agcc/bpmap.html, accessed 22 May 2013."],
+        "term_creator": ["Allyson Lister"]
+      },
+      {
+        "ontology_id": "SWO:1100054",
+        "label": "CDF binary format",
+        "parent": "binary format",
+        "definition": "The CDF binary format is a binary data format specification created by Affymetrix was created for faster access and smaller file size in comparison to the CDF ASCII format. The values in the file are stored in little-endian format. CDF binary format describes the layout for an Affymetrix GeneChip array. An array may contain Expression, Genotyping, CustomSeq, Copy Number and/or Tag probe sets. All probe set names within an array are unique. Multiple copies of a probe set may exist on a single array as long as each copy has a unique name.",
+        "definition_source": ["http://www.affymetrix.com/support/developer/powertools/changelog/gcos-agcc/cdf.html, accessed 22 May 2013."],
+        "comment": "It is unclear whether, originally, this format was intended to be the ASCII or binary version of the CDF format. As such, this class has been renamed as the binary format, and a new class created (CDF ASCII format) to make both options available."
+      },
+      {
+        "ontology_id": "SWO:0000084",
+        "label": "CEL binary format",
+        "parent": "binary format",
+        "definition": "CEL binary format is a binary data format specification created by Affymetrix where values are stored in little-endian format. The CEL format stores the results of the intensity calculations on the pixel values of the DAT file. This includes an intensity value, standard deviation of the intensity, the number of pixels used to calculate the intensity value, a flag to indicate an outlier as calculated by the algorithm and a user defined flag indicating the feature should be excluded from future analysis. The file stores the previously stated data for each feature on the probe array.",
+        "definition_source": ["http://www.affymetrix.com/support/developer/powertools/changelog/gcos-agcc/cel.html, accessed 22 May 2013."],
+        "comment": "It is unclear whether, originally, this format was intended to be the ASCII or binary version of the CEL format. As such, this class has been renamed as the binary format, and a new class created (CEL ASCII format) to make both options available. (22/05/2013)",
+        "term_creator": ["Allyson Lister"]
+      },
+      {
+        "ontology_id": "SWO:1100122",
+        "label": "CHP binary format",
+        "parent": "binary format",
+        "definition": "CHP binary format is a binary data format specification created by Affymetrix, stored in little-endian format and used to store expression, resequencing and genotyping results from algorithms implemented in the GCOS 1.2, 1.3 and 1.4 and BRLMM Analysis Tool software applications.",
+        "definition_source": ["http://www.affymetrix.com/support/developer/powertools/changelog/gcos-agcc/chp.html, http://www.affymetrix.com/support/developer/powertools/changelog/gcos-agcc/chp-xda.html, accessed 22 May 2013."],
+        "comment": "As this is a child of Binary format, it is assumed that this class is intended to represent the binary form of this format. As described in the definition sources, there are other formats for CHP available.",
+        "term_creator": ["Allyson Lister"]
+      },
+      {
+        "ontology_id": "SWO:0000596",
+        "label": "lma",
+        "parent": "binary format"
+      },
+      {
+        "ontology_id": "SWO:0000497",
+        "label": "chamber slide format",
+        "parent": "data format specification"
+      },
+      {
+        "ontology_id": "EDAM:format_3239",
+        "label": "CopasiML",
+        "parent": "data format specification",
+        "definition": "CopasiML, the native format of COPASI."
+      },
+      {
+        "ontology_id": "SWO:0000508",
+        "label": "covdesc file",
+        "parent": "data format specification"
+      },
+      {
+        "ontology_id": "SWO:0000519",
+        "label": "design file",
+        "parent": "data format specification"
+      },
+      {
+        "ontology_id": "SWO:3000014",
+        "label": "document exchange format",
+        "parent": "data format specification"
+      },
+      {
+        "ontology_id": "SWO:3000015",
+        "label": "pdf",
+        "exact_synonym": ["Portable Document Format"],
+        "parent": "document exchange format",
+        "definition": "PDF is an open standard for document exchange."
+      },
+      {
+        "ontology_id": "SWO:3000024",
+        "label": "PostScript",
+        "parent": "document exchange format",
+        "definition": "PostScript is a format used for describing documents."
+      },
+      {
+        "ontology_id": "SWO:3000025",
+        "label": "tex",
+        "exact_synonym": ["LaTeX format"],
+        "parent": "document exchange format",
+        "definition": "tex is a format for documents written in the document markup language and document preparation system LaTeX."
+      },
+      {
+        "ontology_id": "EDAM:format_1936",
+        "label": "GenBank format",
+        "exact_synonym": ["GenBank"],
+        "parent": "data format specification",
+        "definition": "Genbank entry format."
+      },
+      {
+        "ontology_id": "SWO:3000071",
+        "label": "genomedata format",
+        "parent": "data format specification",
+        "definition": "Genomedata provides a way to store and access large-scale functional genomics data in a format which is both space-efficient and allows efficient random-access. Genomedata archives are implemented as one or more HDF5 files, either as single files or as directory archives. HDF5 archives are self describing, like XML, but may also contain more complex structures such contain binary data.",
+        "definition_source": ["http://pmgenomics.ca/hoffmanlab/proj/genomedata/doc/1.3.5/genomedata.html and http://www.hdfgroup.org/why_hdf/, accessed 27 November 2014."],
+        "term_creator": ["Allyson Lister"]
+      },
+      {
+        "ontology_id": "SWO:0000562",
+        "label": "gmt format",
+        "parent": "data format specification"
+      },
+      {
+        "ontology_id": "SWO:3000008",
+        "label": "image format",
+        "parent": "data format specification"
+      },
+      {
+        "ontology_id": "SWO:3000009",
+        "label": "DWG",
+        "parent": "image format",
+        "definition": "DWG (\"drawing\") is a binary file format used for storing two and three dimensional design data and metadata",
+        "definition_source": ["http://en.wikipedia.org/wiki/.dwg"],
+        "term_creator": ["James Malone"]
+      },
+      {
+        "ontology_id": "SWO:3000010",
+        "label": "DXF",
+        "parent": "image format",
+        "definition": "DXF (Drawing Interchange Format, or Drawing Exchange Format) is a CAD data file format developed by Autodesk for enabling data interoperability between AutoCAD and other programs.",
+        "definition_source": ["http://en.wikipedia.org/wiki/AutoCAD_DXF"],
+        "term_creator": ["James Malone"]
+      },
+      {
+        "ontology_id": "SWO:3000020",
+        "label": "raster image format",
+        "parent": "image format",
+        "definition": "A raster image is a format for representing a rectangular grid of dots (pixels) which contains information on the specific colour of each pixel."
+      },
+      {
+        "ontology_id": "SWO:3000011",
+        "label": "BMP",
+        "parent": "raster image format",
+        "definition": "The BMP File Format is a Raster graphics image file format used to store bitmap digital images, independently of the display device (such as a graphics adapter).",
+        "definition_source": ["http://www.fileformat.info/format/bmp/egff.htm"],
+        "term_creator": ["James Malone"]
+      },
+      {
+        "ontology_id": "SWO:3000012",
+        "label": "CGM",
+        "parent": "raster image format",
+        "definition": "Computer Graphics Metafile (CGM) is a free and open international standard file format for 2D vector graphics, raster graphics, and text, and is defined by ISO/IEC 8632.",
+        "definition_source": ["http://en.wikipedia.org/wiki/Computer_Graphics_Metafile"],
+        "term_creator": ["James Malone"]
+      },
+      {
+        "ontology_id": "SWO:3000019",
+        "label": "GIF",
+        "exact_synonym": ["Graphics Interchange Format"],
+        "parent": "raster image format",
+        "definition": "The Graphics Interchange Format (GIF) is a bitmap image format. The format supports up to 8 bits per pixel thus allowing a single image to reference a palette of up to 256 distinct colors. The colors are chosen from the 24-bit RGB color space. It also supports animations and allows a separate palette of 256 colors for each frame. The color limitation makes the GIF format unsuitable for reproducing color photographs and other images with continuous color, but it is well-suited for simpler images such as graphics or logos with solid areas of color. [wikipedia]"
+      },
+      {
+        "ontology_id": "SWO:3000017",
+        "label": "JPEG",
+        "exact_synonym": ["JPG"],
+        "parent": "raster image format",
+        "definition": "JPEG is a lossy file format for storing images"
+      },
+      {
+        "ontology_id": "SWO:3000029",
+        "label": "JPEG 2000",
+        "parent": "raster image format",
+        "definition": "JPEG 2000 is a compression standard enabling both lossless and lossy storage. The compression methods used are different from the ones in standard JFIF/JPEG; they improve quality and compression ratios, but also require more computational power to process. [wikipedia]"
+      },
+      {
+        "ontology_id": "SWO:3000018",
+        "label": "PNG",
+        "exact_synonym": ["Portable Network Graphics"],
+        "parent": "raster image format",
+        "definition": "PNG is a bitmapped image format and video codec that employs lossless data compression."
+      },
+      {
+        "ontology_id": "SWO:3000016",
+        "label": "TIFF",
+        "exact_synonym": ["Tagged Image File Format"],
+        "parent": "raster image format",
+        "definition": "TIFF is a flexible, adaptable file format for handling images and data within a single file, by including the header tags (size, definition, image-data arrangement, applied image compression) defining the image's geometry."
+      },
+      {
+        "ontology_id": "SWO:3000021",
+        "label": "vector image format",
+        "parent": "image format",
+        "definition": "A vector image is a collection of connected lines and curves that produce objects. This geometric description enables the image to be displayed without loss at any size rendering."
+      },
+      {
+        "ontology_id": "SWO:3000023",
+        "label": "AI",
+        "exact_synonym": ["Adobe Illustrator format"],
+        "parent": "vector image format"
+      },
+      {
+        "ontology_id": "SWO:3000022",
+        "label": "SVG",
+        "exact_synonym": ["Scalable Vector Graphics"],
+        "parent": "vector image format"
+      },
+      {
+        "ontology_id": "SWO:0000598",
+        "label": "log file",
+        "parent": "data format specification"
+      },
+      {
+        "ontology_id": "SWO:0000600",
+        "label": "logicFS dataset",
+        "parent": "data format specification"
+      },
+      {
+        "ontology_id": "SWO:3000064",
+        "label": "NONMEM data format",
+        "parent": "data format specification"
+      },
+      {
+        "ontology_id": "SWO:3000026",
+        "label": "outline document format",
+        "parent": "data format specification",
+        "definition": "A format specification for data used or produced by outliner software"
+      },
+      {
+        "ontology_id": "SWO:3000027",
+        "label": "OmniOutline format",
+        "parent": "outline document format",
+        "definition": "A proprietary format for documents created and edited using OmniOutliner outliner software,"
+      },
+      {
+        "ontology_id": "SWO:3000028",
+        "label": "OPML",
+        "exact_synonym": ["Outline Processor Markup Language"],
+        "parent": "outline document format",
+        "definition": "OPML (Outline Processor Markup Language) is an XML format for outlines"
+      },
+      {
+        "ontology_id": "SWO:0000644",
+        "label": "pair file",
+        "parent": "data format specification"
+      },
+      {
+        "ontology_id": "SWO:0000655",
+        "label": "pedigree data file",
+        "parent": "data format specification"
+      },
+      {
+        "ontology_id": "SWO:3000033",
+        "label": "programming language format",
+        "parent": "data format specification"
+      },
+      {
+        "ontology_id": "SWO:3000035",
+        "label": ".class file",
+        "parent": "programming language format",
+        "definition": "A format in which a .java file has been compiled into bytecode using a Java compiler and which is specified to be executed using the Java virtual machine.",
+        "definition_source": ["James Malone"]
+      },
+      {
+        "ontology_id": "SWO:3000034",
+        "label": ".java file",
+        "parent": "programming language format",
+        "definition": "A source code file format which is specified to be used with the Java programming language.",
+        "definition_source": ["James Malone"]
+      },
+      {
+        "ontology_id": "SWO:3000004",
+        "label": "Matlab .m file",
+        "parent": "programming language format",
+        "term_creator": ["James Malone"]
+      },
+      {
+        "ontology_id": "SWO:3000006",
+        "label": "RDF",
+        "parent": "data format specification",
+        "definition": "The Resource Description Framework (RDF) is a general-purpose language for representing information in the Web.",
+        "definition_source": ["http://www.w3.org/TR/REC-rdf-syntax/"],
+        "comment": "Data in RDF format can be serialised into XML, textual, or binary format.",
+        "term_creator": ["James Malone", "Jon Ison"]
+      },
+      {
+        "ontology_id": "SWO:3000007",
+        "label": "RDF-XML",
+        "parent": "XML",
+        "definition": "A serialisation of RDF into an XML format.",
+        "term_creator": ["James Malone"]
+      },
+      {
+        "ontology_id": "SWO:3000055",
+        "label": "BioPAX RDF/XML format",
+        "parent": "RDF-XML",
+        "comment": "AL 6.9.22: I would prefer to use the updated RO label 'has characteristic', but for some reason Protege only allows the use of the label RO deems older, 'bearer of'"
+      },
+      {
+        "ontology_id": "SWO:3000080",
+        "label": "RIFF",
+        "exact_synonym": ["Resource Interchange File Format"],
+        "parent": "data format specification"
+      },
+      {
+        "ontology_id": "SWO:3000069",
+        "label": "sequence feature format",
+        "parent": "data format specification"
+      },
+      {
+        "ontology_id": "SWO:3000070",
+        "label": "tabix file format",
+        "parent": "sequence feature format",
+        "definition": "Tabix indexes a TAB-delimited genome position file and creates an index file when region is absent from the command-line. The input data file must be position sorted and compressed by bgzip which has a gzip like interface. After indexing, tabix is able to quickly retrieve data lines overlapping regions specified in the format \"chr:beginPos-endPos\". Fast data retrieval also works over network if URI is given as a file name and in this case the index file will be downloaded if it is not present locally.",
+        "definition_source": ["http://samtools.sourceforge.net/tabix.shtml"]
+      },
+      {
+        "ontology_id": "SWO:3000001",
+        "label": "spreadsheet format",
+        "parent": "data format specification",
+        "definition": "A spreadsheet data format is one in which data is organised into a matrix (or matrices) of columns and rows to form cells in which values are entered.",
+        "term_creator": ["James Malone"]
+      },
+      {
+        "ontology_id": "SWO:3000076",
+        "label": "WKn",
+        "parent": "spreadsheet format",
+        "definition": "WKn is a collective name for a spreadsheet format created for Lotus 1-2-3.",
+        "definition_source": ["http://support.sas.com/documentation/cdl/en/acpcref/63184/HTML/default/viewer.htm#a003103772.htm and http://en.wikipedia.org/wiki/Lotus_1-2-3, accessed 3 December 2014."],
+        "comment": "Please note that this is a collective class for all versions of the WKn format, and the specific version required should be created as necessary and placed as a child of this class.",
+        "term_creator": ["Allyson Lister"]
+      },
+      {
+        "ontology_id": "SWO:3000002",
+        "label": "XLS spreadsheet",
+        "parent": "spreadsheet format",
+        "definition": "A spreadsheet data format designed for Microsoft Excel.",
+        "term_creator": ["James Malone"]
+      },
+      {
+        "ontology_id": "SWO:3000003",
+        "label": "XML spreadsheet",
+        "parent": "spreadsheet format",
+        "definition": "A spreadsheet data format in which the structure of the data is described using XML, such as column and row headers and cell identity.",
+        "term_creator": ["James Malone"]
+      },
+      {
+        "ontology_id": "SWO:0000708",
+        "label": "sproc",
+        "parent": "data format specification"
+      },
+      {
+        "ontology_id": "SWO:0000709",
+        "label": "sqlite",
+        "parent": "data format specification"
+      },
+      {
+        "ontology_id": "EDAM:format_2330",
+        "label": "Textual format",
+        "parent": "data format specification"
+      },
+      {
+        "ontology_id": "SWO:3000082",
+        "label": ".csv",
+        "exact_synonym": ["Comma-separated value format"],
+        "parent": "Textual format"
+      },
+      {
+        "ontology_id": "SWO:3000083",
+        "label": ".mgf",
+        "exact_synonym": ["MASCOT generic format"],
+        "parent": "Textual format"
+      },
+      {
+        "ontology_id": "SWO:3000084",
+        "label": ".mysql",
+        "exact_synonym": ["MySQL format"],
+        "parent": "Textual format"
+      },
+      {
+        "ontology_id": "SWO:3000085",
+        "label": ".sql",
+        "exact_synonym": ["SQL format"],
+        "parent": "Textual format"
+      },
+      {
+        "ontology_id": "EDAM:format_3003",
+        "label": "BED format",
+        "parent": "Textual format"
+      },
+      {
+        "ontology_id": "SWO:3000072",
+        "label": "BedGraph",
+        "parent": "Textual format",
+        "definition": "The bedGraph format is a line-oriented text file format. Bedgraph data are preceeded by a track definition line, which adds a number of options for controlling the default display of this track. Following the track definition line are the track data in four column BED format. The bedGraph format allows display of continuous-valued data in track format. This display type is useful for probability scores and transcriptome data. This track type is similar to the wiggle (WIG) format, but unlike the wiggle format, data exported in the bedGraph format are preserved in their original state.",
+        "definition_source": ["http://genome.ucsc.edu/goldenpath/help/bedgraph.html, accessed December 3, 2014."],
+        "term_creator": ["Allyson Lister"]
+      },
+      {
+        "ontology_id": "SWO:3000056",
+        "label": "BioPAX Manchester OWL Syntax format",
+        "parent": "Textual format",
+        "is_alternative_format_of": ["BioPAX RDF/XML format"]
+      },
+      {
+        "ontology_id": "SWO:0000498",
+        "label": "cls",
+        "parent": "Textual format",
+        "definition": "Categorical (e.g tumor vs normal) class file format",
+        "definition_source": ["http://www.broadinstitute.org/cancer/software/gsea/wiki/index.php/Data_formats#CLS:_Categorical_.28e.g_tumor_vs_normal.29_class_file_format_.28.2A.cls.29"]
+      },
+      {
+        "ontology_id": "SWO:0000518",
+        "label": "dcf",
+        "exact_synonym": ["debian control file format"],
+        "parent": "Textual format"
+      },
+      {
+        "ontology_id": "EDAM:format_1929",
+        "label": "FASTA format",
+        "parent": "Textual format"
+      },
+      {
+        "ontology_id": "SWO:1100126",
+        "label": "GEO Matrix Series format",
+        "parent": "Textual format"
+      },
+      {
+        "ontology_id": "EDAM:format_2305",
+        "label": "GFF",
+        "parent": "Textual format"
+      },
+      {
+        "ontology_id": "SWO:0000615",
+        "label": "mas5 format",
+        "parent": "Textual format"
+      },
+      {
+        "ontology_id": "EDAM:format_1910",
+        "label": "newick",
+        "parent": "Textual format"
+      },
+      {
+        "ontology_id": "EDAM:format_2549",
+        "label": "OBO Flat File Format",
+        "exact_synonym": ["OBO flat file format"],
+        "parent": "Textual format",
+        "definition": "OBO format is the text file format used by OBO-Edit, the open source, platform-independent application for viewing and editing ontologies."
+      },
+      {
+        "ontology_id": "SWO:3000043",
+        "label": "plain text file format",
+        "parent": "Textual format"
+      },
+      {
+        "ontology_id": "SWO:3000042",
+        "label": "ASCII format",
+        "parent": "plain text file format"
+      },
+      {
+        "ontology_id": "SWO:0000682",
+        "label": ".raw files",
+        "parent": "ASCII format"
+      },
+      {
+        "ontology_id": "SWO:3000057",
+        "label": "CDF ASCII format",
+        "parent": "ASCII format",
+        "definition": "The CDF ASCII format is an ASCII data format specification created by Affymetrix similar to the Windows INI format. This format describes the layout for an Affymetrix GeneChip array. An array may contain Expression, Genotyping, CustomSeq, Copy Number and/or Tag probe sets. All probe set names within an array are unique. Multiple copies of a probe set may exist on a single array as long as each copy has a unique name.",
+        "definition_source": ["http://www.affymetrix.com/support/developer/powertools/changelog/gcos-agcc/cdf.html, accessed 22 May 2013"],
+        "term_creator": ["Allyson Lister"]
+      },
+      {
+        "ontology_id": "SWO:3000059",
+        "label": "CEL ASCII format",
+        "parent": "ASCII format",
+        "definition": "CEL ASCII format is ASCII data format specification created by Affymetrix similar to the Windows INI format. The CEL format stores the results of the intensity calculations on the pixel values of the DAT file. This includes an intensity value, standard deviation of the intensity, the number of pixels used to calculate the intensity value, a flag to indicate an outlier as calculated by the algorithm and a user defined flag indicating the feature should be excluded from future analysis. The file stores the previously stated data for each feature on the probe array.",
+        "definition_source": ["http://www.affymetrix.com/support/developer/powertools/changelog/gcos-agcc/cel.html, accessed 22 May 2013."],
+        "term_creator": ["Allyson Lister"]
+      },
+      {
+        "ontology_id": "SWO:3000061",
+        "label": "Data File Standard for Flow Cytometry",
+        "exact_synonym": ["FCS"],
+        "parent": "ASCII format",
+        "definition": "The flow cytometry data file standard provides the specifications needed to completely describe flow cytometry data sets within the confines of the file containing the experimental data. The principal goal of the Standard is to provide a uniform file format allowing files created by one type of acquisition hardware and software to be analyzed by another type.",
+        "definition_source": ["http://www.bioconductor.org/packages/2.12/bioc/vignettes/prada/inst/doc/fcs3.html, accessed May 29. 2013."],
+        "term_creator": ["Allyson Lister"]
+      },
+      {
+        "ontology_id": "SWO:3000062",
+        "label": "FCS3.0",
+        "parent": "Data File Standard for Flow Cytometry",
+        "definition": "FCS3.0 is version 3.0 of the Data File Standard for Flow Cytometry. It contains a mechanism for handling data sets of 100 megabytes and larger, support for UNICODE text for keyword values, support for cyclic redundancy check (CRC) validation for each data set, a requirement for the inclusion of information describing the method of signal amplification and increased support for the inclusion of time as a measurement parameter.",
+        "definition_source": ["http://www.bioconductor.org/packages/2.12/bioc/vignettes/prada/inst/doc/fcs3.html, accessed May 29. 2013."],
+        "term_creator": ["Allyson Lister"]
+      },
+      {
+        "ontology_id": "SWO:3000046",
+        "label": "tab delimited file format",
+        "parent": "plain text file format",
+        "definition": "Tab delimited file format is a plain text file format where each field value of a record is separated from the next by a tab stop character.",
+        "definition_source": ["http://en.wikipedia.org/wiki/Tab-separated_values, accessed 6 June 2013."],
+        "term_creator": ["Allyson Lister"]
+      },
+      {
+        "ontology_id": "SWO:0000493",
+        "label": "cdt",
+        "parent": "tab delimited file format"
+      },
+      {
+        "ontology_id": "SWO:0000548",
+        "label": "gct",
+        "parent": "tab delimited file format",
+        "definition": "Gene Cluster Text file format",
+        "definition_source": ["http://www.broadinstitute.org/cancer/software/gsea/wiki/index.php/Data_formats#GCT:_Gene_Cluster_Text_file_format_.28.2A.gct.29"]
+      },
+      {
+        "ontology_id": "SWO:0000566",
+        "label": "gpr format",
+        "exact_synonym": ["GenePix Pro Results file format"],
+        "parent": "tab delimited file format"
+      },
+      {
+        "ontology_id": "SWO:0000569",
+        "label": "gtr",
+        "parent": "tab delimited file format"
+      },
+      {
+        "ontology_id": "EDAM:format_3162",
+        "label": "MAGE-TAB",
+        "parent": "tab delimited file format",
+        "definition": "MAGE-TAB is a tab delimited data format comprimising of ADF file for array design, IDFfor experimental design, SDRF for sample data relationships and associated data files.",
+        "definition_source": ["http://www.mged.org/mage-tab/"],
+        "comment": "A simple spreadsheet-based, MIAME-supportive format for microarray data: MAGE-TAB."
+      },
+      {
+        "ontology_id": "SWO:0000409",
+        "label": "R data frame",
+        "parent": "Textual format"
+      },
+      {
+        "ontology_id": "SWO:0000684",
+        "label": "rda",
+        "parent": "Textual format"
+      },
+      {
+        "ontology_id": "SWO:0000363",
+        "label": "Rnw",
+        "parent": "Textual format"
+      },
+      {
+        "ontology_id": "SWO:0000378",
+        "label": "SBMLR format",
+        "parent": "Textual format"
+      },
+      {
+        "ontology_id": "SWO:0000381",
+        "label": "SDF format",
+        "parent": "Textual format"
+      },
+      {
+        "ontology_id": "SWO:3000049",
+        "label": "SIF",
+        "parent": "Textual format",
+        "definition": "SIF stands for Simple Interaction Format, and is a text format invented for Cytoscape. If the file contains any tab characters, then tabs are used to delimit the fields and spaces are considered part of the name. If the file contains no tabs, then any spaces are delimiters that separate names (and names cannot contain spaces).",
+        "definition_source": ["http://wiki.cytoscape.org/GettingStarted and http://wiki.cytoscape.org/Cytoscape_User_Manual/Network_Formats, accessed 20 June 2012"],
+        "term_creator": ["Allyson Lister"]
+      },
+      {
+        "ontology_id": "SWO:3000013",
+        "label": "web page specification",
+        "parent": "data format specification"
+      },
+      {
+        "ontology_id": "EDAM:format_2331",
+        "label": "HTML",
+        "parent": "web page specification",
+        "definition": "html, or HyperText Markup Language in full, is a data format specification is a markup language for web pages and is the publishing language of the World Wide Web.",
+        "definition_source": ["http://www.w3.org/TR/html401/"],
+        "term_creator": ["James Malone"]
+      },
+      {
+        "ontology_id": "SWO:3000030",
+        "label": "word processing document format",
+        "parent": "data format specification"
+      },
+      {
+        "ontology_id": "SWO:3000032",
+        "label": "Microsoft Word doc",
+        "parent": "word processing document format",
+        "definition": "A file format for word processing documents for Microsoft Word."
+      },
+      {
+        "ontology_id": "SWO:3000031",
+        "label": "WordStar format",
+        "parent": "word processing document format"
+      },
+      {
+        "ontology_id": "SWO:0000449",
+        "label": "Xba.CQV and Xba.regions",
+        "parent": "data format specification"
+      },
+      {
+        "ontology_id": "EDAM:format_2332",
+        "label": "XML",
+        "parent": "data format specification",
+        "definition": "Extensible Markup Language (XML) is a standard set of rules for encoding documents in a machine-readable form defined by the W3C.",
+        "term_creator": ["James Malone"]
+      },
+      {
+        "ontology_id": "SWO:1100014",
+        "label": "ARR",
+        "parent": "XML"
+      },
+      {
+        "ontology_id": "SWO:3000075",
+        "label": "FieldML",
+        "parent": "XML",
+        "definition": "FieldML is an XML-based language for describing time-varying and spatially-varying fields. The aims of the language design process are to keep the language concise, consistent, intuitive and flexible.",
+        "definition_source": ["http://www.physiomeproject.org/xml_languages/fieldml"],
+        "term_creator": ["James Malone"]
+      },
+      {
+        "ontology_id": "SWO:3000050",
+        "label": "GML",
+        "parent": "XML",
+        "definition": "GML stands for Graph Markup Language, and is a standard network file format; supported by multiple generic network software packages",
+        "definition_source": ["http://wiki.cytoscape.org/GettingStarted, accessed 20 June 2012"]
+      },
+      {
+        "ontology_id": "SWO:0000570",
+        "label": "gxl format",
+        "parent": "XML"
+      },
+      {
+        "ontology_id": "SWO:0000249",
+        "label": "KGML",
+        "parent": "XML"
+      },
+      {
+        "ontology_id": "EDAM:format_3161",
+        "label": "MAGE-ML",
+        "parent": "XML"
+      },
+      {
+        "ontology_id": "SWO:3000074",
+        "label": "MathML 2.0",
+        "parent": "XML",
+        "definition": "MathML 2.0 is an XML format which is a low-level specification for describing mathematics as a basis for machine to machine communication. It is a W3C Recommendation and was released on 21 Feb 2001. A product of the W3C Math working group, it provides a much needed foundation for the inclusion of mathematical expressions in Web pages.",
+        "definition_source": ["http://www.w3.org/Math/"],
+        "term_creator": ["Allyson Lister", "James Malone"]
+      },
+      {
+        "ontology_id": "SWO:3000038",
+        "label": "OWL-XML",
+        "parent": "XML",
+        "definition": "The Web Ontology Language (OWL) in XML serialization"
+      },
+      {
+        "ontology_id": "SWO:3000039",
+        "label": "OWL2-XML",
+        "parent": "XML",
+        "definition": "Web Ontology Language version 2 in XML Serialization"
+      },
+      {
+        "ontology_id": "EDAM:format_1478",
+        "label": "PDBML",
+        "parent": "XML"
+      },
+      {
+        "ontology_id": "EDAM:format_3158",
+        "label": "PSI MI XML (MIF)",
+        "exact_synonym": ["PSI-MI format"],
+        "parent": "XML",
+        "definition": "The PSI-MI format is an acronym for the Proteomics Standards Initiative - Molecular Interaction format. It provides an XML standard for molecular interactions and is supported by many molecular interaction databases and tools.",
+        "definition_source": ["Modified from http://wiki.cytoscape.org/GettingStarted, accessed 20 June 2012."],
+        "comment": "Note that EDAM term now is labeled \"PSI MI XML (MIF)\"",
+        "term_creator": ["Allyson Lister"]
+      },
+      {
+        "ontology_id": "EDAM:format_2585",
+        "label": "SBML",
+        "exact_synonym": ["Systems Biology Markup Language"],
+        "parent": "XML",
+        "definition": "Systems Biology Markup Language (SBML) is a machine-readable format for representing models. It's oriented towards describing systems where biological entities are involved in, and modified by, processes that occur over time.",
+        "definition_source": ["http://sbml.org"]
+      },
+      {
+        "ontology_id": "EDAM:format_1665",
+        "label": "Taverna workflow format",
+        "parent": "XML",
+        "definition": "Format of Taverna workflows."
+      },
+      {
+        "ontology_id": "SWO:3000051",
+        "label": "XGMML",
+        "parent": "XML",
+        "definition": "XGMML stands for eXtensible Graph Markup and Modelling Language, and it is a XML standard; similar to but preferred over GML.",
+        "definition_source": ["http://wiki.cytoscape.org/GettingStarted, accessed 20 June 2012"]
       }
     ],
     "SoftwareInterfaces": [
@@ -8163,245 +8402,6 @@
         "ontology_id": "SWO:9000074",
         "label": "Windows XP",
         "parent": "Microsoft Windows"
-      }
-    ],
-    "DataItems": [
-      {
-        "ontology_id": "SWO:3000060",
-        "label": "Affymetrix-compliant data",
-        "parent": "data item",
-        "definition": "Affymetrix-compliant data is data produced in a format compatible with Affymetrix software. This is a defined class where other data classes will be inferred to be members if they have a data format specification which has been published by Affymetrix.",
-        "term_creator": ["Allyson Lister"]
-      },
-      {
-        "ontology_id": "SWO:1100008",
-        "label": "ALL/AML data set",
-        "parent": "data item"
-      },
-      {
-        "ontology_id": "SWO:0000469",
-        "label": "Annotation data packages",
-        "parent": "data item"
-      },
-      {
-        "ontology_id": "SWO:1100012",
-        "label": "AP-MS data",
-        "parent": "data item"
-      },
-      {
-        "ontology_id": "SWO:3000066",
-        "label": "biological sequence data",
-        "parent": "data item",
-        "definition": "Data about primary biological sequence information, such as DNA neucleotide sequences."
-      },
-      {
-        "ontology_id": "SWO:3000067",
-        "label": "amino acid protein sequence data",
-        "parent": "biological sequence data",
-        "definition": "Data which contains information about amino acid sequences of proteins."
-      },
-      {
-        "ontology_id": "SWO:3000065",
-        "label": "DNA nucleotide sequence",
-        "parent": "biological sequence data",
-        "definition": "A nucleic acid sequence that indicate the order of nucleotides within some DNA."
-      },
-      {
-        "ontology_id": "SWO:0000484",
-        "label": "Bitmap object",
-        "parent": "data item"
-      },
-      {
-        "ontology_id": "SWO:0000408",
-        "label": "Clustered data set",
-        "parent": "data item"
-      },
-      {
-        "ontology_id": "SWO:1100081",
-        "label": "CSV data set",
-        "parent": "data item"
-      },
-      {
-        "ontology_id": "IAO:0000102",
-        "label": "data about an ontology part",
-        "parent": "data item",
-        "definition": "Data about an ontology part is a data item about a part of an ontology, for example a term",
-        "term_editor": ["Person:Alan Ruttenberg"]
-      },
-      {
-        "ontology_id": "IAO:0000078",
-        "label": "curation status specification",
-        "parent": "data about an ontology part",
-        "definition": "The curation status of the term. The allowed values come from an enumerated list of predefined terms. See the specification of these instances for more detailed definitions of each enumerated value.",
-        "definition_source": ["GROUP:OBI:<http://purl.obolibrary.org/obo/obi>", "OBI_0000266"],
-        "term_editor": ["PERSON:Bill Bug"]
-      },
-      {
-        "ontology_id": "IAO:0000409",
-        "label": "denotator type",
-        "parent": "data about an ontology part",
-        "definition": "A denotator type indicates how a term should be interpreted from an ontological perspective.",
-        "definition_source": ["Barry Smith, Werner Ceusters"],
-        "term_editor": ["Alan Ruttenberg"]
-      },
-      {
-        "ontology_id": "IAO:0000225",
-        "label": "obsolescence reason specification",
-        "parent": "data about an ontology part",
-        "definition": "The reason for which a term has been deprecated. The allowed values come from an enumerated list of predefined terms. See the specification of these instances for more detailed definitions of each enumerated value.",
-        "term_editor": ["PERSON: Alan Ruttenberg", "PERSON: Melanie Courtot"]
-      },
-      {
-        "ontology_id": "IAO:0000100",
-        "label": "data set",
-        "parent": "data item",
-        "definition": "A data item that is an aggregate of other data items of the same type that have something in common. Averages and distributions can be determined for data sets.",
-        "definition_source": ["OBI_0000042", "group:OBI"],
-        "term_editor": ["person:Allyson Lister", "person:Chris Stoeckert"]
-      },
-      {
-        "ontology_id": "OBI:0000023",
-        "label": "classified data set",
-        "exact_synonym": ["data set with assigned class labels"],
-        "parent": "data set",
-        "definition": "A data set that is produced as the output of a class prediction data transformation and consists of a data set with assigned class labels.",
-        "term_editor": ["PERSON: James Malone", "PERSON: Monnie McGee"]
-      },
-      {
-        "ontology_id": "OBI:0000648",
-        "label": "clustered data set",
-        "exact_synonym": ["data set with assigned discovered class labels"],
-        "parent": "data set",
-        "definition": "A data set that is produced as the output of a class discovery data transformation and consists of a data set with assigned discovered class labels.",
-        "term_editor": ["PERSON: James Malone", "PERSON: Monnie McGee"]
-      },
-      {
-        "ontology_id": "SWO:1100092",
-        "label": "Digital gene expression (DGE) datasets",
-        "parent": "data item"
-      },
-      {
-        "ontology_id": "SWO:1100099",
-        "label": "FACS data",
-        "parent": "data item",
-        "definition": "FACS data is data which describes flow cytometry data sets.",
-        "definition_source": ["http://www.bioconductor.org/packages/2.12/bioc/vignettes/prada/inst/doc/fcs3.html, accessed 29 May 2013."],
-        "term_creator": ["Allyson Lister"]
-      },
-      {
-        "ontology_id": "EDAM:data_2603",
-        "label": "Gene expression data",
-        "exact_synonym": ["Gene product profile", "Gene product quantification data", "Gene transcription profile", "Gene transcription quantification data", "Microarray data", "Non-coding RNA profile", "Non-coding RNA quantification data", "RNA profile", "RNA quantification data", "RNA-seq data", "Transcriptome profile", "Transcriptome quantification data", "mRNA profile", "mRNA quantification data"],
-        "parent": "data item",
-        "definition": "Image, hybridisation or some other data arising from a study of gene expression, typically profiling or quantification."
-      },
-      {
-        "ontology_id": "EDAM:data_3768",
-        "label": "Clustered gene expression profiles",
-        "parent": "Gene expression data",
-        "definition": "Groupings of gene expression profiles according to a clustering algorithm."
-      },
-      {
-        "ontology_id": "EDAM:data_1636",
-        "label": "Heat map",
-        "parent": "Image",
-        "definition": "A graphical 2D tabular representation of gene expression data, typically derived from a DNA microarray experiment."
-      },
-      {
-        "ontology_id": "SWO:0000554",
-        "label": "Gene expression dataset",
-        "parent": "data item"
-      },
-      {
-        "ontology_id": "SWO:0000406",
-        "label": "Gene list",
-        "parent": "data item"
-      },
-      {
-        "ontology_id": "SWO:1100110",
-        "label": "GEO data type",
-        "parent": "data item"
-      },
-      {
-        "ontology_id": "SWO:3000073",
-        "label": "GMTK parameter data",
-        "exact_synonym": ["Graphical Models Toolkit parameter data"],
-        "parent": "data item",
-        "definition": "GMTK parameter data is a type of data which contains the various parameter files required by GMTK to define a dynamic Bayesian network.",
-        "definition_source": ["Allyson Lister", "http://noble.gs.washington.edu/proj/philius/README, accessed 3 December 2014."],
-        "term_creator": ["Allyson Lister"]
-      },
-      {
-        "ontology_id": "SWO:0000661",
-        "label": "Graph plot",
-        "parent": "data item"
-      },
-      {
-        "ontology_id": "SWO:0000575",
-        "label": "HTML report",
-        "parent": "data item",
-        "has_format_specification": ["HTML"]
-      },
-      {
-        "ontology_id": "SWO:0000233",
-        "label": "ILLUMINA data",
-        "parent": "data item"
-      },
-      {
-        "ontology_id": "EDAM:data_2968",
-        "label": "Image",
-        "exact_synonym": ["Image data"],
-        "parent": "data item",
-        "definition": "Biological or biomedical data has been rendered into an image, typically for display on screen."
-      },
-      {
-        "ontology_id": "SWO:3000052",
-        "label": "Interaction data",
-        "parent": "data item",
-        "definition": "A type of data which defines interactions between items in the file. This can be simple pairwise interactions or more complex ones. Used to provide a class of data for software requiring specific types of interaction data as input.",
-        "term_creator": ["Allyson Lister"]
-      },
-      {
-        "ontology_id": "SWO:0000253",
-        "label": "LC-MS data",
-        "parent": "data item"
-      },
-      {
-        "ontology_id": "SWO:0000270",
-        "label": "MAQC data",
-        "parent": "data item"
-      },
-      {
-        "ontology_id": "SWO:0000620",
-        "label": "Meta data",
-        "parent": "data item"
-      },
-      {
-        "ontology_id": "SWO:0000282",
-        "label": "Mutual information matrix (MIM)",
-        "parent": "data item"
-      },
-      {
-        "ontology_id": "SWO:0000640",
-        "label": "OMICS data",
-        "parent": "data item"
-      },
-      {
-        "ontology_id": "EDAM:data_0582",
-        "label": "Ontology",
-        "exact_synonym": ["Ontologies"],
-        "parent": "data item",
-        "definition": "An ontology of biological or bioinformatics concepts and relations, a controlled vocabulary, structured glossary etc."
-      },
-      {
-        "ontology_id": "SWO:0000670",
-        "label": "qPCR data",
-        "parent": "data item"
-      },
-      {
-        "ontology_id": "SWO:1100080",
-        "label": "Text data set",
-        "parent": "data item"
       }
     ]
   }
